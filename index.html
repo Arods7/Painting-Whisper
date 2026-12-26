@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painting Whisper — هر روز یک شاهکار</title>
+<meta name="description" content="هر روز یک نقاشی از مجموعهٔ آزاد موزهٔ مت؛ همراه با نام هنرمند و جزئیات اثر.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,9 +17,10 @@
     <div class="date" id="dateLabel"></div>
   </header>
 
-  <section class="artwrap" id="artwrap">
+  <section class="artwrap" id="artwrap" aria-busy="true">
     <div class="frame" id="frame">
       <img id="art" alt="">
+      <p class="image-error" id="imageError" role="status" hidden>تصویر بارگذاری نشد. جزئیات اثر را در وب‌سایت موزه ببینید.</p>
       <div class="skeleton" id="skeleton"><div class="spin"></div></div>
     </div>
     <aside class="meta">
@@ -28,10 +30,10 @@
       <p class="year" id="year"></p>
       <p class="medium" id="medium"></p>
       <div class="actions">
-        <button id="btnInfo" type="button">بیشتر بدانید ↗</button>
-        <button id="btnShare" type="button">اشتراک‌گذاری</button>
+        <button id="btnInfo" type="button" disabled>بیشتر بدانید</button>
+        <button id="btnShare" type="button" disabled>اشتراک‌گذاری</button>
       </div>
-      <p class="hint">هر روز، دقیقاً یک نقاشی — برای همه‌ی دنیا یکی.</p>
+      <p class="hint">هر روز، دقیقاً یک نقاشی — برای همه‌ی دنیا یکی؛ تغییر روز در ساعت ۰۰:۰۰ UTC.</p>
     </aside>
   </section>
 
@@ -40,7 +42,8 @@
   </footer>
 </main>
 
-<div class="toast" id="toast">لینک امروز کپی شد ✓</div>
+<noscript><p>برای نمایش نقاشی روز، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
+<div class="toast" id="toast" role="status" aria-live="polite">لینک سایت کپی شد ✓</div>
 <script src="script.js"></script>
 </body>
 </html>

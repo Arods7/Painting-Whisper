@@ -16,13 +16,15 @@ body {
 }
 @font-face {
   font-family: "Vazirmatn";
-  src: url("fonts/Vazirmatn-Regular.ttf");
+  src: url("Vazirmatn-Regular.ttf");
   font-weight: 400;
+  font-display: swap;
 }
 @font-face {
   font-family: "Vazirmatn";
-  src: url("fonts/Vazirmatn-Bold.ttf");
+  src: url("Vazirmatn-Bold.ttf");
   font-weight: 700;
+  font-display: swap;
 }
 
 .stage {
@@ -129,6 +131,7 @@ body {
   border: 1px solid var(--accent);
   color: #191410;
   font-weight: 700;
+  font-display: swap;
 }
 #btnInfo:hover { filter: brightness(1.1); }
 #btnShare {
@@ -190,4 +193,13 @@ button:focus-visible {
   }
   .frame img { max-height: 52vh; }
   .meta h1 { font-size: 24px; }
+}
+
+.frame { min-height: 220px; }
+.image-error { padding: 3rem 1rem; text-align: center; color: var(--muted); }
+[hidden] { display: none !important; }
+.actions button:disabled { opacity: .5; cursor: default; }
+.toast { max-width: calc(100vw - 32px); overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .top { align-items: flex-start; flex-direction: column; gap: 12px; }
 }
