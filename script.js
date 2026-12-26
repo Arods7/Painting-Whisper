@@ -113,7 +113,7 @@ window.addEventListener("pageshow", renderToday);
 
 async function init() {
   try {
-    const response = await fetch("data.json");
+    const response = await fetch("data.json?v=20261226-1");
     if (!response.ok) throw new Error("Artwork data request failed");
     const data = await response.json();
     if (!Array.isArray(data) || !data.length || data.some(art =>
