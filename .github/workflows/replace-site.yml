@@ -1,0 +1,59 @@
+name: Publish replacement gallery
+on:
+  push:
+    paths:
+      - '.github/workflows/replace-site.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: replacement-gallery
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: host
+      - uses: actions/checkout@v4
+        with:
+          repository: Arods7/new
+          ref: 808a16050f9d0755d5bb6bcb34334ecbc7b9c3fa
+          path: site
+          persist-credentials: false
+      - name: Mirror validated gallery into hosting repository
+        shell: python
+        run: |
+          import pathlib, subprocess, shutil
+          host = pathlib.Path('host')
+          source = pathlib.Path('site')
+          tracked = subprocess.check_output(['git', '-C', str(host), 'ls-files', '-z']).decode().split('\0')
+          for name in tracked:
+              if name and not name.startswith('.github/'):
+                  subprocess.run(['git', '-C', str(host), 'rm', '-f', '--', name], check=True)
+          for item in source.iterdir():
+              if item.name in ('.git', '.github'):
+                  continue
+              target = host / item.name
+              if item.is_dir():
+                  shutil.copytree(item, target, dirs_exist_ok=True)
+              else:
+                  shutil.copy2(item, target)
+          subprocess.run(['git', '-C', str(host), 'config', 'user.name', 'github-actions[bot]'], check=True)
+          subprocess.run(['git', '-C', str(host), 'config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com'], check=True)
+          subprocess.run(['git', '-C', str(host), 'add', '--all'], check=True)
+          if subprocess.run(['git', '-C', str(host), 'diff', '--cached', '--quiet']).returncode:
+              subprocess.run(['git', '-C', str(host), 'commit', '-m', 'Publish validated Arods7/new gallery (808a160)'], check=True)
+              subprocess.run(['git', '-C', str(host), 'push', 'origin', 'HEAD:main'], check=True)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy gallery
+        id: deployment
+        uses: actions/deploy-pages@v4
