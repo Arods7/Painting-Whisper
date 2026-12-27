@@ -547,3 +547,48 @@ html[data-theme="dark"] .arch-no { color: var(--mist-100); }
 .utility-btn:hover { border-color: var(--ink-soft); }
 .utility-btn:disabled { opacity: .65; cursor: wait; }
 @media (max-width: 680px) { .header-controls { grid-column: 1 / -1; justify-content: center; } }
+
+/* PW monogram and stepped Mist gallery frames */
+.brand-mark svg { width: 35px; height: 35px; }
+:root {
+  --frame-hi: var(--mist-200); --frame-lo: var(--mist-500);
+  --frame-line: var(--mist-400); --frame-mat: var(--mist-50);
+}
+html[data-theme="dark"] {
+  --frame-hi: var(--mist-500); --frame-lo: var(--mist-800);
+  --frame-line: var(--mist-600); --frame-mat: var(--mist-900);
+}
+.shelf > .wrap {
+  border: 1px solid var(--line); border-radius: 12px; padding: 26px;
+  background: var(--paper2); box-shadow: inset 0 0 0 5px var(--paper);
+}
+.mini, .arch-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 3px;
+  padding: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.05);
+}
+.mini-frame, .arch-top {
+  display: block; position: relative; padding: 14px; background: var(--frame-mat);
+  border: 6px solid var(--frame-lo);
+  border-image: linear-gradient(135deg, var(--frame-hi), var(--frame-lo) 45%, var(--frame-hi) 70%, var(--frame-lo)) 1;
+  box-shadow: 0 5px 12px rgba(0,0,0,.16), inset 0 0 0 1px var(--frame-line);
+}
+.mini-frame::before, .arch-top::before {
+  content: ""; position: absolute; inset: 5px; border: 1px solid var(--line); pointer-events: none;
+}
+.shelf-grid .mini-frame img, .archive-grid .arch-top img {
+  display: block; width: 100%; height: 185px; aspect-ratio: auto;
+  object-fit: contain; background: var(--frame-mat);
+  box-shadow: 0 1px 5px rgba(0,0,0,.12);
+}
+.shelf-grid .mini-frame img { height: 155px; }
+.arch-body { padding: 18px 4px 4px; }
+.arch-no { top: 3px; inset-inline-start: 3px; z-index: 1; font-size: 11px; padding: 1px 6px; }
+.arch-today { bottom: 3px; left: 3px; z-index: 1; }
+.mini-title { margin-top: 5px; }
+@media (max-width: 600px) {
+  .shelf > .wrap { padding: 18px 12px; border-radius: 8px; }
+  .mini, .arch-card { padding: 8px; }
+  .mini-frame, .arch-top { padding: 9px; border-width: 4px; }
+  .shelf-grid .mini-frame img, .archive-grid .arch-top img { height: 145px; }
+  .shelf-head { flex-wrap: wrap; gap: 8px; }
+}
