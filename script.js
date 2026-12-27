@@ -83,7 +83,7 @@
       ["سال", a.year_fa],
       ["تکنیک", a.medium_fa],
       ["ابعاد", a.dims_fa],
-      ["محلِ نگهداری", a.location_fa ? a.location_fa : (a.credit_fa||"").replace(/^مجموعه‌ی /, "موزه‌ی هنر شیکاگو · ") + (a.location_fa ? "" : (a.on_view ? " · " + onViewFa["true"] : " · " + onViewFa["false"]))]
+      ["مجموعهٔ نگهدارنده", a.location_fa || ""]
     ].filter(function (f) { return typeof f[1] === "string" && f[1].trim(); }).forEach(function (f) {
       var row = el("div", "fact");
       row.appendChild(el("dt", null, f[0]));
@@ -91,6 +91,15 @@
       facts.appendChild(row);
     });
     return facts;
+  }
+  function artworkCredit(a) {
+    var note = "توضیح کوتاه تحریریه دربارهٔ اثر";
+    if (a.source_url) note += ' · <a target="_blank" rel="noopener noreferrer" href="' + esc(a.source_url) + '">منبع اثر</a>';
+    return note;
+  }
+  function yearValue(a) {
+    var match = a.en_year.match(/\d{4}/);
+    return match ? Number(match[0]) : Infinity;
   }
   function chipsRow(a) {
     var styles = el("div", "styles-row");
@@ -164,7 +173,7 @@
     card.appendChild(whisperBox(a));
     card.appendChild(paletteRow(a));
     card.appendChild(el("p", "credit-note",
-      "متنِ روایت، برگردانِ آزاد از سندِ رسمیِ موزه‌ی هنر شیکاگو است · تصویر: نسخه‌ی مالکیتِ عمومی (ویکی‌مدیا کامانز)"));
+      artworkCredit(a)));
 
     grid.appendChild(card);
     host.appendChild(grid);
@@ -240,8 +249,8 @@
           return norm(a.fa + " " + a.en + " " + a.artist_fa + " " + a.artist_en + " " + a.year_fa + " " + a.en_year + " " + a.medium_fa).indexOf(q) !== -1;
         });
       }
-      if (state.sort === "old") list.sort(function (a, b) { return parseInt(a.en_year, 10) - parseInt(b.en_year, 10); });
-      else if (state.sort === "new") list.sort(function (a, b) { return parseInt(b.en_year, 10) - parseInt(a.en_year, 10); });
+      if (state.sort === "old") list.sort(function (a, b) { return yearValue(a) - yearValue(b); });
+      else if (state.sort === "new") list.sort(function (a, b) { return yearValue(b) - yearValue(a); });
       else if (state.sort === "artist") list.sort(function (a, b) { return a.artist_fa.localeCompare(b.artist_fa, "fa"); });
       else if (state.sort === "title") list.sort(function (a, b) { return a.fa.localeCompare(b.fa, "fa"); });
       return list;
@@ -368,7 +377,7 @@
       body.appendChild(whisperBox(a));
       body.appendChild(paletteRow(a));
       body.appendChild(el("p", "credit-note",
-        "برگردانِ آزاد از سندِ رسمیِ موزه‌ی هنر شیکاگو · تصویر: مالکیتِ عمومی (ویکی‌مدیا کامانز)"));
+        artworkCredit(a)));
 
       m.appendChild(close);
       m.appendChild(fig);
@@ -410,12 +419,12 @@
   var stat2 = document.getElementById("stat-artists");
   if (stat2) {
     var artists = {};
-    ART.forEach(function (a) { artists[a.artist_en] = 1; });
+    ART.forEach(function (a) { artists[a.artist_en.normalize("NFD").replace(/[\u0300-\u036f]/g, "")] = 1; });
     stat2.textContent = Object.keys(artists).length.toLocaleString("fa-IR");
   }
   var stat3 = document.getElementById("stat-years");
   if (stat3) {
-    var ys = ART.map(function (a) { return parseInt(a.en_year, 10); }).filter(Boolean);
-    stat3.textContent = Math.min.apply(null, ys).toLocaleString("fa-IR");
+    var ys = ART.map(function (a) { return yearValue(a); }).filter(Boolean);
+    stat3.textContent = Math.min.apply(null, ys).toLocaleString("fa-IR", { useGrouping: false });
   }
 })();
