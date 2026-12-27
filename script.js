@@ -77,10 +77,17 @@
   }
   var onViewFa = { true: "در تالارِ موزه", false: "در انبارِ موزه (نمایش ندارد)" };
 
+  function artistName(a) { return a.artist_name_fa || a.artist_fa.split(" (")[0]; }
+  function nationalityTag(a, linked) {
+    if (!a.nationality_fa) return "";
+    var label = esc(a.nationality_fa);
+    if (!linked) return '<span class="nationality-tag" aria-label="ملیت هنرمند: ' + label + '">' + label + '</span>';
+    return '<a class="nationality-tag" href="archive.html?v=layout-20261227-1&amp;nationality=' + encodeURIComponent(a.nationality_fa) + '" aria-label="فیلتر آرشیو بر اساس ملیت: ' + label + '">' + label + '</a>';
+  }
   function factsDl(a) {
     var facts = el("dl", "facts");
     [
-      ["هنرمند", a.artist_fa],
+      ["هنرمند", artistName(a)],
       ["سال", a.year_fa],
       ["تکنیک", a.medium_fa],
       ["ابعاد", a.dims_fa],
@@ -88,7 +95,7 @@
     ].filter(function (f) { return typeof f[1] === "string" && f[1].trim(); }).forEach(function (f) {
       var row = el("div", "fact");
       row.appendChild(el("dt", null, f[0]));
-      row.appendChild(el("dd", null, esc(f[1])));
+      row.appendChild(el("dd", f[0] === "هنرمند" ? "artist-identity" : null, esc(f[1]) + (f[0] === "هنرمند" ? nationalityTag(a, true) : "")));
       facts.appendChild(row);
     });
     return facts;
@@ -177,10 +184,12 @@
 
     // کارت اطلاعات
     var card = el("div", "info-card");
-    card.appendChild(el("span", "badge-day", "نقاشیِ امروز"));
-    card.appendChild(el("p", "paint-no", "تابلوِ شمارهٔ " + ((dayNo % ART.length) + 1) + " از " + ART.length));
     card.appendChild(el("h2", "title-fa", esc(a.fa)));
     card.appendChild(el("p", "title-en", esc(a.en) + " · " + esc(a.artist_en)));
+    var context = el("div", "art-context");
+    context.appendChild(el("span", "badge-day", "نقاشیِ امروز"));
+    context.appendChild(el("span", "paint-no", "تابلوِ شمارهٔ " + ((dayNo % ART.length) + 1) + " از " + ART.length));
+    card.appendChild(context);
     card.appendChild(factsDl(a));
     card.appendChild(chipsRow(a));
     card.appendChild(el("p", "desc", esc(a.desc_fa)));
@@ -204,12 +213,12 @@
     for (var i = 0; i < Math.min(4, others.length); i++) {
       var x = others[(shift + i) % others.length];
       var link = el("a", "mini");
-      link.href = "archive.html?v=gallery-20261226-1#art-" + x.key;
+      link.href = "archive.html?v=layout-20261227-1#art-" + x.key;
       link.innerHTML =
         '<span class="mini-frame"><img src="thumbs/' + x.key + '.webp" alt="' + esc(x.fa) + '" loading="lazy"></span>' +
-        '<span class="mini-date">' + esc(x.year_fa.split(" ")[0]) + "</span>" +
+        '<span class="mini-date">' + esc(x.year_fa) + "</span>" +
         '<span class="mini-title">' + esc(x.fa) + "</span>" +
-        '<span class="mini-artist">' + esc(x.artist_fa.split(" (")[0]) + "</span>";
+        '<span class="mini-artist">' + esc(artistName(x)) + "</span>" + nationalityTag(x, false);
       grid.appendChild(link);
     }
   }
@@ -244,7 +253,7 @@
      ============================================================ */
   var archGrid = document.getElementById("archive-grid");
   if (archGrid) {
-    var state = { q: "", style: "همه", sort: "old" };
+    var state = { q: "", style: "همه", sort: "old", nationality: new URLSearchParams(location.search).get("nationality") || "" };
 
     /* نرمال‌سازی متنِ جست‌وجو: ی/ك عربی، نیم‌فاصله، حروفِ کوچک */
     function norm(s) {
@@ -259,10 +268,13 @@
       if (state.style !== "همه") {
         list = list.filter(function (a) { return a.styles_fa.indexOf(state.style) !== -1; });
       }
+      if (state.nationality) {
+        list = list.filter(function (a) { return a.nationality_fa === state.nationality; });
+      }
       if (state.q) {
         var q = norm(state.q);
         list = list.filter(function (a) {
-          return norm(a.fa + " " + a.en + " " + a.artist_fa + " " + a.artist_en + " " + a.year_fa + " " + a.en_year + " " + a.medium_fa).indexOf(q) !== -1;
+          return norm(a.fa + " " + a.en + " " + a.artist_fa + " " + a.artist_en + " " + a.year_fa + " " + a.en_year + " " + a.medium_fa + " " + (a.nationality_fa || "")).indexOf(q) !== -1;
         });
       }
       if (state.sort === "old") list.sort(function (a, b) { return yearValue(a) - yearValue(b); });
@@ -290,7 +302,7 @@
         body.innerHTML =
           '<span class="arch-fa">' + esc(a.fa) + "</span>" +
           '<span class="arch-en">' + esc(a.en) + "</span>" +
-          '<span class="arch-meta"><b>' + esc(a.artist_fa.split(" (")[0]) + "</b> · " + esc(a.year_fa) + "</span>" +
+          '<span class="arch-meta"><b>' + esc(artistName(a)) + '</b><span class="arch-details"><span>' + esc(a.year_fa) + '</span>' + nationalityTag(a, false) + '</span></span>' +
           '<span class="arch-medium">' + esc(a.medium_fa) + "</span>";
         var top = el("div", "arch-top");
         var img = document.createElement("img");
@@ -309,6 +321,28 @@
       }
     }
 
+    /* Nationality categories combine with search, style and sorting. */
+    var nationalityCounts = {};
+    ART.forEach(function (a) { if (a.nationality_fa) nationalityCounts[a.nationality_fa] = (nationalityCounts[a.nationality_fa] || 0) + 1; });
+    if (!nationalityCounts[state.nationality]) state.nationality = "";
+    var nationalitySelect = document.getElementById("arch-nationality");
+    if (nationalitySelect) {
+      Object.keys(nationalityCounts).sort(function(a,b) { return a.localeCompare(b,"fa"); }).forEach(function(nationality) {
+        var option = el("option"); option.value = nationality;
+        option.textContent = nationality + " (" + nationalityCounts[nationality].toLocaleString("fa-IR") + ")";
+        nationalitySelect.appendChild(option);
+      });
+      nationalitySelect.value = state.nationality;
+      nationalitySelect.addEventListener("change", function () {
+        state.nationality = nationalitySelect.value;
+        var url = new URL(location.href);
+        if (state.nationality) url.searchParams.set("nationality", state.nationality);
+        else url.searchParams.delete("nationality");
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+        renderArchive();
+      });
+    }
+
     /* فیلترِ سبک */
     var set = {};
     ART.forEach(function (a) { a.styles_fa.forEach(function (s) { set[s] = 1; }); });
@@ -318,10 +352,12 @@
       var b = el("button", "filter-btn", c);
       b.type = "button";
       if (c === "همه") b.classList.add("is-on");
+      b.setAttribute("aria-pressed", String(c === "همه"));
       b.addEventListener("click", function () {
         state.style = c;
-        row.querySelectorAll(".filter-btn").forEach(function (x) { x.classList.remove("is-on"); });
+        row.querySelectorAll(".filter-btn").forEach(function (x) { x.classList.remove("is-on"); x.setAttribute("aria-pressed", "false"); });
         b.classList.add("is-on");
+        b.setAttribute("aria-pressed", "true");
         renderArchive();
       });
       row.appendChild(b);
@@ -384,9 +420,10 @@
       fig.appendChild(frame);
 
       var body = el("div", "m-body");
-      if (a.key === todayKey) body.appendChild(el("span", "badge-day", "نقاشیِ امروز"));
+
       body.appendChild(el("h3", "title-fa", esc(a.fa)));
       body.appendChild(el("p", "title-en", esc(a.en) + " · " + esc(a.artist_en)));
+      if (a.key === todayKey) body.appendChild(el("div", "art-context", '<span class="badge-day">نقاشیِ امروز</span>'));
       body.appendChild(factsDl(a));
       body.appendChild(chipsRow(a));
       body.appendChild(el("p", "desc", esc(a.desc_fa)));
@@ -428,7 +465,7 @@
       if (a) openModal(a);
     });
 
-    /* ورود با لینکِ عمیق: archive.html?v=gallery-20261226-1#art-KEY */
+    /* ورود با لینکِ عمیق: archive.html?v=layout-20261227-1#art-KEY */
     if (location.hash.indexOf("#art-") === 0) {
       var key = location.hash.replace("#art-", "");
       var deep = ART.filter(function (x) { return x.key === key; })[0];

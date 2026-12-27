@@ -23,7 +23,9 @@ window.ARTWORKS = [
       "#666667"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://archive.artic.edu/seurat/seurat_overview.html"
+    "source_url": "https://archive.artic.edu/seurat/seurat_overview.html",
+    "artist_name_fa": "ژرژ سورا",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "bedroom",
@@ -46,7 +48,9 @@ window.ARTWORKS = [
       "#745c2f"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://archive.artic.edu/van-gogh-bedrooms/about-paintings"
+    "source_url": "https://archive.artic.edu/van-gogh-bedrooms/about-paintings",
+    "artist_name_fa": "ونسان ون‌گوگ",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "paris_rainy",
@@ -71,7 +75,9 @@ window.ARTWORKS = [
       "#6f7574"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://archive.artic.edu/500ways/artwork/20684"
+    "source_url": "https://archive.artic.edu/500ways/artwork/20684",
+    "artist_name_fa": "گوستاو کایبوت",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "childs_bath",
@@ -96,7 +102,9 @@ window.ARTWORKS = [
       "#918b8e"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://archive.artic.edu/homer_exhb/assets/Rsrc_001087.pdf#page=40"
+    "source_url": "https://archive.artic.edu/homer_exhb/assets/Rsrc_001087.pdf#page=40",
+    "artist_name_fa": "مری کاسات",
+    "nationality_fa": "آمریکایی"
   },
   {
     "key": "water_lilies",
@@ -118,7 +126,9 @@ window.ARTWORKS = [
       "#839b9e"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://publications.artic.edu/node/135621"
+    "source_url": "https://publications.artic.edu/node/135621",
+    "artist_name_fa": "کلود مونه",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "moulin_rouge",
@@ -141,7 +151,9 @@ window.ARTWORKS = [
       "#65633e"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://artsandculture.google.com/asset/at-the-moulin-rouge-henri-de-toulouse-lautrec-french-1864-1901/pAGg8GwiHleSkA"
+    "source_url": "https://artsandculture.google.com/asset/at-the-moulin-rouge-henri-de-toulouse-lautrec-french-1864-1901/pAGg8GwiHleSkA",
+    "artist_name_fa": "هانری دو تولوز-لوترک",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "two_sisters",
@@ -166,7 +178,9 @@ window.ARTWORKS = [
       "#3a3b32"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://publications.artic.edu/node/135639"
+    "source_url": "https://publications.artic.edu/node/135639",
+    "artist_name_fa": "پیر-اوگوست رنوار",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "pourville",
@@ -190,7 +204,9 @@ window.ARTWORKS = [
       "#7b7f6c"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://publications.artic.edu/node/134338"
+    "source_url": "https://publications.artic.edu/node/134338",
+    "artist_name_fa": "کلود مونه",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "basket_of_apples",
@@ -214,7 +230,9 @@ window.ARTWORKS = [
       "#6b6e59"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://www.cezannecatalogue.com/catalogue/entry.php?id=776"
+    "source_url": "https://www.cezannecatalogue.com/catalogue/entry.php?id=776",
+    "artist_name_fa": "پل سزان",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "song_lark",
@@ -237,7 +255,9 @@ window.ARTWORKS = [
       "#39332e"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://julesbreton.com/le-chant-de-lalouette-the-song-of-the-lark/"
+    "source_url": "https://julesbreton.com/le-chant-de-lalouette-the-song-of-the-lark/",
+    "artist_name_fa": "ژول برتون",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "herring_net",
@@ -261,7 +281,9 @@ window.ARTWORKS = [
       "#858470"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://archive.artic.edu/homer_exhb/artwork/25865"
+    "source_url": "https://archive.artic.edu/homer_exhb/artwork/25865",
+    "artist_name_fa": "وینسلو هومر",
+    "nationality_fa": "آمریکایی"
   },
   {
     "key": "assumption",
@@ -286,7 +308,9 @@ window.ARTWORKS = [
       "#59463b"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://archive.artic.edu/360degrees/artwork/87479"
+    "source_url": "https://archive.artic.edu/360degrees/artwork/87479",
+    "artist_name_fa": "ال‌گروکو — دومنیکوس تئوتوکوپولوس",
+    "nationality_fa": "یونانی"
   },
   {
     "key": "jesus_mocked",
@@ -310,7 +334,9 @@ window.ARTWORKS = [
       "#343028"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://publications.artic.edu/node/134726"
+    "source_url": "https://publications.artic.edu/node/134726",
+    "artist_name_fa": "ادوارد مانه",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "millinery",
@@ -334,7 +360,9 @@ window.ARTWORKS = [
       "#5a5449"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://shop.artic.edu/collections/by-artwork/products/289108"
+    "source_url": "https://shop.artic.edu/collections/by-artwork/products/289108",
+    "artist_name_fa": "ادگار دگا",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "why_angry",
@@ -358,7 +386,9 @@ window.ARTWORKS = [
       "#9c8d6d"
     ],
     "source_url": "https://publications.artic.edu/gauguin/reader/gauguinart/section/140411/p-26",
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "artist_name_fa": "پل گوگن",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "wheatstacks",
@@ -382,7 +412,9 @@ window.ARTWORKS = [
       "#6a6f8b"
     ],
     "source_url": "https://publications.artic.edu/node/135599",
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "artist_name_fa": "کلود مونه",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "normandy_train",
@@ -407,7 +439,9 @@ window.ARTWORKS = [
       "#3d4e54"
     ],
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
-    "source_url": "https://publications.artic.edu/node/134334"
+    "source_url": "https://publications.artic.edu/node/134334",
+    "artist_name_fa": "کلود مونه",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "starry_night",
@@ -430,7 +464,9 @@ window.ARTWORKS = [
       "#3d5176",
       "#323f5f"
     ],
-    "source_url": "https://www.moma.org/collection/works/79802"
+    "source_url": "https://www.moma.org/collection/works/79802",
+    "artist_name_fa": "وینسنت ون‌گوگ",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "sunflowers",
@@ -453,7 +489,9 @@ window.ARTWORKS = [
       "#efe788",
       "#c7bc5d"
     ],
-    "source_url": "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers"
+    "source_url": "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers",
+    "artist_name_fa": "وینسنت ون‌گوگ",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "mona_lisa",
@@ -476,7 +514,9 @@ window.ARTWORKS = [
       "#331e25",
       "#49302b"
     ],
-    "source_url": "https://collections.louvre.fr/ark:/53355/cl010062370"
+    "source_url": "https://collections.louvre.fr/ark:/53355/cl010062370",
+    "artist_name_fa": "لئوناردو داوینچی",
+    "nationality_fa": "ایتالیایی"
   },
   {
     "key": "girl_pearl",
@@ -500,7 +540,9 @@ window.ARTWORKS = [
       "#c5b298"
     ],
     "source_url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring",
-    "image_file": "web_images/girl_pearl.jpg"
+    "image_file": "web_images/girl_pearl.jpg",
+    "artist_name_fa": "یوهانس ورمیر",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "great_wave",
@@ -523,7 +565,9 @@ window.ARTWORKS = [
       "#f4ecd2",
       "#f8f4e0"
     ],
-    "source_url": "https://www.metmuseum.org/art/collection/search/39799"
+    "source_url": "https://www.metmuseum.org/art/collection/search/39799",
+    "artist_name_fa": "کاتسوشیکا هوکوسای",
+    "nationality_fa": "ژاپنی"
   },
   {
     "key": "birth_venus",
@@ -546,7 +590,9 @@ window.ARTWORKS = [
       "#cec8a5",
       "#e2dabe"
     ],
-    "source_url": "https://www.uffizi.it/en/artworks/birth-of-venus"
+    "source_url": "https://www.uffizi.it/en/artworks/birth-of-venus",
+    "artist_name_fa": "ساندرو بوتیچلی",
+    "nationality_fa": "ایتالیایی"
   },
   {
     "key": "last_supper",
@@ -570,7 +616,9 @@ window.ARTWORKS = [
       "#b3a59b"
     ],
     "source_url": "https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/",
-    "image_file": "web_images/last_supper.jpg"
+    "image_file": "web_images/last_supper.jpg",
+    "artist_name_fa": "لئوناردو داوینچی",
+    "nationality_fa": "ایتالیایی"
   },
   {
     "key": "night_watch",
@@ -593,7 +641,9 @@ window.ARTWORKS = [
       "#171308",
       "#211609"
     ],
-    "source_url": "https://www.rijksmuseum.nl/en/collection/object/The-Night-Watch-Militia-Company-of-District-II-under-the-Command-of-Captain-Frans-Banninck-Cocq--3137deb45cd7765f9a76084a16c99544"
+    "source_url": "https://www.rijksmuseum.nl/en/collection/object/The-Night-Watch-Militia-Company-of-District-II-under-the-Command-of-Captain-Frans-Banninck-Cocq--3137deb45cd7765f9a76084a16c99544",
+    "artist_name_fa": "رامبراند",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "kiss_klimt",
@@ -616,7 +666,9 @@ window.ARTWORKS = [
       "#c6ad57",
       "#a3a061"
     ],
-    "source_url": "https://sammlung.belvedere.at/objects/6678/der-kuss-liebespaar"
+    "source_url": "https://sammlung.belvedere.at/objects/6678/der-kuss-liebespaar",
+    "artist_name_fa": "گوستاو کلیمت",
+    "nationality_fa": "اتریشی"
   },
   {
     "key": "scream",
@@ -639,7 +691,9 @@ window.ARTWORKS = [
       "#825647",
       "#87755e"
     ],
-    "source_url": "https://www.mynewsdesk.com/uk/nasjonalmuseet/pressreleases/national-museum-of-norway-infrared-scans-reveal-author-of-hidden-graffiti-on-edvard-munchs-original-painting-of-the-scream-3075318"
+    "source_url": "https://www.mynewsdesk.com/uk/nasjonalmuseet/pressreleases/national-museum-of-norway-infrared-scans-reveal-author-of-hidden-graffiti-on-edvard-munchs-original-painting-of-the-scream-3075318",
+    "artist_name_fa": "ادوارد مونک",
+    "nationality_fa": "نروژی"
   },
   {
     "key": "liberty_leading",
@@ -662,7 +716,9 @@ window.ARTWORKS = [
       "#94969c",
       "#c7cbcd"
     ],
-    "source_url": "https://collections.louvre.fr/ark:/53355/cl010065872"
+    "source_url": "https://collections.louvre.fr/ark:/53355/cl010065872",
+    "artist_name_fa": "اوژن دلاکروا",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "wanderer_fog",
@@ -685,7 +741,9 @@ window.ARTWORKS = [
       "#cec9c7",
       "#6f7071"
     ],
-    "source_url": "https://www.hamburger-kunsthalle.de/en/news/wanderer-above-sea-fog-caspar-david-friedrich"
+    "source_url": "https://www.hamburger-kunsthalle.de/en/news/wanderer-above-sea-fog-caspar-david-friedrich",
+    "artist_name_fa": "کاسپار داوید فریدریش",
+    "nationality_fa": "آلمانی"
   },
   {
     "key": "hay_wain",
@@ -708,7 +766,9 @@ window.ARTWORKS = [
       "#655e48",
       "#343020"
     ],
-    "source_url": "https://www.nationalgallery.org.uk/paintings/john-constable-the-hay-wain"
+    "source_url": "https://www.nationalgallery.org.uk/paintings/john-constable-the-hay-wain",
+    "artist_name_fa": "جان کانستبل",
+    "nationality_fa": "انگلیسی"
   },
   {
     "key": "olympia",
@@ -731,7 +791,9 @@ window.ARTWORKS = [
       "#252420",
       "#5a574a"
     ],
-    "source_url": "https://www.musee-orsay.fr/en/artworks/olympia-712"
+    "source_url": "https://www.musee-orsay.fr/en/artworks/olympia-712",
+    "artist_name_fa": "ادوار مانه",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "luncheon_boating",
@@ -754,7 +816,9 @@ window.ARTWORKS = [
       "#c2ada4",
       "#dccfc8"
     ],
-    "source_url": "https://www.phillipscollection.org/collection/luncheon-boating-party"
+    "source_url": "https://www.phillipscollection.org/collection/luncheon-boating-party",
+    "artist_name_fa": "پیر-اوگوست رنوار",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "dance_class",
@@ -777,7 +841,9 @@ window.ARTWORKS = [
       "#9e947e",
       "#bdb1a7"
     ],
-    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/la-classe-de-danse-1151"
+    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/la-classe-de-danse-1151",
+    "artist_name_fa": "ادگار دگا",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "impression_sunrise",
@@ -800,7 +866,9 @@ window.ARTWORKS = [
       "#827666",
       "#878371"
     ],
-    "source_url": "https://www.marmottan.fr/notice/4014/"
+    "source_url": "https://www.marmottan.fr/notice/4014/",
+    "artist_name_fa": "کلود مونه",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "poppy_field",
@@ -823,7 +891,9 @@ window.ARTWORKS = [
       "#7f7558",
       "#b8bcad"
     ],
-    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/coquelicots-1010"
+    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/coquelicots-1010",
+    "artist_name_fa": "کلود مونه",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "wheatfield_crows",
@@ -846,7 +916,9 @@ window.ARTWORKS = [
       "#404f74",
       "#a6a162"
     ],
-    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0149v1962"
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0149v1962",
+    "artist_name_fa": "وینسنت ون‌گوگ",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "mont_sainte",
@@ -869,7 +941,9 @@ window.ARTWORKS = [
       "#9ca5a7",
       "#aaaaa1"
     ],
-    "source_url": "https://www.metmuseum.org/art/collection/search/435877"
+    "source_url": "https://www.metmuseum.org/art/collection/search/435877",
+    "artist_name_fa": "پل سزان",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "las_meninas",
@@ -893,7 +967,9 @@ window.ARTWORKS = [
       "#765a3b"
     ],
     "source_url": "https://boletin.museodelprado.es/index.php/bmp/en/article/download/1542/1542/1542#page=2",
-    "image_file": "web_images/las_meninas.jpg"
+    "image_file": "web_images/las_meninas.jpg",
+    "artist_name_fa": "دیه‌گو ولاسکز",
+    "nationality_fa": "اسپانیایی"
   },
   {
     "key": "creation_adam",
@@ -916,7 +992,9 @@ window.ARTWORKS = [
       "#c6b89d",
       "#e6dec6"
     ],
-    "source_url": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta/storie-centrali/creazione-di-adamo.html"
+    "source_url": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta/storie-centrali/creazione-di-adamo.html",
+    "artist_name_fa": "میکل‌آنژ",
+    "nationality_fa": "ایتالیایی"
   },
   {
     "key": "arnolfini",
@@ -939,7 +1017,9 @@ window.ARTWORKS = [
       "#46421d",
       "#716544"
     ],
-    "source_url": "https://www.nationalgallery.org.uk/painting-items/jan-van-eyck-the-arnolfini-portrait"
+    "source_url": "https://www.nationalgallery.org.uk/painting-items/jan-van-eyck-the-arnolfini-portrait",
+    "artist_name_fa": "یان ون‌آیک",
+    "nationality_fa": "فلاندری"
   },
   {
     "key": "hunters_snow",
@@ -962,7 +1042,9 @@ window.ARTWORKS = [
       "#c2b99e",
       "#e8dec4"
     ],
-    "source_url": "https://zeitendernatur.khm.at/en/chapter-ii-the-seasons-a-la-bruegel/"
+    "source_url": "https://zeitendernatur.khm.at/en/chapter-ii-the-seasons-a-la-bruegel/",
+    "artist_name_fa": "پیتر بروگل بزرگ",
+    "nationality_fa": "فلاندری"
   },
   {
     "key": "garden_delights",
@@ -985,7 +1067,9 @@ window.ARTWORKS = [
       "#949f76",
       "#bcb489"
     ],
-    "source_url": "https://www.youtube.com/watch?v=kyssdNQTyqw"
+    "source_url": "https://www.youtube.com/watch?v=kyssdNQTyqw",
+    "artist_name_fa": "هیرونیموس بوش",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "american_gothic",
@@ -1008,7 +1092,9 @@ window.ARTWORKS = [
       "#b4beab",
       "#b0a98f"
     ],
-    "source_url": "https://www.si.edu/object/american-gothic:npg_1930.934_AIC"
+    "source_url": "https://www.si.edu/object/american-gothic:npg_1930.934_AIC",
+    "artist_name_fa": "گرنت وود",
+    "nationality_fa": "آمریکایی"
   },
   {
     "key": "composition_viii",
@@ -1031,7 +1117,9 @@ window.ARTWORKS = [
       "#e6dfc0",
       "#ece6cd"
     ],
-    "source_url": "https://www.guggenheim.org/artwork/1924"
+    "source_url": "https://www.guggenheim.org/artwork/1924",
+    "artist_name_fa": "واسیلی کاندینسکی",
+    "nationality_fa": "روسی"
   },
   {
     "key": "ophelia",
@@ -1054,7 +1142,9 @@ window.ARTWORKS = [
       "#6a6f38",
       "#ada783"
     ],
-    "source_url": "https://shop.tate.org.uk/john-everett-millais-ophelia/johmll001.html"
+    "source_url": "https://shop.tate.org.uk/john-everett-millais-ophelia/johmll001.html",
+    "artist_name_fa": "جان اورت میله",
+    "nationality_fa": "انگلیسی"
   },
   {
     "key": "fighting_temeraire",
@@ -1077,7 +1167,9 @@ window.ARTWORKS = [
       "#9c9380",
       "#ada898"
     ],
-    "source_url": "https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire/"
+    "source_url": "https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire/",
+    "artist_name_fa": "ج. م. و. ترنر",
+    "nationality_fa": "انگلیسی"
   },
   {
     "key": "gleaners",
@@ -1100,7 +1192,9 @@ window.ARTWORKS = [
       "#c1b5a4",
       "#d4c4b2"
     ],
-    "source_url": "https://www.musee-orsay.fr/en/artworks/des-glaneuses-342"
+    "source_url": "https://www.musee-orsay.fr/en/artworks/des-glaneuses-342",
+    "artist_name_fa": "ژان-فرانسوا میله",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "saturn_son",
@@ -1123,7 +1217,9 @@ window.ARTWORKS = [
       "#161b25",
       "#101723"
     ],
-    "source_url": "https://old.fundaciongoyaenaragon.es/goya/obra/catalogo/?ficha=660"
+    "source_url": "https://old.fundaciongoyaenaragon.es/goya/obra/catalogo/?ficha=660",
+    "artist_name_fa": "فرانسیسکو گویا",
+    "nationality_fa": "اسپانیایی"
   },
   {
     "key": "lady_shalott",
@@ -1146,7 +1242,9 @@ window.ARTWORKS = [
       "#937357",
       "#43302b"
     ],
-    "source_url": "https://shop.tate.org.uk/john-william-waterhouse-lady-of-shalott/johwat002.html"
+    "source_url": "https://shop.tate.org.uk/john-william-waterhouse-lady-of-shalott/johwat002.html",
+    "artist_name_fa": "جان ویلیام واترهاوس",
+    "nationality_fa": "انگلیسی"
   },
   {
     "key": "cafe_terrace",
@@ -1170,7 +1268,9 @@ window.ARTWORKS = [
       "#74714b"
     ],
     "source_url": "https://www.krollermuller.nl/en/what-s-on/exhibitions/join-vincent-on-his-terrace",
-    "image_file": "web_images/cafe_terrace.jpg"
+    "image_file": "web_images/cafe_terrace.jpg",
+    "artist_name_fa": "وینسنت ون‌گوگ",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "cardplayers",
@@ -1193,7 +1293,9 @@ window.ARTWORKS = [
       "#7c5f36",
       "#9b8248"
     ],
-    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/les-joueurs-de-cartes-1312"
+    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/les-joueurs-de-cartes-1312",
+    "artist_name_fa": "پل سزان",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "tahitian_women",
@@ -1216,7 +1318,9 @@ window.ARTWORKS = [
       "#b9987a",
       "#c7af92"
     ],
-    "source_url": "https://www.musee-orsay.fr/en/artworks/femmes-de-tahiti-290"
+    "source_url": "https://www.musee-orsay.fr/en/artworks/femmes-de-tahiti-290",
+    "artist_name_fa": "پل گوگن",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "blue_boy",
@@ -1239,7 +1343,9 @@ window.ARTWORKS = [
       "#1a2125",
       "#2a2925"
     ],
-    "source_url": "https://www.huntington.org/digital-classroom-resources/blue-boy-0"
+    "source_url": "https://www.huntington.org/digital-classroom-resources/blue-boy-0",
+    "artist_name_fa": "توماس گینزبورو",
+    "nationality_fa": "انگلیسی"
   },
   {
     "key": "sleeping_gypsy",
@@ -1262,7 +1368,9 @@ window.ARTWORKS = [
       "#6a8f94",
       "#91aba5"
     ],
-    "source_url": "https://www.moma.org/collection/works/80172"
+    "source_url": "https://www.moma.org/collection/works/80172",
+    "artist_name_fa": "آنری روسو",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "school_athens",
@@ -1285,7 +1393,9 @@ window.ARTWORKS = [
       "#c1b495",
       "#ddd5b5"
     ],
-    "source_url": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanza-della-segnatura/scuola-di-atene.html"
+    "source_url": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanza-della-segnatura/scuola-di-atene.html",
+    "artist_name_fa": "رافائل",
+    "nationality_fa": "ایتالیایی"
   },
   {
     "key": "third_may",
@@ -1308,7 +1418,9 @@ window.ARTWORKS = [
       "#755b3e",
       "#a4845c"
     ],
-    "source_url": "https://boletin.museodelprado.es/index.php/bmp/en/article/download/1529/1529/1529#page=3"
+    "source_url": "https://boletin.museodelprado.es/index.php/bmp/en/article/download/1529/1529/1529#page=3",
+    "artist_name_fa": "فرانسیسکو گویا",
+    "nationality_fa": "اسپانیایی"
   },
   {
     "key": "pearl_balance",
@@ -1331,7 +1443,9 @@ window.ARTWORKS = [
       "#1e1810",
       "#15110e"
     ],
-    "source_url": "https://www.nga.gov/artworks/1236-woman-holding-balance"
+    "source_url": "https://www.nga.gov/artworks/1236-woman-holding-balance",
+    "artist_name_fa": "یوهانس ورمیر",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "milkmaid",
@@ -1354,7 +1468,9 @@ window.ARTWORKS = [
       "#b4b09b",
       "#a6a08a"
     ],
-    "source_url": "https://www.rijksmuseum.nl/en/collection/object/The-Milkmaid--42dd0e658c2979aec8e144d2357c55c0"
+    "source_url": "https://www.rijksmuseum.nl/en/collection/object/The-Milkmaid--42dd0e658c2979aec8e144d2357c55c0",
+    "artist_name_fa": "یوهانس ورمیر",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "anatomy_tulp",
@@ -1377,7 +1493,9 @@ window.ARTWORKS = [
       "#171009",
       "#76644f"
     ],
-    "source_url": "https://www.mauritshuis.nl/en/our-collection/artworks/146-the-anatomy-lesson-of-dr-nicolaes-tulp"
+    "source_url": "https://www.mauritshuis.nl/en/our-collection/artworks/146-the-anatomy-lesson-of-dr-nicolaes-tulp",
+    "artist_name_fa": "رامبراند",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "vg_bandaged",
@@ -1400,7 +1518,9 @@ window.ARTWORKS = [
       "#c8dfae",
       "#bebe9c"
     ],
-    "source_url": "https://courtauld.ac.uk/highlights/self-portrait-with-bandaged-ear/"
+    "source_url": "https://courtauld.ac.uk/highlights/self-portrait-with-bandaged-ear/",
+    "artist_name_fa": "وینسنت ون‌گوگ",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "irises",
@@ -1423,7 +1543,9 @@ window.ARTWORKS = [
       "#6f846b",
       "#88ab87"
     ],
-    "source_url": "https://www.getty.edu/art/collection/object/103JNH"
+    "source_url": "https://www.getty.edu/art/collection/object/103JNH",
+    "artist_name_fa": "وینسنت ون‌گوگ",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "rouen_cathedral",
@@ -1446,7 +1568,9 @@ window.ARTWORKS = [
       "#b69384",
       "#cbaf9e"
     ],
-    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/la-cathedrale-de-rouen-le-portail-et-la-tour-saint-romain-plein-soleil-1285"
+    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/la-cathedrale-de-rouen-le-portail-et-la-tour-saint-romain-plein-soleil-1285",
+    "artist_name_fa": "کلود مونه",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "woman_parasol",
@@ -1469,7 +1593,9 @@ window.ARTWORKS = [
       "#97a4ab",
       "#b0b5b2"
     ],
-    "source_url": "https://www.nga.gov/artworks/61379-woman-parasol-madame-monet-and-her-son"
+    "source_url": "https://www.nga.gov/artworks/61379-woman-parasol-madame-monet-and-her-son",
+    "artist_name_fa": "کلود مونه",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "dance_bougival",
@@ -1492,7 +1618,9 @@ window.ARTWORKS = [
       "#b5ac9d",
       "#c7bdae"
     ],
-    "source_url": "https://www.mfa.org/exhibition/renoir-and-love"
+    "source_url": "https://www.mfa.org/exhibition/renoir-and-love",
+    "artist_name_fa": "پیر-اوگوست رنوار",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "moulin_galette",
@@ -1515,7 +1643,9 @@ window.ARTWORKS = [
       "#212f2f",
       "#434033"
     ],
-    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/bal-du-moulin-de-la-galette-497"
+    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/bal-du-moulin-de-la-galette-497",
+    "artist_name_fa": "پیر-اوگوست رنوار",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "absinthe",
@@ -1538,7 +1668,9 @@ window.ARTWORKS = [
       "#4e4333",
       "#bfb792"
     ],
-    "source_url": "https://www.musee-orsay.fr/en/artworks/dans-un-cafe-1147"
+    "source_url": "https://www.musee-orsay.fr/en/artworks/dans-un-cafe-1147",
+    "artist_name_fa": "ادگار دگا",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "bar_folies",
@@ -1561,7 +1693,9 @@ window.ARTWORKS = [
       "#99958e",
       "#b3ada4"
     ],
-    "source_url": "https://courtauld.ac.uk/highlights/a-bar-at-the-folies-bergere/"
+    "source_url": "https://courtauld.ac.uk/highlights/a-bar-at-the-folies-bergere/",
+    "artist_name_fa": "ادوار مانه",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "breakfast_grass",
@@ -1585,7 +1719,9 @@ window.ARTWORKS = [
       "#999372"
     ],
     "source_url": "https://www.musee-orsay.fr/fr/oeuvres/le-dejeuner-sur-lherbe-904",
-    "image_file": "web_images/breakfast_grass.jpg"
+    "image_file": "web_images/breakfast_grass.jpg",
+    "artist_name_fa": "ادوار مانه",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "bathers_asnieres",
@@ -1608,7 +1744,9 @@ window.ARTWORKS = [
       "#b7bab6",
       "#d9d6c9"
     ],
-    "source_url": "https://www.nationalgallery.org.uk/paintings/georges-seurat-bathers-at-asnieres"
+    "source_url": "https://www.nationalgallery.org.uk/paintings/georges-seurat-bathers-at-asnieres",
+    "artist_name_fa": "ژرژ سورا",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "spirit_dead",
@@ -1631,7 +1769,9 @@ window.ARTWORKS = [
       "#beae8a",
       "#937567"
     ],
-    "source_url": "https://buffaloakg.org/timelines/spotlights"
+    "source_url": "https://buffaloakg.org/timelines/spotlights",
+    "artist_name_fa": "پل گوگن",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "large_bathers",
@@ -1654,7 +1794,9 @@ window.ARTWORKS = [
       "#8b9290",
       "#a2a199"
     ],
-    "source_url": "https://www.philamuseum.org/exhibitions/cezanne-in-philadelphia-collections"
+    "source_url": "https://www.philamuseum.org/exhibitions/cezanne-in-philadelphia-collections",
+    "artist_name_fa": "پل سزان",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "klimt_judith",
@@ -1677,7 +1819,9 @@ window.ARTWORKS = [
       "#a49069",
       "#c0aa72"
     ],
-    "source_url": "https://sammlung.belvedere.at/objects/3492/judith"
+    "source_url": "https://sammlung.belvedere.at/objects/3492/judith",
+    "artist_name_fa": "گوستاو کلیمت",
+    "nationality_fa": "اتریشی"
   },
   {
     "key": "munch_madonna",
@@ -1700,7 +1844,9 @@ window.ARTWORKS = [
       "#b69a71",
       "#877960"
     ],
-    "source_url": "https://www.munch.no/en/our-collection/madonna"
+    "source_url": "https://www.munch.no/en/our-collection/madonna",
+    "artist_name_fa": "ادوارد مونک",
+    "nationality_fa": "نروژی"
   },
   {
     "key": "mondrian_broadway",
@@ -1724,7 +1870,9 @@ window.ARTWORKS = [
       "#f3f4f2"
     ],
     "source_url": "https://www.moma.org/collection/works/78682",
-    "image_file": "web_images/mondrian_broadway.jpg"
+    "image_file": "web_images/mondrian_broadway.jpg",
+    "artist_name_fa": "پیت موندریان",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "hokusai_fuji",
@@ -1747,7 +1895,9 @@ window.ARTWORKS = [
       "#c8c5af",
       "#f8efde"
     ],
-    "source_url": "https://www.metmuseum.org/art/collection/search/57007"
+    "source_url": "https://www.metmuseum.org/art/collection/search/57007",
+    "artist_name_fa": "کاتسوشیکا هوکوسای",
+    "nationality_fa": "ژاپنی"
   },
   {
     "key": "vermeer_astronomer",
@@ -1770,7 +1920,9 @@ window.ARTWORKS = [
       "#201c10",
       "#4b4627"
     ],
-    "source_url": "https://collections.louvre.fr/ark:/53355/cl010064324"
+    "source_url": "https://collections.louvre.fr/ark:/53355/cl010064324",
+    "artist_name_fa": "یوهانس ورمیر",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "titian_venus",
@@ -1793,7 +1945,9 @@ window.ARTWORKS = [
       "#521b12",
       "#1f1315"
     ],
-    "source_url": "https://www.uffizi.it/en/artworks/venus-urbino-titian"
+    "source_url": "https://www.uffizi.it/en/artworks/venus-urbino-titian",
+    "artist_name_fa": "تیتسیان",
+    "nationality_fa": "ایتالیایی"
   },
   {
     "key": "caravaggio_calling",
@@ -1816,7 +1970,9 @@ window.ARTWORKS = [
       "#534734",
       "#171716"
     ],
-    "source_url": "https://turismoroma.it/sites/default/files/Monografia%20Caravaggio_WEB_0.pdf#page=1"
+    "source_url": "https://turismoroma.it/sites/default/files/Monografia%20Caravaggio_WEB_0.pdf#page=1",
+    "artist_name_fa": "کاراواجو",
+    "nationality_fa": "ایتالیایی"
   },
   {
     "key": "judith_beheading",
@@ -1840,7 +1996,9 @@ window.ARTWORKS = [
       "#341c13"
     ],
     "source_url": "https://www.uffizi.it/en/artworks/judith-beheading-holofernes",
-    "image_file": "web_images/judith_beheading.jpg"
+    "image_file": "web_images/judith_beheading.jpg",
+    "artist_name_fa": "آرتمیزیا جنتیلسکی",
+    "nationality_fa": "ایتالیایی"
   },
   {
     "key": "bruegel_babel",
@@ -1863,7 +2021,9 @@ window.ARTWORKS = [
       "#e5e0ce",
       "#c9c6af"
     ],
-    "source_url": "https://press.khm.at/fileadmin/content/KHM/Presse/2018/Bruegel/PT_Bruegel_E.pdf#page=8"
+    "source_url": "https://press.khm.at/fileadmin/content/KHM/Presse/2018/Bruegel/PT_Bruegel_E.pdf#page=8",
+    "artist_name_fa": "پیتر بروگل بزرگ",
+    "nationality_fa": "فلاندری"
   },
   {
     "key": "durer_hare",
@@ -1886,7 +2046,9 @@ window.ARTWORKS = [
       "#e6dbc9",
       "#c0b09b"
     ],
-    "source_url": "https://www.albertina.at/site/assets/files/23306/pm_collecting_for_the_future_final_en.pdf#page=17"
+    "source_url": "https://www.albertina.at/site/assets/files/23306/pm_collecting_for_the_future_final_en.pdf#page=17",
+    "artist_name_fa": "آلبرشت دورر",
+    "nationality_fa": "آلمانی"
   },
   {
     "key": "whistler_mother",
@@ -1909,7 +2071,9 @@ window.ARTWORKS = [
       "#595642",
       "#999586"
     ],
-    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/arrangement-en-gris-et-noir-ndeg1-974"
+    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/arrangement-en-gris-et-noir-ndeg1-974",
+    "artist_name_fa": "جیمز ویسلر",
+    "nationality_fa": "آمریکایی"
   },
   {
     "key": "sargent_madame_x",
@@ -1932,7 +2096,9 @@ window.ARTWORKS = [
       "#30291d",
       "#7c6955"
     ],
-    "source_url": "https://www.metmuseum.org/art/collection/search/12127"
+    "source_url": "https://www.metmuseum.org/art/collection/search/12127",
+    "artist_name_fa": "جان سینگر سارجنت",
+    "nationality_fa": "آمریکایی"
   },
   {
     "key": "malevich_square",
@@ -1955,7 +2121,9 @@ window.ARTWORKS = [
       "#d7d8d4",
       "#b9bab8"
     ],
-    "source_url": "https://www.hermitagemuseum.org/what-s-on/2949b3ed7dcc8d4533f768c9e3f7da6e?lng=en"
+    "source_url": "https://www.hermitagemuseum.org/what-s-on/2949b3ed7dcc8d4533f768c9e3f7da6e?lng=en",
+    "artist_name_fa": "کازیمیر مالویچ",
+    "nationality_fa": "روسی"
   },
   {
     "key": "ingres_odalisque",
@@ -1978,7 +2146,9 @@ window.ARTWORKS = [
       "#4a4c54",
       "#313a4c"
     ],
-    "source_url": "https://collections.louvre.fr/ark:/53355/cl010065566"
+    "source_url": "https://collections.louvre.fr/ark:/53355/cl010065566",
+    "artist_name_fa": "ژان-اوگوست آنگر",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "view_delft",
@@ -2001,7 +2171,9 @@ window.ARTWORKS = [
       "#d2d1cf",
       "#d2bda3"
     ],
-    "source_url": "https://www.mauritshuis.nl/en/our-collection/artworks/92-view-of-delft"
+    "source_url": "https://www.mauritshuis.nl/en/our-collection/artworks/92-view-of-delft",
+    "artist_name_fa": "یوهانس ورمیر",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "prodigal_son",
@@ -2024,7 +2196,9 @@ window.ARTWORKS = [
       "#894f1a",
       "#52270f"
     ],
-    "source_url": "https://www.hermitagemuseum.org/digital-collection/43413?lng=en"
+    "source_url": "https://www.hermitagemuseum.org/digital-collection/43413?lng=en",
+    "artist_name_fa": "رامبراند",
+    "nationality_fa": "هلندی"
   },
   {
     "key": "sistine_madonna",
@@ -2047,7 +2221,9 @@ window.ARTWORKS = [
       "#6e4e32",
       "#36402f"
     ],
-    "source_url": "https://www.skd.museum/fileadmin/userfiles/SKD_allgemein/Publikationen/Jahresberichte/SKD_Annual_Report_2021.pdf#page=29"
+    "source_url": "https://www.skd.museum/fileadmin/userfiles/SKD_allgemein/Publikationen/Jahresberichte/SKD_Annual_Report_2021.pdf#page=29",
+    "artist_name_fa": "رافائل",
+    "nationality_fa": "ایتالیایی"
   },
   {
     "key": "ambassadors",
@@ -2070,7 +2246,9 @@ window.ARTWORKS = [
       "#191810",
       "#2c1d16"
     ],
-    "source_url": "https://www.nationalgallery.org.uk/paintings/hans-holbein-the-younger-the-ambassadors"
+    "source_url": "https://www.nationalgallery.org.uk/paintings/hans-holbein-the-younger-the-ambassadors",
+    "artist_name_fa": "هانس هولباین",
+    "nationality_fa": "آلمانی"
   },
   {
     "key": "raft_medusa",
@@ -2093,7 +2271,9 @@ window.ARTWORKS = [
       "#705d48",
       "#aa9176"
     ],
-    "source_url": "https://collections.louvre.fr/en/ark:/53355/cl010059199"
+    "source_url": "https://collections.louvre.fr/en/ark:/53355/cl010059199",
+    "artist_name_fa": "تئودور ژریکو",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "death_marat",
@@ -2116,7 +2296,9 @@ window.ARTWORKS = [
       "#7f6031",
       "#a88545"
     ],
-    "source_url": "https://fine-arts-museum.be/fr/la-collection/jacques-louis-david-marat-assassine"
+    "source_url": "https://fine-arts-museum.be/fr/la-collection/jacques-louis-david-marat-assassine",
+    "artist_name_fa": "ژاک-لوئی داوید",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "oath_horatii",
@@ -2139,7 +2321,9 @@ window.ARTWORKS = [
       "#302c25",
       "#423223"
     ],
-    "source_url": "https://collections.louvre.fr/ark:/53355/cl010062239"
+    "source_url": "https://collections.louvre.fr/ark:/53355/cl010062239",
+    "artist_name_fa": "ژاک-لوئی داوید",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "fragonard_swing",
@@ -2162,7 +2346,9 @@ window.ARTWORKS = [
       "#353830",
       "#272c27"
     ],
-    "source_url": "https://www.wallacecollection.org/explore/collection/search-the-collection/les-hazards-heureux-de-lescarpolette-swing/"
+    "source_url": "https://www.wallacecollection.org/explore/collection/search-the-collection/les-hazards-heureux-de-lescarpolette-swing/",
+    "artist_name_fa": "ژان-اونوره فراگونار",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "watteau_cythera",
@@ -2185,7 +2371,9 @@ window.ARTWORKS = [
       "#7c5c2f",
       "#5b5632"
     ],
-    "source_url": "https://collections.louvre.fr/ark:/53355/cl010061995"
+    "source_url": "https://collections.louvre.fr/ark:/53355/cl010061995",
+    "artist_name_fa": "آنتوان واتو",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "yellow_christ",
@@ -2208,7 +2396,9 @@ window.ARTWORKS = [
       "#9f8a5b",
       "#af9c7f"
     ],
-    "source_url": "https://buffaloakg.org/events/directors-lecture-series/directors-lecture-series-2016%E2%80%932017"
+    "source_url": "https://buffaloakg.org/events/directors-lecture-series/directors-lecture-series-2016%E2%80%932017",
+    "artist_name_fa": "پل گوگن",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "rousseau_dream",
@@ -2231,7 +2421,9 @@ window.ARTWORKS = [
       "#3a4836",
       "#5d6950"
     ],
-    "source_url": "https://www.moma.org/collection/works/79277"
+    "source_url": "https://www.moma.org/collection/works/79277",
+    "artist_name_fa": "آنری روسو",
+    "nationality_fa": "فرانسوی"
   },
   {
     "key": "ninth_wave",
@@ -2254,7 +2446,9 @@ window.ARTWORKS = [
       "#c69d6e",
       "#e0c17a"
     ],
-    "source_url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/zh_2202/?lang=en"
+    "source_url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/zh_2202/?lang=en",
+    "artist_name_fa": "ایوان آیوازوفسکی",
+    "nationality_fa": "روسی-ارمنی"
   },
   {
     "key": "lady_ermine",
@@ -2277,7 +2471,9 @@ window.ARTWORKS = [
       "#79603e",
       "#100f05"
     ],
-    "source_url": "https://mnk.pl/en/collections/lady-with-an-ermine/"
+    "source_url": "https://mnk.pl/en/collections/lady-with-an-ermine/",
+    "artist_name_fa": "لئوناردو داوینچی",
+    "nationality_fa": "ایتالیایی"
   },
   {
     "key": "rokeby_venus",
@@ -2300,7 +2496,9 @@ window.ARTWORKS = [
       "#50352f",
       "#512223"
     ],
-    "source_url": "https://www.nationalgallery.org.uk/paintings/diego-velazquez-the-toilet-of-venus-the-rokeby-venus/"
+    "source_url": "https://www.nationalgallery.org.uk/paintings/diego-velazquez-the-toilet-of-venus-the-rokeby-venus/",
+    "artist_name_fa": "دیه‌گو ولاسکز",
+    "nationality_fa": "اسپانیایی"
   },
   {
     "key": "reza_lovers",
@@ -2323,6 +2521,8 @@ window.ARTWORKS = [
       "#79614e",
       "#c3b08c"
     ],
-    "source_url": "https://www.metmuseum.org/art/collection/search/451023"
+    "source_url": "https://www.metmuseum.org/art/collection/search/451023",
+    "artist_name_fa": "رضا عباسی",
+    "nationality_fa": "ایرانی"
   }
 ];
