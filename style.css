@@ -1,13 +1,13 @@
 /* ================================================================
    Painting Whisper — retro museum style
    Palette:
-   paper    #f3ecdd   (کاغذ کهنه)
-   paper2   #eaddc4   (کاغذ تیره‌تر)
-   ink      #221a12   (جوهری)
-   ink-soft #5a4c3a   (قهوه‌ای خاکی)
-   lacquer  #a13a2a   (لاکی/آجری)
-   brass    #a07d2e   (برنجی)
-   sage     #5e6e58   (سبز موزه‌ای)
+   paper    var(--mist-50)   (کاغذ کهنه)
+   paper2   var(--mist-100)   (کاغذ تیره‌تر)
+   ink      var(--mist-950)   (جوهری)
+   ink-soft var(--mist-600)   (قهوه‌ای خاکی)
+   lacquer  var(--mist-700)   (لاکی/آجری)
+   brass    var(--mist-600)   (برنجی)
+   sage     var(--mist-700)   (سبز موزه‌ای)
    ================================================================ */
 
 @font-face {
@@ -33,18 +33,29 @@
 }
 
 :root {
-  --paper: #f3ecdd;
-  --paper2: #eaddc4;
-  --paper3: #e2d2b4;
-  --ink: #221a12;
-  --ink-soft: #5a4c3a;
-  --lacquer: #a13a2a;
-  --brass: #a07d2e;
-  --sage: #5e6e58;
-  --line: #c9b892;
+  --mist-50: oklch(98.7% 0.002 197.1);
+  --mist-100: oklch(96.3% 0.002 197.1);
+  --mist-200: oklch(92.5% 0.005 214.3);
+  --mist-300: oklch(87.2% 0.007 219.6);
+  --mist-400: oklch(72.3% 0.014 214.4);
+  --mist-500: oklch(56% 0.021 213.5);
+  --mist-600: oklch(45% 0.017 213.2);
+  --mist-700: oklch(37.8% 0.015 216);
+  --mist-800: oklch(27.5% 0.011 216.9);
+  --mist-900: oklch(21.8% 0.008 223.9);
+  --mist-950: oklch(14.8% 0.004 228.8);
+  --paper: var(--mist-50);
+  --paper2: var(--mist-100);
+  --paper3: var(--mist-200);
+  --ink: var(--mist-950);
+  --ink-soft: var(--mist-600);
+  --lacquer: var(--mist-700);
+  --brass: var(--mist-600);
+  --sage: var(--mist-700);
+  --line: var(--mist-300);
   --serif: "Vazirmatn", serif;
   --display: "Lalezar", "Vazirmatn", serif;
-  --shadow-frame: 0 1px 0 rgba(255,255,255,.5) inset, 0 10px 30px rgba(34,26,18,.18);
+  --shadow-frame: 0 1px 0 rgba(255,255,255,.5) inset, 0 10px 30px rgba(20,25,27,.18);
 }
 
 * { box-sizing: border-box; }
@@ -69,7 +80,7 @@ body {
 .grain {
   position: fixed; inset: 0; pointer-events: none; z-index: 40;
   opacity: .5; mix-blend-mode: multiply;
-  background-image: radial-gradient(rgba(90,70,40,.10) 1px, transparent 1.1px);
+  background-image: radial-gradient(rgba(80,100,105,.10) 1px, transparent 1.1px);
   background-size: 5px 5px;
 }
 
@@ -176,11 +187,11 @@ a:focus-visible, button:focus-visible {
 }
 .art-frame img {
   display: block; width: 100%; height: auto;
-  border: 1px solid rgba(34,26,18,.35);
-  box-shadow: 0 6px 22px rgba(34,26,18,.28);
-  filter: saturate(.94) contrast(.98) sepia(.06);
+  border: 1px solid rgba(20,25,27,.35);
+  box-shadow: 0 6px 22px rgba(20,25,27,.28);
+  filter: none;
 }
-.mat { background: #efe6d2; padding: 10px; }
+.mat { background: var(--mist-100); padding: 10px; }
 .fig-cap {
   margin-top: 12px; text-align: center;
   font-size: 13px; color: var(--ink-soft); line-height: 1.7;
@@ -200,7 +211,7 @@ a:focus-visible, button:focus-visible {
   background: var(--lacquer); color: #fff;
   font-size: 13px; letter-spacing: .12em; font-weight: 700;
   padding: 4px 14px; border-radius: 999px;
-  box-shadow: 0 2px 0 rgba(34,26,18,.4);
+  box-shadow: 0 2px 0 rgba(20,25,27,.4);
 }
 .paint-no {
   font-family: var(--display);
@@ -229,7 +240,7 @@ a:focus-visible, button:focus-visible {
   border: 1.5px solid var(--sage); color: var(--sage);
   border-radius: 999px; padding: 2px 12px;
 }
-.desc { font-size: 15.8px; margin: 0; color: #33291d; }
+.desc { font-size: 15.8px; margin: 0; color: var(--mist-800); }
 
 /* زمزمه */
 .whisper {
@@ -251,8 +262,8 @@ a:focus-visible, button:focus-visible {
 .swatches { display: flex; gap: 6px; }
 .swatch {
   width: 30px; height: 30px; border-radius: 50%;
-  border: 1.5px solid rgba(34,26,18,.45);
-  box-shadow: 0 1px 3px rgba(34,26,18,.25);
+  border: 1.5px solid rgba(20,25,27,.45);
+  box-shadow: 0 1px 3px rgba(20,25,27,.25);
 }
 .credit-note { margin-top: 14px; font-size: 12.5px; color: var(--ink-soft); }
 .credit-note a { color: var(--sage); }
@@ -275,7 +286,7 @@ a:focus-visible, button:focus-visible {
   font-size: clamp(20px, 3vw, 27px); line-height: 1.8; margin: 0;
   max-width: 760px; margin-inline: auto;
 }
-.quote-by { margin: 10px 0 0; font-size: 14px; color: #cbb98f; letter-spacing: .08em; }
+.quote-by { margin: 10px 0 0; font-size: 14px; color: var(--mist-300); letter-spacing: .08em; }
 
 /* ============ SHELF ============ */
 .shelf { padding: 44px 0 54px; }
@@ -304,12 +315,12 @@ a:focus-visible, button:focus-visible {
 }
 .mini:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 24px rgba(34,26,18,.16);
+  box-shadow: 0 12px 24px rgba(20,25,27,.16);
   border-color: var(--ink);
 }
 .mini-frame {
   border: 1px solid var(--ink);
-  background: #efe6d2; padding: 6px;
+  background: var(--mist-100); padding: 6px;
 }
 .mini img { display: block; width: 100%; height: 150px; object-fit: cover; }
 .mini-date { font-size: 11.5px; color: var(--brass); letter-spacing: .1em; font-weight: 700; margin-top: 9px; }
@@ -344,12 +355,12 @@ a:focus-visible, button:focus-visible {
   display: flex; flex-direction: column;
   transition: box-shadow .18s ease, transform .18s ease;
 }
-.arch-card:hover { box-shadow: 0 14px 28px rgba(34,26,18,.15); transform: translateY(-3px); }
-.arch-top { position: relative; border-bottom: 1.5px solid var(--line); background: #efe6d2; }
+.arch-card:hover { box-shadow: 0 14px 28px rgba(20,25,27,.15); transform: translateY(-3px); }
+.arch-top { position: relative; border-bottom: 1.5px solid var(--line); background: var(--mist-100); }
 .arch-top img { display: block; width: 100%; height: 190px; object-fit: cover; }
 .arch-no {
   position: absolute; top: 10px; inset-inline-start: 10px;
-  background: rgba(34,26,18,.82); color: var(--paper);
+  background: rgba(20,25,27,.82); color: var(--paper);
   font-size: 11.5px; letter-spacing: .1em; padding: 2px 10px; border-radius: 999px;
 }
 .arch-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
@@ -366,7 +377,7 @@ a:focus-visible, button:focus-visible {
 .about-body { padding: 10px 0 50px; max-width: 760px; margin-inline: auto; }
 .about-body h2 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 30px 0 8px; }
 .about-body h2::after { content: ""; display: block; width: 54px; height: 2.5px; background: var(--brass); margin-top: 5px; }
-.about-body p { font-size: 16px; color: #33291d; margin: 8px 0; }
+.about-body p { font-size: 16px; color: var(--mist-800); margin: 8px 0; }
 .about-list { padding-inline-start: 22px; font-size: 15.5px; }
 .about-list li { margin-bottom: 8px; }
 .source-note {
@@ -426,7 +437,7 @@ a:focus-visible, button:focus-visible {
 .search-wrap{position:relative;flex:1 1 240px;min-width:200px}
 .search-ic{position:absolute;top:50%;right:14px;transform:translateY(-50%);font-size:20px;color:var(--ink-soft);pointer-events:none}
 .arch-search{width:100%;padding:12px 42px 12px 16px;border:1.5px solid var(--line);background:var(--paper2);font-family:inherit;font-size:15px;color:var(--ink);border-radius:2px;box-shadow:3px 3px 0 var(--shadow-sm)}
-.arch-search:focus{outline:none;border-color:var(--brass);box-shadow:3px 3px 0 rgba(160,125,46,.25)}
+.arch-search:focus{outline:none;border-color:var(--brass);box-shadow:3px 3px 0 rgba(80,100,105,.25)}
 .sort-wrap{display:flex;align-items:center;gap:10px}
 .sort-label{font-size:13px;color:var(--ink-soft);white-space:nowrap}
 .arch-sort{padding:11px 14px;border:1.5px solid var(--line);background:var(--paper2);font-family:inherit;font-size:14px;color:var(--ink);border-radius:2px;cursor:pointer}
@@ -439,7 +450,7 @@ a:focus-visible, button:focus-visible {
 .empty-note{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:40px 20px;font-style:italic}
 
 /* ============ مودالِ جزئیات ============ */
-.modal-back{position:fixed;inset:0;background:rgba(24,17,10,.72);z-index:900;display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
+.modal-back{position:fixed;inset:0;background:rgba(20,25,27,.72);z-index:900;display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
 .modal{position:relative;background:var(--paper);max-width:960px;width:100%;max-height:92vh;overflow-y:auto;border:1.5px solid var(--line);box-shadow:10px 10px 0 var(--shadow);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
 .modal::before{content:"";position:sticky;top:0;grid-column:1/-1;height:8px;display:block;background:var(--lacquer)}
 .modal-close{position:absolute;top:14px;left:14px;z-index:5;width:38px;height:38px;border:1.5px solid var(--line);background:var(--paper2);color:var(--ink);font-size:16px;cursor:pointer;border-radius:999px;line-height:1}
@@ -459,34 +470,49 @@ a:focus-visible, button:focus-visible {
 }
 
 /* ===== v2 refinements ===== */
-body{background:radial-gradient(1200px 500px at 50% -100px,#fbf6ea,transparent),var(--paper)}
+body{background:radial-gradient(1200px 500px at 50% -100px,var(--mist-50),transparent),var(--paper)}
 .hero{padding:34px 0 0}.feature{padding:20px 0 30px}
 .shelf{padding:34px 0 40px}
 .shelf-grid,.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px;grid-auto-flow:dense}
 .shelf-grid>*,.archive-grid>*{min-width:0}
 .arch-card img,.shelf-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
 .arch-card,.shelf-grid a{transition:transform .25s,box-shadow .25s}
-.arch-card:hover,.shelf-grid a:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(34,26,18,.22)}
+.arch-card:hover,.shelf-grid a:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,25,27,.22)}
 .nav-tg{color:#fff!important;background:var(--sage);border-color:var(--sage)}
-.tg-band{margin-top:30px;background:linear-gradient(120deg,#2b2118,#4a3722);color:#f3ecdd;border-block:3px double var(--brass)}
+.tg-band{margin-top:30px;background:linear-gradient(120deg,var(--mist-900),var(--mist-800));color:var(--mist-50);border-block:3px double var(--brass)}
 .tg-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:30px;flex-wrap:wrap}
-.tg-text h2{font-family:var(--display);font-weight:400;font-size:28px;margin:0 0 4px;color:#f0d9a0}
+.tg-text h2{font-family:var(--display);font-weight:400;font-size:28px;margin:0 0 4px;color:var(--mist-100)}
 .tg-text p{margin:0;opacity:.88}
-.tg-btn{background:var(--brass);color:#fff;text-decoration:none;padding:12px 26px;border-radius:999px;font-weight:700;direction:ltr;box-shadow:0 4px 0 #6d531b}
-.tg-btn:hover{background:#b8913a}
+.tg-btn{background:var(--brass);color:#fff;text-decoration:none;padding:12px 26px;border-radius:999px;font-weight:700;direction:ltr;box-shadow:0 4px 0 var(--mist-800)}
+.tg-btn:hover{background:var(--mist-700)}
 .mplayer{position:fixed;inset-inline-start:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);padding:7px 10px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:calc(100vw - 32px)}
 .mplayer button{background:var(--brass);color:#fff;border:0;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:13px}
 .mp-title{font-size:12.5px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mplayer.is-on .mp-btn{animation:pw 1.8s infinite}
-@keyframes pw{50%{box-shadow:0 0 0 7px rgba(160,125,46,.25)}}
+@keyframes pw{50%{box-shadow:0 0 0 7px rgba(80,100,105,.25)}}
 @media(max-width:600px){.mp-title{display:none}.shelf-grid,.archive-grid{grid-template-columns:repeat(2,1fr);gap:12px}.tg-text h2{font-size:22px}}
 
 .art-frame-wrap{position:sticky;top:90px;align-self:start}
 @media(max-width:860px){.art-frame-wrap{position:static}}
 /* full-picture display: never crop paintings */
-.mini img{object-fit:contain;background:#1d1812;height:170px}
-.arch-top img{object-fit:contain;background:#1d1812;height:230px}
-.arch-card img,.shelf-grid img{aspect-ratio:1/1;object-fit:contain;background:#1d1812}
+.mini img{object-fit:contain;background:var(--mist-900);height:170px}
+.arch-top img{object-fit:contain;background:var(--mist-900);height:230px}
+.arch-card img,.shelf-grid img{aspect-ratio:1/1;object-fit:contain;background:var(--mist-900)}
 
 .date-strip{direction:rtl;text-align:right;justify-content:flex-start}
 .date-strip #greg-date{direction:ltr;unicode-bidi:isolate}
+
+/* Mist surfaces and quotation attribution */
+body { background: var(--mist-50); }
+.grain { opacity: .16; }
+.quote-credit { font-size: 14px; font-weight: 400; line-height: 1.9; margin: 10px 0 0; color: var(--ink-soft); }
+.whisper .quote-credit { font-size: 14px; font-weight: 400; margin-top: 10px; color: var(--ink-soft); }
+.quote-credit a { color: inherit; text-underline-offset: 4px; }
+.wisdom .quote-credit { color: var(--mist-300); }
+.tg-inner { direction: ltr; }
+.tg-text { direction: rtl; text-align: right; }
+.tg-btn { flex-shrink: 0; }
+@media (max-width: 600px) {
+  .tg-inner { flex-direction: column; align-items: stretch; }
+  .tg-btn { align-self: flex-end; }
+}

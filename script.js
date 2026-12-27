@@ -97,10 +97,20 @@
     a.styles_fa.forEach(function (s) { styles.appendChild(el("span", "chip", esc(s))); });
     return styles;
   }
+  function quoteCredit(q) {
+    var credit = el("p", "quote-credit");
+    credit.appendChild(el("span", null, "— " + esc(q.by) + " · ترجمهٔ فارسی · "));
+    var source = el("a", null, "منبع نقل‌قول");
+    source.href = q.url; source.target = "_blank"; source.rel = "noopener noreferrer";
+    source.title = q.source; credit.appendChild(source);
+    return credit;
+  }
   function whisperBox(a) {
+    var q = window.ARTIST_QUOTES[ART.indexOf(a) % window.ARTIST_QUOTES.length];
     var w = el("div", "whisper");
-    w.appendChild(el("span", "whisper-label", "زمزمه‌ی امروز"));
-    w.appendChild(el("p", null, esc(a.whisper_fa)));
+    w.appendChild(el("span", "whisper-label", "زمزمه‌ای از هنرمندان"));
+    w.appendChild(el("p", null, "«" + esc(q.q) + "»"));
+    w.appendChild(quoteCredit(q));
     return w;
   }
   function paletteRow(a) {
@@ -181,22 +191,15 @@
   }
 
   /* ---------- گفتاوردِ روز ---------- */
-  var QUOTES = [
-    { q: "نقاشی، شعری است که دیدن آن را نمی‌دانند.", by: "پل سزان" },
-    { q: "من می‌خواهم به نقاشی‌هایی برسم که هرکس آنها را ببیند، با خود فکر کند: من هم همین را حس کرده‌ام.", by: "ادوارد مانیه" },
-    { q: "رنگ، در خودش قدرتی نهفته دارد؛ صدایی که مستقیم با روح حرف می‌زند.", by: "واسیلاری کاندینسکی" },
-    { q: "من رویاپدایی می‌کنم و سپس نقاشی می‌کنم.", by: "مارک شاگال" },
-    { q: "هنر، شستنِ غبارِ روزمره از روح است.", by: "پابلو پیکاسو" },
-    { q: "من اغلب اوقات، قبل از اینکه چیزی را ببینم، نقاشی‌اش می‌کنم.", by: "آندره ماسون" },
-    { q: "نقاشی، پُلی است میانِ روحِ نقاش و روحِ تماشاگر.", by: "واسیلاری کاندینسکی" }
-  ];
+  var QUOTES = window.ARTIST_QUOTES;
+
   function renderQuote(dayNo) {
     var qe = document.getElementById("daily-quote");
     var be = document.getElementById("daily-quote-by");
     if (!qe) return;
     var q = QUOTES[dayNo % QUOTES.length];
     qe.textContent = "«" + q.q + "»";
-    be.textContent = "— " + q.by;
+    be.replaceChildren(...quoteCredit(q).childNodes);
   }
 
   /* ---------- اجرای صفحه‌ی اصلی ---------- */
