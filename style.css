@@ -516,3 +516,6 @@ body { background: var(--mist-50); }
   .tg-inner { flex-direction: column; align-items: stretch; }
   .tg-btn { align-self: flex-end; }
 }
+
+/* Painting Whisper: canvas and whisper mark */
+.brand-mark svg { display: block; width: 34px; height: 34px; color: var(--ink); }
