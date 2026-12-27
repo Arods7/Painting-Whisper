@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Arods7/new
-          ref: 4b093fdce20c1538d7e50feb38cdf7c0dfa61d4a
+          ref: b086c1af9ab33f94814d10042686396ea752d64a
           path: site
           persist-credentials: false
       - name: Mirror validated gallery into hosting repository
