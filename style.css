@@ -519,3 +519,31 @@ body { background: var(--mist-50); }
 
 /* Painting Whisper: canvas and whisper mark */
 .brand-mark svg { display: block; width: 34px; height: 34px; color: var(--ink); }
+
+/* Mist dark palette; artwork pixels retain their original colors. */
+html[data-theme="dark"] {
+  --paper: var(--mist-950); --paper2: var(--mist-900); --paper3: var(--mist-800);
+  --ink: var(--mist-100); --ink-soft: var(--mist-400); --line: var(--mist-700);
+  --lacquer: var(--mist-300); --brass: var(--mist-400); --sage: var(--mist-300);
+}
+html[data-theme="dark"] body { background: var(--paper); }
+html[data-theme="dark"] .mat,
+html[data-theme="dark"] .mini-frame,
+html[data-theme="dark"] .arch-top { background: var(--paper2); }
+html[data-theme="dark"] .desc,
+html[data-theme="dark"] .about-body p { color: var(--mist-200); }
+html[data-theme="dark"] .nav-link.is-active,
+html[data-theme="dark"] .badge-day,
+html[data-theme="dark"] .nav-tg,
+html[data-theme="dark"] .mplayer button { color: var(--mist-950) !important; }
+html[data-theme="dark"] .wisdom,
+html[data-theme="dark"] .mplayer { background: var(--mist-900); color: var(--mist-100); }
+html[data-theme="dark"] .step-list li::before { background: var(--mist-300); color: var(--mist-950); }
+html[data-theme="dark"] .tg-btn { background: var(--mist-200); color: var(--mist-950); }
+html[data-theme="dark"] .tg-btn:hover { background: var(--mist-300); }
+html[data-theme="dark"] .arch-no { color: var(--mist-100); }
+.header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.utility-btn { font: inherit; font-size: 14px; cursor: pointer; border: 1px solid var(--line); background: var(--paper2); color: var(--ink); padding: 7px 12px; border-radius: 999px; }
+.utility-btn:hover { border-color: var(--ink-soft); }
+.utility-btn:disabled { opacity: .65; cursor: wait; }
+@media (max-width: 680px) { .header-controls { grid-column: 1 / -1; justify-content: center; } }
