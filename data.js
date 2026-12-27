@@ -1,4 +1,3 @@
-// Curated artwork records. Editorial descriptions are not museum quotations.
 window.ARTWORKS = [
   {
     "key": "grande_jatte",
@@ -23,7 +22,8 @@ window.ARTWORKS = [
       "#c3c2a6",
       "#666667"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://archive.artic.edu/seurat/seurat_overview.html"
   },
   {
     "key": "bedroom",
@@ -45,7 +45,8 @@ window.ARTWORKS = [
       "#a0a78c",
       "#745c2f"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://archive.artic.edu/van-gogh-bedrooms/about-paintings"
   },
   {
     "key": "paris_rainy",
@@ -69,7 +70,8 @@ window.ARTWORKS = [
       "#93867e",
       "#6f7574"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://archive.artic.edu/500ways/artwork/20684"
   },
   {
     "key": "childs_bath",
@@ -93,7 +95,8 @@ window.ARTWORKS = [
       "#393f42",
       "#918b8e"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://archive.artic.edu/homer_exhb/assets/Rsrc_001087.pdf#page=40"
   },
   {
     "key": "water_lilies",
@@ -114,7 +117,8 @@ window.ARTWORKS = [
       "#5c7384",
       "#839b9e"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://publications.artic.edu/node/135621"
   },
   {
     "key": "moulin_rouge",
@@ -136,7 +140,8 @@ window.ARTWORKS = [
       "#5c3b0e",
       "#65633e"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://artsandculture.google.com/asset/at-the-moulin-rouge-henri-de-toulouse-lautrec-french-1864-1901/pAGg8GwiHleSkA"
   },
   {
     "key": "two_sisters",
@@ -160,7 +165,8 @@ window.ARTWORKS = [
       "#bdbcb1",
       "#3a3b32"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://publications.artic.edu/node/135639"
   },
   {
     "key": "pourville",
@@ -183,7 +189,8 @@ window.ARTWORKS = [
       "#adb8bc",
       "#7b7f6c"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://publications.artic.edu/node/134338"
   },
   {
     "key": "basket_of_apples",
@@ -206,7 +213,8 @@ window.ARTWORKS = [
       "#4c412d",
       "#6b6e59"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://www.cezannecatalogue.com/catalogue/entry.php?id=776"
   },
   {
     "key": "song_lark",
@@ -228,7 +236,8 @@ window.ARTWORKS = [
       "#564939",
       "#39332e"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://julesbreton.com/le-chant-de-lalouette-the-song-of-the-lark/"
   },
   {
     "key": "herring_net",
@@ -251,7 +260,8 @@ window.ARTWORKS = [
       "#6e6858",
       "#858470"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://archive.artic.edu/homer_exhb/artwork/25865"
   },
   {
     "key": "assumption",
@@ -275,7 +285,8 @@ window.ARTWORKS = [
       "#a29c8a",
       "#59463b"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://archive.artic.edu/360degrees/artwork/87479"
   },
   {
     "key": "jesus_mocked",
@@ -298,7 +309,8 @@ window.ARTWORKS = [
       "#cbbaa0",
       "#343028"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://publications.artic.edu/node/134726"
   },
   {
     "key": "millinery",
@@ -321,7 +333,8 @@ window.ARTWORKS = [
       "#b89b71",
       "#5a5449"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://shop.artic.edu/collections/by-artwork/products/289108"
   },
   {
     "key": "why_angry",
@@ -393,7 +406,8 @@ window.ARTWORKS = [
       "#b0bcbd",
       "#3d4e54"
     ],
-    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو"
+    "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
+    "source_url": "https://publications.artic.edu/node/134334"
   },
   {
     "key": "starry_night",
@@ -415,7 +429,8 @@ window.ARTWORKS = [
       "#859690",
       "#3d5176",
       "#323f5f"
-    ]
+    ],
+    "source_url": "https://www.moma.org/collection/works/79802"
   },
   {
     "key": "sunflowers",
@@ -437,7 +452,8 @@ window.ARTWORKS = [
       "#e2d97e",
       "#efe788",
       "#c7bc5d"
-    ]
+    ],
+    "source_url": "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers"
   },
   {
     "key": "mona_lisa",
@@ -459,7 +475,8 @@ window.ARTWORKS = [
       "#1a1123",
       "#331e25",
       "#49302b"
-    ]
+    ],
+    "source_url": "https://collections.louvre.fr/ark:/53355/cl010062370"
   },
   {
     "key": "girl_pearl",
@@ -481,7 +498,9 @@ window.ARTWORKS = [
       "#413d31",
       "#8c7c61",
       "#c5b298"
-    ]
+    ],
+    "source_url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring",
+    "image_file": "web_images/girl_pearl.jpg"
   },
   {
     "key": "great_wave",
@@ -489,8 +508,8 @@ window.ARTWORKS = [
     "en": "The Great Wave off Kanagawa",
     "artist_fa": "کاتسوشیکا هوکوسای (ژاپنی)",
     "artist_en": "Katsushika Hokusai",
-    "year_fa": "≈۱۸۳۱",
-    "en_year": "≈1831",
+    "year_fa": "حدود ۱۸۳۰–۱۸۳۲",
+    "en_year": "c. 1830–1832",
     "medium_fa": "چاپ چوبی رنگی",
     "dims_fa": "",
     "credit_fa": "",
@@ -503,7 +522,8 @@ window.ARTWORKS = [
       "#526a7e",
       "#f4ecd2",
       "#f8f4e0"
-    ]
+    ],
+    "source_url": "https://www.metmuseum.org/art/collection/search/39799"
   },
   {
     "key": "birth_venus",
@@ -525,7 +545,8 @@ window.ARTWORKS = [
       "#bbac7f",
       "#cec8a5",
       "#e2dabe"
-    ]
+    ],
+    "source_url": "https://www.uffizi.it/en/artworks/birth-of-venus"
   },
   {
     "key": "last_supper",
@@ -533,8 +554,8 @@ window.ARTWORKS = [
     "en": "The Last Supper",
     "artist_fa": "لئوناردو داوینچی (ایتالیایی)",
     "artist_en": "Leonardo da Vinci",
-    "year_fa": "≈۱۴۹۸",
-    "en_year": "≈1498",
+    "year_fa": "۱۴۹۵–۱۴۹۸",
+    "en_year": "1495–1498",
     "medium_fa": "تمپرا و روغن روی گچ",
     "dims_fa": "",
     "credit_fa": "",
@@ -547,7 +568,9 @@ window.ARTWORKS = [
       "#746152",
       "#948275",
       "#b3a59b"
-    ]
+    ],
+    "source_url": "https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/",
+    "image_file": "web_images/last_supper.jpg"
   },
   {
     "key": "night_watch",
@@ -569,7 +592,8 @@ window.ARTWORKS = [
       "#725223",
       "#171308",
       "#211609"
-    ]
+    ],
+    "source_url": "https://www.rijksmuseum.nl/en/collection/object/The-Night-Watch-Militia-Company-of-District-II-under-the-Command-of-Captain-Frans-Banninck-Cocq--3137deb45cd7765f9a76084a16c99544"
   },
   {
     "key": "kiss_klimt",
@@ -577,8 +601,8 @@ window.ARTWORKS = [
     "en": "The Kiss",
     "artist_fa": "گوستاو کلیمت (اتریشی)",
     "artist_en": "Gustav Klimt",
-    "year_fa": "۱۹۰۷–۰۸",
-    "en_year": "1907–08",
+    "year_fa": "حدود ۱۹۰۷–۱۹۰۹",
+    "en_year": "c. 1907–1909",
     "medium_fa": "روغن و ورق طلا روی بوم",
     "dims_fa": "",
     "credit_fa": "",
@@ -591,7 +615,8 @@ window.ARTWORKS = [
       "#766235",
       "#c6ad57",
       "#a3a061"
-    ]
+    ],
+    "source_url": "https://sammlung.belvedere.at/objects/6678/der-kuss-liebespaar"
   },
   {
     "key": "scream",
@@ -604,7 +629,7 @@ window.ARTWORKS = [
     "medium_fa": "تمپرا و پاستل روی مقوا",
     "dims_fa": "",
     "credit_fa": "",
-    "location_fa": "گالری ملی نروژ، اسلو",
+    "location_fa": "موزهٔ ملی نروژ، اسلو",
     "styles_fa": [],
     "desc_fa": "چهره‌ای دردمند زیر آسمانی سرخ؛ مونک می‌گفت «جیغ بی‌پایان طبیعت» را شنیده است.",
     "palette": [
@@ -613,7 +638,8 @@ window.ARTWORKS = [
       "#866753",
       "#825647",
       "#87755e"
-    ]
+    ],
+    "source_url": "https://www.mynewsdesk.com/uk/nasjonalmuseet/pressreleases/national-museum-of-norway-infrared-scans-reveal-author-of-hidden-graffiti-on-edvard-munchs-original-painting-of-the-scream-3075318"
   },
   {
     "key": "liberty_leading",
@@ -635,7 +661,8 @@ window.ARTWORKS = [
       "#6f686a",
       "#94969c",
       "#c7cbcd"
-    ]
+    ],
+    "source_url": "https://collections.louvre.fr/ark:/53355/cl010065872"
   },
   {
     "key": "wanderer_fog",
@@ -643,8 +670,8 @@ window.ARTWORKS = [
     "en": "Wanderer above the Sea of Fog",
     "artist_fa": "کاسپار داوید فریدریش (آلمانی)",
     "artist_en": "Caspar David Friedrich",
-    "year_fa": "≈۱۸۱۸",
-    "en_year": "≈1818",
+    "year_fa": "حدود ۱۸۱۷",
+    "en_year": "c. 1817",
     "medium_fa": "روغن روی بوم",
     "dims_fa": "",
     "credit_fa": "",
@@ -657,7 +684,8 @@ window.ARTWORKS = [
       "#b8b5ba",
       "#cec9c7",
       "#6f7071"
-    ]
+    ],
+    "source_url": "https://www.hamburger-kunsthalle.de/en/news/wanderer-above-sea-fog-caspar-david-friedrich"
   },
   {
     "key": "hay_wain",
@@ -679,7 +707,8 @@ window.ARTWORKS = [
       "#493721",
       "#655e48",
       "#343020"
-    ]
+    ],
+    "source_url": "https://www.nationalgallery.org.uk/paintings/john-constable-the-hay-wain"
   },
   {
     "key": "olympia",
@@ -701,7 +730,8 @@ window.ARTWORKS = [
       "#23161a",
       "#252420",
       "#5a574a"
-    ]
+    ],
+    "source_url": "https://www.musee-orsay.fr/en/artworks/olympia-712"
   },
   {
     "key": "luncheon_boating",
@@ -709,8 +739,8 @@ window.ARTWORKS = [
     "en": "Luncheon of the Boating Party",
     "artist_fa": "پیر-اوگوست رنوار (فرانسوی)",
     "artist_en": "Pierre-Auguste Renoir",
-    "year_fa": "۱۸۸۱",
-    "en_year": "1881",
+    "year_fa": "۱۸۸۰–۱۸۸۱",
+    "en_year": "1880–1881",
     "medium_fa": "روغن روی بوم",
     "dims_fa": "",
     "credit_fa": "",
@@ -723,7 +753,8 @@ window.ARTWORKS = [
       "#a78d82",
       "#c2ada4",
       "#dccfc8"
-    ]
+    ],
+    "source_url": "https://www.phillipscollection.org/collection/luncheon-boating-party"
   },
   {
     "key": "dance_class",
@@ -745,7 +776,8 @@ window.ARTWORKS = [
       "#3c382d",
       "#9e947e",
       "#bdb1a7"
-    ]
+    ],
+    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/la-classe-de-danse-1151"
   },
   {
     "key": "impression_sunrise",
@@ -767,7 +799,8 @@ window.ARTWORKS = [
       "#756959",
       "#827666",
       "#878371"
-    ]
+    ],
+    "source_url": "https://www.marmottan.fr/notice/4014/"
   },
   {
     "key": "poppy_field",
@@ -789,7 +822,8 @@ window.ARTWORKS = [
       "#dcd8cb",
       "#7f7558",
       "#b8bcad"
-    ]
+    ],
+    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/coquelicots-1010"
   },
   {
     "key": "wheatfield_crows",
@@ -811,29 +845,31 @@ window.ARTWORKS = [
       "#5f81ab",
       "#404f74",
       "#a6a162"
-    ]
+    ],
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0149v1962"
   },
   {
     "key": "mont_sainte",
-    "fa": "کوه سنت‌ویکتوار",
-    "en": "Mont Sainte-Victoire",
+    "fa": "کوه سنت‌ویکتوار و پل درهٔ آرک",
+    "en": "Mont Sainte-Victoire and the Viaduct of the Arc River Valley",
     "artist_fa": "پل سزان (فرانسوی)",
     "artist_en": "Paul Cézanne",
-    "year_fa": "≈۱۹۰۴–۰۶",
-    "en_year": "≈1904–06",
+    "year_fa": "۱۸۸۲–۱۸۸۵",
+    "en_year": "1882–1885",
     "medium_fa": "روغن روی بوم",
     "dims_fa": "",
     "credit_fa": "",
-    "location_fa": "موزه‌ی هنر فیلادلفیا",
+    "location_fa": "موزهٔ متروپولیتن، نیویورک",
     "styles_fa": [],
-    "desc_fa": "کوهی که سزان بارها کشید و به صفحه‌هایی از رنگ تجزیه‌اش کرد.",
+    "desc_fa": "کوه سنت‌ویکتوار در دوردست و پل راه‌آهن در سمت راست دیده می‌شوند؛ درختان پیش‌زمینه، چشم‌انداز درهٔ آرک را قاب گرفته‌اند.",
     "palette": [
       "#777968",
       "#50564b",
       "#949588",
       "#9ca5a7",
       "#aaaaa1"
-    ]
+    ],
+    "source_url": "https://www.metmuseum.org/art/collection/search/435877"
   },
   {
     "key": "las_meninas",
@@ -855,7 +891,9 @@ window.ARTWORKS = [
       "#231a0f",
       "#3b2c19",
       "#765a3b"
-    ]
+    ],
+    "source_url": "https://boletin.museodelprado.es/index.php/bmp/en/article/download/1542/1542/1542#page=2",
+    "image_file": "web_images/las_meninas.jpg"
   },
   {
     "key": "creation_adam",
@@ -877,7 +915,8 @@ window.ARTWORKS = [
       "#d8ceb9",
       "#c6b89d",
       "#e6dec6"
-    ]
+    ],
+    "source_url": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta/storie-centrali/creazione-di-adamo.html"
   },
   {
     "key": "arnolfini",
@@ -922,7 +961,8 @@ window.ARTWORKS = [
       "#81846a",
       "#c2b99e",
       "#e8dec4"
-    ]
+    ],
+    "source_url": "https://zeitendernatur.khm.at/en/chapter-ii-the-seasons-a-la-bruegel/"
   },
   {
     "key": "garden_delights",
@@ -955,7 +995,7 @@ window.ARTWORKS = [
     "artist_en": "Grant Wood",
     "year_fa": "۱۹۳۰",
     "en_year": "1930",
-    "medium_fa": "روغن روی تخته",
+    "medium_fa": "روغن روی تختهٔ فیبری",
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "مؤسسه‌ی هنر شیکاگو",
@@ -967,7 +1007,8 @@ window.ARTWORKS = [
       "#443525",
       "#b4beab",
       "#b0a98f"
-    ]
+    ],
+    "source_url": "https://www.si.edu/object/american-gothic:npg_1930.934_AIC"
   },
   {
     "key": "composition_viii",
@@ -989,7 +1030,8 @@ window.ARTWORKS = [
       "#836e5c",
       "#e6dfc0",
       "#ece6cd"
-    ]
+    ],
+    "source_url": "https://www.guggenheim.org/artwork/1924"
   },
   {
     "key": "ophelia",
@@ -1011,7 +1053,8 @@ window.ARTWORKS = [
       "#52572d",
       "#6a6f38",
       "#ada783"
-    ]
+    ],
+    "source_url": "https://shop.tate.org.uk/john-everett-millais-ophelia/johmll001.html"
   },
   {
     "key": "fighting_temeraire",
@@ -1033,7 +1076,8 @@ window.ARTWORKS = [
       "#827562",
       "#9c9380",
       "#ada898"
-    ]
+    ],
+    "source_url": "https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire/"
   },
   {
     "key": "gleaners",
@@ -1055,7 +1099,8 @@ window.ARTWORKS = [
       "#66573e",
       "#c1b5a4",
       "#d4c4b2"
-    ]
+    ],
+    "source_url": "https://www.musee-orsay.fr/en/artworks/des-glaneuses-342"
   },
   {
     "key": "saturn_son",
@@ -1063,8 +1108,8 @@ window.ARTWORKS = [
     "en": "Saturn Devouring His Son",
     "artist_fa": "فرانسیسکو گویا (اسپانیایی)",
     "artist_en": "Francisco Goya",
-    "year_fa": "۱۸۱۹–۲۳",
-    "en_year": "1819–23",
+    "year_fa": "حدود ۱۸۲۰–۱۸۲۳",
+    "en_year": "c. 1820–1823",
     "medium_fa": "روغن روی گچ",
     "dims_fa": "",
     "credit_fa": "",
@@ -1077,7 +1122,8 @@ window.ARTWORKS = [
       "#625a42",
       "#161b25",
       "#101723"
-    ]
+    ],
+    "source_url": "https://old.fundaciongoyaenaragon.es/goya/obra/catalogo/?ficha=660"
   },
   {
     "key": "lady_shalott",
@@ -1099,7 +1145,8 @@ window.ARTWORKS = [
       "#151511",
       "#937357",
       "#43302b"
-    ]
+    ],
+    "source_url": "https://shop.tate.org.uk/john-william-waterhouse-lady-of-shalott/johwat002.html"
   },
   {
     "key": "cafe_terrace",
@@ -1122,7 +1169,8 @@ window.ARTWORKS = [
       "#91853d",
       "#74714b"
     ],
-    "source_url": "https://www.krollermuller.nl/en/what-s-on/exhibitions/join-vincent-on-his-terrace"
+    "source_url": "https://www.krollermuller.nl/en/what-s-on/exhibitions/join-vincent-on-his-terrace",
+    "image_file": "web_images/cafe_terrace.jpg"
   },
   {
     "key": "cardplayers",
@@ -1144,7 +1192,8 @@ window.ARTWORKS = [
       "#5e4127",
       "#7c5f36",
       "#9b8248"
-    ]
+    ],
+    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/les-joueurs-de-cartes-1312"
   },
   {
     "key": "tahitian_women",
@@ -1166,7 +1215,8 @@ window.ARTWORKS = [
       "#9d776b",
       "#b9987a",
       "#c7af92"
-    ]
+    ],
+    "source_url": "https://www.musee-orsay.fr/en/artworks/femmes-de-tahiti-290"
   },
   {
     "key": "blue_boy",
@@ -1211,7 +1261,8 @@ window.ARTWORKS = [
       "#425960",
       "#6a8f94",
       "#91aba5"
-    ]
+    ],
+    "source_url": "https://www.moma.org/collection/works/80172"
   },
   {
     "key": "school_athens",
@@ -1233,7 +1284,8 @@ window.ARTWORKS = [
       "#543d26",
       "#c1b495",
       "#ddd5b5"
-    ]
+    ],
+    "source_url": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanza-della-segnatura/scuola-di-atene.html"
   },
   {
     "key": "third_may",
@@ -1255,7 +1307,8 @@ window.ARTWORKS = [
       "#493a28",
       "#755b3e",
       "#a4845c"
-    ]
+    ],
+    "source_url": "https://boletin.museodelprado.es/index.php/bmp/en/article/download/1529/1529/1529#page=3"
   },
   {
     "key": "pearl_balance",
@@ -1277,7 +1330,8 @@ window.ARTWORKS = [
       "#6d6251",
       "#1e1810",
       "#15110e"
-    ]
+    ],
+    "source_url": "https://www.nga.gov/artworks/1236-woman-holding-balance"
   },
   {
     "key": "milkmaid",
@@ -1285,8 +1339,8 @@ window.ARTWORKS = [
     "en": "The Milkmaid",
     "artist_fa": "یوهانس ورمیر (هلندی)",
     "artist_en": "Johannes Vermeer",
-    "year_fa": "≈۱۶۵۸",
-    "en_year": "≈1658",
+    "year_fa": "حدود ۱۶۶۰",
+    "en_year": "c. 1660",
     "medium_fa": "روغن روی بوم",
     "dims_fa": "",
     "credit_fa": "",
@@ -1299,7 +1353,8 @@ window.ARTWORKS = [
       "#6f6553",
       "#b4b09b",
       "#a6a08a"
-    ]
+    ],
+    "source_url": "https://www.rijksmuseum.nl/en/collection/object/The-Milkmaid--42dd0e658c2979aec8e144d2357c55c0"
   },
   {
     "key": "anatomy_tulp",
@@ -1321,7 +1376,8 @@ window.ARTWORKS = [
       "#1f170e",
       "#171009",
       "#76644f"
-    ]
+    ],
+    "source_url": "https://www.mauritshuis.nl/en/our-collection/artworks/146-the-anatomy-lesson-of-dr-nicolaes-tulp"
   },
   {
     "key": "vg_bandaged",
@@ -1343,7 +1399,8 @@ window.ARTWORKS = [
       "#7d9f97",
       "#c8dfae",
       "#bebe9c"
-    ]
+    ],
+    "source_url": "https://courtauld.ac.uk/highlights/self-portrait-with-bandaged-ear/"
   },
   {
     "key": "irises",
@@ -1370,8 +1427,8 @@ window.ARTWORKS = [
   },
   {
     "key": "rouen_cathedral",
-    "fa": "کلیسای جامع روآن",
-    "en": "Rouen Cathedral",
+    "fa": "کلیسای روآن، در آفتاب کامل",
+    "en": "Rouen Cathedral, Portal and Saint-Romain Tower, Full Sunlight",
     "artist_fa": "کلود مونه (فرانسوی)",
     "artist_en": "Claude Monet",
     "year_fa": "۱۸۹۴",
@@ -1379,16 +1436,17 @@ window.ARTWORKS = [
     "medium_fa": "روغن روی بوم",
     "dims_fa": "",
     "credit_fa": "",
-    "location_fa": "موزه‌ی اورسه، پاریس",
+    "location_fa": "موزهٔ اورسه، پاریس",
     "styles_fa": [],
-    "desc_fa": "مونه نمای یک کلیسا را در ساعت‌ها و نورهای مختلف بیش از سی بار کشید.",
+    "desc_fa": "نمای کلیسای روآن در نور آفتاب با لکه‌های آبی و طلایی شکل گرفته است؛ یکی از نقاشی‌های مجموعه‌ای که مونه از این کلیسا ساخت.",
     "palette": [
       "#785a53",
       "#9f7b6e",
       "#453c46",
       "#b69384",
       "#cbaf9e"
-    ]
+    ],
+    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/la-cathedrale-de-rouen-le-portail-et-la-tour-saint-romain-plein-soleil-1285"
   },
   {
     "key": "woman_parasol",
@@ -1410,7 +1468,8 @@ window.ARTWORKS = [
       "#677268",
       "#97a4ab",
       "#b0b5b2"
-    ]
+    ],
+    "source_url": "https://www.nga.gov/artworks/61379-woman-parasol-madame-monet-and-her-son"
   },
   {
     "key": "dance_bougival",
@@ -1432,7 +1491,8 @@ window.ARTWORKS = [
       "#959381",
       "#b5ac9d",
       "#c7bdae"
-    ]
+    ],
+    "source_url": "https://www.mfa.org/exhibition/renoir-and-love"
   },
   {
     "key": "moulin_galette",
@@ -1454,7 +1514,8 @@ window.ARTWORKS = [
       "#999880",
       "#212f2f",
       "#434033"
-    ]
+    ],
+    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/bal-du-moulin-de-la-galette-497"
   },
   {
     "key": "absinthe",
@@ -1462,8 +1523,8 @@ window.ARTWORKS = [
     "en": "L'Absinthe",
     "artist_fa": "ادگار دگا (فرانسوی)",
     "artist_en": "Edgar Degas",
-    "year_fa": "۱۸۷۶",
-    "en_year": "1876",
+    "year_fa": "۱۸۷۵–۱۸۷۶",
+    "en_year": "1875–1876",
     "medium_fa": "روغن روی بوم",
     "dims_fa": "",
     "credit_fa": "",
@@ -1476,7 +1537,8 @@ window.ARTWORKS = [
       "#a39b75",
       "#4e4333",
       "#bfb792"
-    ]
+    ],
+    "source_url": "https://www.musee-orsay.fr/en/artworks/dans-un-cafe-1147"
   },
   {
     "key": "bar_folies",
@@ -1498,7 +1560,8 @@ window.ARTWORKS = [
       "#766b63",
       "#99958e",
       "#b3ada4"
-    ]
+    ],
+    "source_url": "https://courtauld.ac.uk/highlights/a-bar-at-the-folies-bergere/"
   },
   {
     "key": "breakfast_grass",
@@ -1520,7 +1583,9 @@ window.ARTWORKS = [
       "#3f3e29",
       "#605d3f",
       "#999372"
-    ]
+    ],
+    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/le-dejeuner-sur-lherbe-904",
+    "image_file": "web_images/breakfast_grass.jpg"
   },
   {
     "key": "bathers_asnieres",
@@ -1542,7 +1607,8 @@ window.ARTWORKS = [
       "#676867",
       "#b7bab6",
       "#d9d6c9"
-    ]
+    ],
+    "source_url": "https://www.nationalgallery.org.uk/paintings/georges-seurat-bathers-at-asnieres"
   },
   {
     "key": "spirit_dead",
@@ -1555,7 +1621,7 @@ window.ARTWORKS = [
     "medium_fa": "روغن روی بوم",
     "dims_fa": "",
     "credit_fa": "",
-    "location_fa": "گالری آلبرایت-ناکس، بوفالو",
+    "location_fa": "موزهٔ بوفالو اِی‌کی‌جی، بوفالو",
     "styles_fa": [],
     "desc_fa": "دختری تاهیتی با ترس بر تخت و شبحی در پس‌زمینه.",
     "palette": [
@@ -1564,7 +1630,8 @@ window.ARTWORKS = [
       "#714858",
       "#beae8a",
       "#937567"
-    ]
+    ],
+    "source_url": "https://buffaloakg.org/timelines/spotlights"
   },
   {
     "key": "large_bathers",
@@ -1572,8 +1639,8 @@ window.ARTWORKS = [
     "en": "The Large Bathers",
     "artist_fa": "پل سزان (فرانسوی)",
     "artist_en": "Paul Cézanne",
-    "year_fa": "۱۸۹۸–۱۹۰۵",
-    "en_year": "1898–1905",
+    "year_fa": "۱۹۰۰–۱۹۰۶",
+    "en_year": "1900–1906",
     "medium_fa": "روغن روی بوم",
     "dims_fa": "",
     "credit_fa": "",
@@ -1586,7 +1653,8 @@ window.ARTWORKS = [
       "#7c837e",
       "#8b9290",
       "#a2a199"
-    ]
+    ],
+    "source_url": "https://www.philamuseum.org/exhibitions/cezanne-in-philadelphia-collections"
   },
   {
     "key": "klimt_judith",
@@ -1608,7 +1676,8 @@ window.ARTWORKS = [
       "#3f3228",
       "#a49069",
       "#c0aa72"
-    ]
+    ],
+    "source_url": "https://sammlung.belvedere.at/objects/3492/judith"
   },
   {
     "key": "munch_madonna",
@@ -1630,7 +1699,8 @@ window.ARTWORKS = [
       "#4f443d",
       "#b69a71",
       "#877960"
-    ]
+    ],
+    "source_url": "https://www.munch.no/en/our-collection/madonna"
   },
   {
     "key": "mondrian_broadway",
@@ -1652,7 +1722,9 @@ window.ARTWORKS = [
       "#edecde",
       "#a58062",
       "#f3f4f2"
-    ]
+    ],
+    "source_url": "https://www.moma.org/collection/works/78682",
+    "image_file": "web_images/mondrian_broadway.jpg"
   },
   {
     "key": "hokusai_fuji",
@@ -1660,8 +1732,8 @@ window.ARTWORKS = [
     "en": "Fine Wind, Clear Morning",
     "artist_fa": "کاتسوشیکا هوکوسای (ژاپنی)",
     "artist_en": "Katsushika Hokusai",
-    "year_fa": "≈۱۸۳۱",
-    "en_year": "≈1831",
+    "year_fa": "حدود ۱۸۳۰–۱۸۳۲",
+    "en_year": "c. 1830–1832",
     "medium_fa": "چاپ چوبی رنگی",
     "dims_fa": "",
     "credit_fa": "",
@@ -1674,7 +1746,8 @@ window.ARTWORKS = [
       "#97968f",
       "#c8c5af",
       "#f8efde"
-    ]
+    ],
+    "source_url": "https://www.metmuseum.org/art/collection/search/57007"
   },
   {
     "key": "vermeer_astronomer",
@@ -1696,7 +1769,8 @@ window.ARTWORKS = [
       "#17150e",
       "#201c10",
       "#4b4627"
-    ]
+    ],
+    "source_url": "https://collections.louvre.fr/ark:/53355/cl010064324"
   },
   {
     "key": "titian_venus",
@@ -1741,7 +1815,8 @@ window.ARTWORKS = [
       "#1d1a17",
       "#534734",
       "#171716"
-    ]
+    ],
+    "source_url": "https://turismoroma.it/sites/default/files/Monografia%20Caravaggio_WEB_0.pdf#page=1"
   },
   {
     "key": "judith_beheading",
@@ -1763,7 +1838,9 @@ window.ARTWORKS = [
       "#251c14",
       "#a27e52",
       "#341c13"
-    ]
+    ],
+    "source_url": "https://www.uffizi.it/en/artworks/judith-beheading-holofernes",
+    "image_file": "web_images/judith_beheading.jpg"
   },
   {
     "key": "bruegel_babel",
@@ -1785,7 +1862,8 @@ window.ARTWORKS = [
       "#ad9c6c",
       "#e5e0ce",
       "#c9c6af"
-    ]
+    ],
+    "source_url": "https://press.khm.at/fileadmin/content/KHM/Presse/2018/Bruegel/PT_Bruegel_E.pdf#page=8"
   },
   {
     "key": "durer_hare",
@@ -1807,7 +1885,8 @@ window.ARTWORKS = [
       "#e4d8c5",
       "#e6dbc9",
       "#c0b09b"
-    ]
+    ],
+    "source_url": "https://www.albertina.at/site/assets/files/23306/pm_collecting_for_the_future_final_en.pdf#page=17"
   },
   {
     "key": "whistler_mother",
@@ -1829,7 +1908,8 @@ window.ARTWORKS = [
       "#7c7b6a",
       "#595642",
       "#999586"
-    ]
+    ],
+    "source_url": "https://www.musee-orsay.fr/fr/oeuvres/arrangement-en-gris-et-noir-ndeg1-974"
   },
   {
     "key": "sargent_madame_x",
@@ -1837,8 +1917,8 @@ window.ARTWORKS = [
     "en": "Portrait of Madame X",
     "artist_fa": "جان سینگر سارجنت (آمریکایی)",
     "artist_en": "John Singer Sargent",
-    "year_fa": "۱۸۸۴",
-    "en_year": "1884",
+    "year_fa": "۱۸۸۳–۱۸۸۴",
+    "en_year": "1883–1884",
     "medium_fa": "روغن روی بوم",
     "dims_fa": "",
     "credit_fa": "",
@@ -1851,7 +1931,8 @@ window.ARTWORKS = [
       "#54412a",
       "#30291d",
       "#7c6955"
-    ]
+    ],
+    "source_url": "https://www.metmuseum.org/art/collection/search/12127"
   },
   {
     "key": "malevich_square",
@@ -1873,7 +1954,8 @@ window.ARTWORKS = [
       "#27273c",
       "#d7d8d4",
       "#b9bab8"
-    ]
+    ],
+    "source_url": "https://www.hermitagemuseum.org/what-s-on/2949b3ed7dcc8d4533f768c9e3f7da6e?lng=en"
   },
   {
     "key": "ingres_odalisque",
@@ -1895,7 +1977,8 @@ window.ARTWORKS = [
       "#72716f",
       "#4a4c54",
       "#313a4c"
-    ]
+    ],
+    "source_url": "https://collections.louvre.fr/ark:/53355/cl010065566"
   },
   {
     "key": "view_delft",
@@ -1903,8 +1986,8 @@ window.ARTWORKS = [
     "en": "View of Delft",
     "artist_fa": "یوهانس ورمیر (هلندی)",
     "artist_en": "Johannes Vermeer",
-    "year_fa": "≈۱۶۶۰",
-    "en_year": "≈1660",
+    "year_fa": "حدود ۱۶۶۰–۱۶۶۱",
+    "en_year": "c. 1660–1661",
     "medium_fa": "روغن روی بوم",
     "dims_fa": "",
     "credit_fa": "",
@@ -1917,7 +2000,8 @@ window.ARTWORKS = [
       "#958878",
       "#d2d1cf",
       "#d2bda3"
-    ]
+    ],
+    "source_url": "https://www.mauritshuis.nl/en/our-collection/artworks/92-view-of-delft"
   },
   {
     "key": "prodigal_son",
@@ -1925,8 +2009,8 @@ window.ARTWORKS = [
     "en": "The Return of the Prodigal Son",
     "artist_fa": "رامبراند (هلندی)",
     "artist_en": "Rembrandt van Rijn",
-    "year_fa": "≈۱۶۶۹",
-    "en_year": "≈1669",
+    "year_fa": "حدود ۱۶۶۸–۱۶۶۹",
+    "en_year": "c. 1668–1669",
     "medium_fa": "روغن روی بوم",
     "dims_fa": "",
     "credit_fa": "",
@@ -1939,7 +2023,8 @@ window.ARTWORKS = [
       "#2a180c",
       "#894f1a",
       "#52270f"
-    ]
+    ],
+    "source_url": "https://www.hermitagemuseum.org/digital-collection/43413?lng=en"
   },
   {
     "key": "sistine_madonna",
@@ -1961,7 +2046,8 @@ window.ARTWORKS = [
       "#252119",
       "#6e4e32",
       "#36402f"
-    ]
+    ],
+    "source_url": "https://www.skd.museum/fileadmin/userfiles/SKD_allgemein/Publikationen/Jahresberichte/SKD_Annual_Report_2021.pdf#page=29"
   },
   {
     "key": "ambassadors",
@@ -1983,7 +2069,8 @@ window.ARTWORKS = [
       "#84795f",
       "#191810",
       "#2c1d16"
-    ]
+    ],
+    "source_url": "https://www.nationalgallery.org.uk/paintings/hans-holbein-the-younger-the-ambassadors"
   },
   {
     "key": "raft_medusa",
@@ -2028,7 +2115,8 @@ window.ARTWORKS = [
       "#493b27",
       "#7f6031",
       "#a88545"
-    ]
+    ],
+    "source_url": "https://fine-arts-museum.be/fr/la-collection/jacques-louis-david-marat-assassine"
   },
   {
     "key": "oath_horatii",
@@ -2036,8 +2124,8 @@ window.ARTWORKS = [
     "en": "Oath of the Horatii",
     "artist_fa": "ژاک-لوئی داوید (فرانسوی)",
     "artist_en": "Jacques-Louis David",
-    "year_fa": "۱۷۸۴",
-    "en_year": "1784",
+    "year_fa": "۱۷۸۴–۱۷۸۵",
+    "en_year": "1784–1785",
     "medium_fa": "روغن روی بوم",
     "dims_fa": "",
     "credit_fa": "",
@@ -2050,7 +2138,8 @@ window.ARTWORKS = [
       "#8a7960",
       "#302c25",
       "#423223"
-    ]
+    ],
+    "source_url": "https://collections.louvre.fr/ark:/53355/cl010062239"
   },
   {
     "key": "fragonard_swing",
@@ -2095,7 +2184,8 @@ window.ARTWORKS = [
       "#92855f",
       "#7c5c2f",
       "#5b5632"
-    ]
+    ],
+    "source_url": "https://collections.louvre.fr/ark:/53355/cl010061995"
   },
   {
     "key": "yellow_christ",
@@ -2108,7 +2198,7 @@ window.ARTWORKS = [
     "medium_fa": "روغن روی بوم",
     "dims_fa": "",
     "credit_fa": "",
-    "location_fa": "گالری آلبرایت-ناکس، بوفالو",
+    "location_fa": "موزهٔ بوفالو اِی‌کی‌جی، بوفالو",
     "styles_fa": [],
     "desc_fa": "مسیح مصلوب در منظره‌ای بروتانی و زنان روستایی که زیر آن نیایش می‌کنند.",
     "palette": [
@@ -2117,7 +2207,8 @@ window.ARTWORKS = [
       "#5e3d24",
       "#9f8a5b",
       "#af9c7f"
-    ]
+    ],
+    "source_url": "https://buffaloakg.org/events/directors-lecture-series/directors-lecture-series-2016%E2%80%932017"
   },
   {
     "key": "rousseau_dream",
@@ -2139,7 +2230,8 @@ window.ARTWORKS = [
       "#172121",
       "#3a4836",
       "#5d6950"
-    ]
+    ],
+    "source_url": "https://www.moma.org/collection/works/79277"
   },
   {
     "key": "ninth_wave",
@@ -2161,7 +2253,8 @@ window.ARTWORKS = [
       "#aa826b",
       "#c69d6e",
       "#e0c17a"
-    ]
+    ],
+    "source_url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/zh_2202/?lang=en"
   },
   {
     "key": "lady_ermine",
@@ -2183,7 +2276,8 @@ window.ARTWORKS = [
       "#0c0e01",
       "#79603e",
       "#100f05"
-    ]
+    ],
+    "source_url": "https://mnk.pl/en/collections/lady-with-an-ermine/"
   },
   {
     "key": "rokeby_venus",
@@ -2191,8 +2285,8 @@ window.ARTWORKS = [
     "en": "Rokeby Venus",
     "artist_fa": "دیه‌گو ولاسکز (اسپانیایی)",
     "artist_en": "Diego Velázquez",
-    "year_fa": "≈۱۶۵۱",
-    "en_year": "≈1651",
+    "year_fa": "۱۶۴۷–۱۶۵۱",
+    "en_year": "1647–1651",
     "medium_fa": "روغن روی بوم",
     "dims_fa": "",
     "credit_fa": "",
@@ -2205,7 +2299,8 @@ window.ARTWORKS = [
       "#584a41",
       "#50352f",
       "#512223"
-    ]
+    ],
+    "source_url": "https://www.nationalgallery.org.uk/paintings/diego-velazquez-the-toilet-of-venus-the-rokeby-venus/"
   },
   {
     "key": "reza_lovers",

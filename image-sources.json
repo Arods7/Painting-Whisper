@@ -1,0 +1,37 @@
+{
+  "girl_pearl": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/3840px-1665_Girl_with_a_Pearl_Earring.jpg",
+    "file": "web_images/girl_pearl.jpg",
+    "discovery_url": "https://en.wikipedia.org/wiki/Girl_with_a_Pearl_Earring"
+  },
+  "last_supper": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg/3840px-The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+    "file": "web_images/last_supper.jpg",
+    "discovery_url": "https://en.wikipedia.org/wiki/The_Last_Supper_(Leonardo)"
+  },
+  "las_meninas": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/3840px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg",
+    "file": "web_images/las_meninas.jpg",
+    "discovery_url": "https://en.wikipedia.org/wiki/Las_Meninas"
+  },
+  "cafe_terrace": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Van_Gogh_-_Terrace_of_a_Caf%C3%A9_at_Night_%28Place_du_Forum%29_1888.jpg/3840px-Van_Gogh_-_Terrace_of_a_Caf%C3%A9_at_Night_%28Place_du_Forum%29_1888.jpg",
+    "file": "web_images/cafe_terrace.jpg",
+    "discovery_url": "https://en.wikipedia.org/wiki/Caf%C3%A9_Terrace_at_Night"
+  },
+  "breakfast_grass": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg/3840px-Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg",
+    "file": "web_images/breakfast_grass.jpg",
+    "discovery_url": "https://en.wikipedia.org/wiki/Le_D%C3%A9jeuner_sur_l'herbe"
+  },
+  "mondrian_broadway": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg/3840px-Piet_Mondrian%2C_1942_-_Broadway_Boogie_Woogie.jpg",
+    "file": "web_images/mondrian_broadway.jpg",
+    "discovery_url": "https://en.wikipedia.org/wiki/Broadway_Boogie_Woogie"
+  },
+  "judith_beheading": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Judit_decapitando_a_Holofernes%2C_por_Artemisia_Gentileschi.jpg",
+    "file": "web_images/judith_beheading.jpg",
+    "discovery_url": "https://en.wikipedia.org/wiki/Judith_Slaying_Holofernes_(Artemisia_Gentileschi%2C_Florence)"
+  }
+}

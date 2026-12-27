@@ -43,7 +43,8 @@
       img.onerror = function () { img.onerror = null; img.alt += " — تصویر در دسترس نیست"; };
       img.src = "thumbs/" + key + ".webp";
     };
-    img.src = "web_images/" + key + ".webp";
+    var record = ART.find(function (item) { return item.key === key; });
+    img.src = record && record.image_file ? record.image_file : "web_images/" + key + ".webp";
   }
   var today = new Date();
   var dn = dayNumber(today);
@@ -101,6 +102,14 @@
     var match = a.en_year.match(/\d{4}/);
     return match ? Number(match[0]) : Infinity;
   }
+  function artworkActions(a) {
+    var actions = el("div", "art-actions");
+    var link = el("a", "utility-btn", "صفحهٔ این اثر");
+    link.href = "art/" + encodeURIComponent(a.key) + "/";
+    var share = el("button", "utility-btn", "اشتراک‌گذاری اثر");
+    share.type = "button"; share.dataset.shareKey = a.key; share.dataset.shareTitle = a.fa;
+    actions.append(link, share); return actions;
+  }
   function chipsRow(a) {
     var styles = el("div", "styles-row");
     a.styles_fa.forEach(function (s) { styles.appendChild(el("span", "chip", esc(s))); });
@@ -114,8 +123,13 @@
     source.title = q.source; credit.appendChild(source);
     return credit;
   }
+  function quoteForArtwork(a) {
+    var pool = window.ARTIST_QUOTES.filter(function(q) { return q.artist_en === a.artist_en; });
+    if (!pool.length) pool = window.ARTIST_QUOTES;
+    return pool[Math.max(0, ART.indexOf(a)) % pool.length];
+  }
   function whisperBox(a) {
-    var q = window.ARTIST_QUOTES[ART.indexOf(a) % window.ARTIST_QUOTES.length];
+    var q = quoteForArtwork(a);
     var w = el("div", "whisper");
     w.appendChild(el("span", "whisper-label", "زمزمه‌ای از هنرمندان"));
     w.appendChild(el("p", null, "«" + esc(q.q) + "»"));
@@ -172,6 +186,7 @@
     card.appendChild(el("p", "desc", esc(a.desc_fa)));
     card.appendChild(whisperBox(a));
     card.appendChild(paletteRow(a));
+    card.appendChild(artworkActions(a));
     card.appendChild(el("p", "credit-note",
       artworkCredit(a)));
 
@@ -189,7 +204,7 @@
     for (var i = 0; i < Math.min(4, others.length); i++) {
       var x = others[(shift + i) % others.length];
       var link = el("a", "mini");
-      link.href = "archive.html?v=pw-frame-1#art-" + x.key;
+      link.href = "archive.html?v=gallery-20261226-1#art-" + x.key;
       link.innerHTML =
         '<span class="mini-frame"><img src="thumbs/' + x.key + '.webp" alt="' + esc(x.fa) + '" loading="lazy"></span>' +
         '<span class="mini-date">' + esc(x.year_fa.split(" ")[0]) + "</span>" +
@@ -207,6 +222,7 @@
     var be = document.getElementById("daily-quote-by");
     if (!qe) return;
     var q = QUOTES[dayNo % QUOTES.length];
+    if (q.q === quoteForArtwork(art).q) q = QUOTES[(dayNo + 1) % QUOTES.length];
     qe.textContent = "«" + q.q + "»";
     be.replaceChildren(...quoteCredit(q).childNodes);
   }
@@ -268,7 +284,7 @@
       list.forEach(function (a) {
         var i = ART.indexOf(a);
         var link = el("a", "arch-card" + (a.key === todayKey ? " is-today" : ""));
-        link.href = "#art-" + a.key;
+        link.href = "art/" + encodeURIComponent(a.key) + "/";
         link.dataset.key = a.key;
         var body = el("div", "arch-body");
         body.innerHTML =
@@ -376,6 +392,7 @@
       body.appendChild(el("p", "desc", esc(a.desc_fa)));
       body.appendChild(whisperBox(a));
       body.appendChild(paletteRow(a));
+      body.appendChild(artworkActions(a));
       body.appendChild(el("p", "credit-note",
         artworkCredit(a)));
 
@@ -389,7 +406,12 @@
       close.focus();
       modalKeyHandler = function (e) {
         if (e.key === "Escape") closeModal();
-        if (e.key === "Tab") { e.preventDefault(); close.focus(); }
+        if (e.key === "Tab") {
+          var focusable = Array.from(m.querySelectorAll('button:not([disabled]),a[href],input,select,[tabindex="0"]'));
+          var first = focusable[0], last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
       };
       document.addEventListener("keydown", modalKeyHandler);
 
@@ -400,12 +422,13 @@
     archGrid.addEventListener("click", function (e) {
       var card = e.target.closest(".arch-card");
       if (!card) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
       var a = ART.filter(function (x) { return x.key === card.dataset.key; })[0];
       if (a) openModal(a);
     });
 
-    /* ورود با لینکِ عمیق: archive.html?v=pw-frame-1#art-KEY */
+    /* ورود با لینکِ عمیق: archive.html?v=gallery-20261226-1#art-KEY */
     if (location.hash.indexOf("#art-") === 0) {
       var key = location.hash.replace("#art-", "");
       var deep = ART.filter(function (x) { return x.key === key; })[0];
