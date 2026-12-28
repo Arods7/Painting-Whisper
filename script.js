@@ -82,7 +82,7 @@
     if (!a.nationality_fa) return "";
     var label = esc(a.nationality_fa);
     if (!linked) return '<span class="nationality-tag" aria-label="ملیت هنرمند: ' + label + '">' + label + '</span>';
-    return '<a class="nationality-tag" href="archive.html?v=layout-20261227-1&amp;nationality=' + encodeURIComponent(a.nationality_fa) + '" aria-label="فیلتر آرشیو بر اساس ملیت: ' + label + '">' + label + '</a>';
+    return '<a class="nationality-tag" href="archive.html?v=nav-20261227-1&amp;nationality=' + encodeURIComponent(a.nationality_fa) + '" aria-label="فیلتر آرشیو بر اساس ملیت: ' + label + '">' + label + '</a>';
   }
   function factsDl(a) {
     var facts = el("dl", "facts");
@@ -111,9 +111,9 @@
   }
   function artworkActions(a) {
     var actions = el("div", "art-actions");
-    var link = el("a", "utility-btn", "صفحهٔ این اثر");
+    var link = el("a", "utility-btn", window.pwIcon("image") + "صفحهٔ این اثر");
     link.href = "art/" + encodeURIComponent(a.key) + "/";
-    var share = el("button", "utility-btn", "اشتراک‌گذاری اثر");
+    var share = el("button", "utility-btn", window.pwIcon("share-2") + "اشتراک‌گذاری اثر");
     share.type = "button"; share.dataset.shareKey = a.key; share.dataset.shareTitle = a.fa;
     actions.append(link, share); return actions;
   }
@@ -213,7 +213,7 @@
     for (var i = 0; i < Math.min(4, others.length); i++) {
       var x = others[(shift + i) % others.length];
       var link = el("a", "mini");
-      link.href = "archive.html?v=layout-20261227-1#art-" + x.key;
+      link.href = "archive.html?v=nav-20261227-1#art-" + x.key;
       link.innerHTML =
         '<span class="mini-frame"><img src="thumbs/' + x.key + '.webp" alt="' + esc(x.fa) + '" loading="lazy"></span>' +
         '<span class="mini-date">' + esc(x.year_fa) + "</span>" +
@@ -302,7 +302,7 @@
         body.innerHTML =
           '<span class="arch-fa">' + esc(a.fa) + "</span>" +
           '<span class="arch-en">' + esc(a.en) + "</span>" +
-          '<span class="arch-meta"><b>' + esc(artistName(a)) + '</b><span class="arch-details"><span>' + esc(a.year_fa) + '</span>' + nationalityTag(a, false) + '</span></span>' +
+          '<span class="arch-meta"><b>' + esc(artistName(a)) + '</b><span class="arch-details"><span class="arch-year">' + esc(a.year_fa) + '</span><span class="arch-nationality">' + nationalityTag(a, false) + '</span></span></span>' +
           '<span class="arch-medium">' + esc(a.medium_fa) + "</span>";
         var top = el("div", "arch-top");
         var img = document.createElement("img");
@@ -404,7 +404,7 @@
       m.setAttribute("aria-modal", "true");
       m.setAttribute("aria-label", a.fa);
 
-      var close = el("button", "modal-close", "✕");
+      var close = el("button", "modal-close", window.pwIcon("x"));
       close.type = "button";
       close.setAttribute("aria-label", "بستن");
       close.addEventListener("click", closeModal);
@@ -465,7 +465,7 @@
       if (a) openModal(a);
     });
 
-    /* ورود با لینکِ عمیق: archive.html?v=layout-20261227-1#art-KEY */
+    /* ورود با لینکِ عمیق: archive.html?v=nav-20261227-1#art-KEY */
     if (location.hash.indexOf("#art-") === 0) {
       var key = location.hash.replace("#art-", "");
       var deep = ART.filter(function (x) { return x.key === key; })[0];

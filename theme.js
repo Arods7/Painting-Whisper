@@ -8,7 +8,12 @@
     document.documentElement.style.colorScheme = mode;
     const button = document.getElementById('theme-toggle');
     if (button) {
-      button.textContent = mode === 'dark' ? 'حالت روشن' : 'حالت تیره';
+      const label = mode === 'dark' ? 'حالت روشن' : 'حالت تیره';
+      const text = button.querySelector('[data-theme-label]');
+      if (text) text.textContent = label;
+      else button.textContent = label;
+      button.setAttribute('aria-label', label);
+      button.title = label;
       button.setAttribute('aria-pressed', String(mode === 'dark'));
     }
   };

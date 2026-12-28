@@ -7,10 +7,10 @@ var savedIndex=Number(read("sessionStorage","pwI",0));
 var i=Number.isInteger(savedIndex)&&savedIndex>=0?savedIndex%L.length:0,on=false;
 function load(){a.src=L[i].f;var savedTime=Number(read("sessionStorage","pwT",0));a.onloadedmetadata=function(){if(Number.isFinite(savedTime)&&savedTime>=0&&savedTime<a.duration)a.currentTime=savedTime};lab.textContent=L[i].t}
 var box=document.createElement("div");box.className="mplayer";
-box.innerHTML='<button class="mp-btn" aria-label="پخش یا توقف موسیقی"></button><span class="mp-title"></span><button class="mp-next" aria-label="قطعه‌ی بعد">⏭</button>';
+box.innerHTML='<button class="mp-btn" aria-label="پخش یا توقف موسیقی"></button><span class="mp-title"></span><button class="mp-next" aria-label="قطعه‌ی بعد">'+window.pwIcon("skip-forward")+'</button>';
 document.body.appendChild(box);
 var btn=box.children[0],lab=box.children[1];
-function ui(){btn.textContent=(on&&!a.paused)?"❚❚":"▶";box.classList.toggle("is-on",on&&!a.paused)}
+function ui(){btn.innerHTML=window.pwIcon((on&&!a.paused)?"pause":"play");box.classList.toggle("is-on",on&&!a.paused)}
 function play(){a.play().then(ui).catch(function(){ui()})}
 load();
 btn.onclick=function(){if(a.paused){on=true;save("localStorage","pwMusic","on");play()}else{on=false;save("localStorage","pwMusic","off");a.pause();ui()}};
