@@ -98,3 +98,12 @@ npm run dev
 - [Cloudflare D1 bindings](https://developers.cloudflare.com/d1/worker-api/): کوئری پارامتری، BLOB و batch.
 - [محدودیت‌های D1](https://developers.cloudflare.com/d1/platform/limits/).
 - [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/binding/).
+
+## انتشار مستقیم از پنل
+
+دکمهٔ «پست جدید» یک پیش‌نویس مستقل از تلگرام می‌سازد. تا ۸ تصویر JPG، PNG یا WebP اضافه کنید، عنوان، هنرمند و روایت را بنویسید و سپس «تأیید و انتشار» را بزنید. مرورگر تصاویر را پیش از بارگذاری به WebP حداکثر یک مگابایت تبدیل می‌کند. تصویر نخست جلد است. برداشتن تصویر یا ذخیرهٔ متن، نسخهٔ منتشرشده را تغییر نمی‌دهد تا دوباره تأیید شود.
+
+- `POST /api/admin/posts`: ساخت پیش‌نویس با شناسهٔ یکتای کلاینت و `fields`؛ تکرار درخواست همان پیش‌نویس را برمی‌گرداند.
+- `POST /api/admin/posts/:id/images`: بدنهٔ باینری تصویر و هدر `If-Match` برابر نسخهٔ پیش‌نویس.
+- `DELETE /api/admin/posts/:id/images/:key`: برداشتن تصویر از پیش‌نویس با `If-Match`؛ فایل نسخهٔ عمومی حفظ می‌شود.
+- مهاجرت `0002_direct_posts.sql` را پیش از انتشار این نسخه اجرا کنید.

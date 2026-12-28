@@ -8,7 +8,7 @@ def read_array(name, variable):
     return json.loads(match[1])
 def esc(value): return html.escape(str(value), quote=True)
 def icon(name):
-    return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=channel-20261228-1#'+name+'"></use></svg>'
+    return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=studio-20261228-1#'+name+'"></use></svg>'
 def main():
     artworks = read_array('data.js', 'ARTWORKS'); quotes = read_array('quotes.js', 'ARTIST_QUOTES')
     template = (ROOT / 'index.html').read_text()
@@ -31,12 +31,12 @@ def main():
         if a.get('source_url'):schema['citation']=a['source_url']
         head = head.replace('</head>',meta+'<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')+'</script>\n</head>')
         nationality = a.get('nationality_fa', '')
-        nationality_tag = ('<a class="nationality-tag" href="archive.html?v=channel-20261228-1&amp;nationality='+urllib.parse.quote(nationality)+'" aria-label="فیلتر آرشیو بر اساس ملیت: '+esc(nationality)+'">'+esc(nationality)+'</a>') if nationality else ''
+        nationality_tag = ('<a class="nationality-tag" href="archive.html?v=studio-20261228-1&amp;nationality='+urllib.parse.quote(nationality)+'" aria-label="فیلتر آرشیو بر اساس ملیت: '+esc(nationality)+'">'+esc(nationality)+'</a>') if nationality else ''
         facts = ''.join('<div class="fact"><dt>'+label+'</dt><dd'+(' class="artist-identity"' if label == 'هنرمند' else '')+'>'+esc(value)+'</dd></div>' for label,value in [('هنرمند',a.get('artist_name_fa',a['artist_fa'])),('سال',a['year_fa']),('تکنیک',a['medium_fa']),('ابعاد',a['dims_fa']),('مجموعهٔ نگهدارنده',a['location_fa'])] if value)
         matching = [q for q in quotes if q.get('artist_en') == a['artist_en']]
         q = (matching or quotes)[i % len(matching or quotes)]
         source = f' · <a href="{esc(a["source_url"])}" target="_blank" rel="noopener noreferrer">منبع: {esc(a.get("source_name", "معرفی تابلو"))}</a>' if a.get('source_url') else ''
-        style_tags = ''.join('<a class="chip" href="archive.html?v=channel-20261228-1&amp;style='+urllib.parse.quote(style)+'" aria-label="فیلتر آرشیو بر اساس سبک: '+esc(style)+'">'+esc(style)+'</a>' for style in a['styles_fa'])
+        style_tags = ''.join('<a class="chip" href="archive.html?v=studio-20261228-1&amp;style='+urllib.parse.quote(style)+'" aria-label="فیلتر آرشیو بر اساس سبک: '+esc(style)+'">'+esc(style)+'</a>' for style in a['styles_fa'])
         style_sources = '<details class="style-sources"><summary>منابع سبک</summary><ul>'+''.join('<li><a href="'+esc(source['url'])+'" target="_blank" rel="noopener noreferrer">'+esc(source['title'])+'</a></li>' for source in a.get('style_sources',[]))+'</ul></details>'
         palette = ''.join('<span class="swatch" style="background:'+esc(color)+'" title="'+esc(color)+'"></span>' for color in a['palette'] if re.fullmatch(r'#[0-9a-fA-F]{6}',color))
         main = f'''<main id="main"><section class="feature art-detail"><div class="wrap feature-grid">
@@ -44,7 +44,7 @@ def main():
 <article class="info-card"><h1 class="art-detail-title">{esc(a['fa'])}</h1><p class="title-en" lang="en" dir="ltr">{esc(a['en'])}</p>
 <dl class="facts">{facts}</dl><div class="styles-row" aria-label="ملیت و سبک نقاشی">{nationality_tag}{style_tags}</div><p class="desc">{esc(a['desc_fa'])}</p><p class="credit-note">یادداشت تحریریه{source}</p>
 <div class="whisper"><span class="whisper-label">زمزمه‌ای از هنرمندان</span><p>«{esc(q['q'])}»</p><p class="quote-credit">— {esc(q['by'])} · ترجمهٔ فارسی · <a href="{esc(q['url'])}" title="{esc(q['source'])}" target="_blank" rel="noopener noreferrer">منبع نقل‌قول</a></p></div>
-<div class="palette-row" aria-label="رنگ‌های تابلو"><span>رنگ‌های تابلو</span><div class="swatches">{palette}</div></div><div class="art-actions"><button type="button" class="utility-btn" data-share-key="{key}" data-share-title="{esc(a['fa'])}">{icon("share-2")}اشتراک‌گذاری</button><a class="utility-btn" href="archive.html?v=channel-20261228-1">{icon("arrow-left")}بازگشت به آرشیو</a></div>{style_sources}</article>
+<div class="palette-row" aria-label="رنگ‌های تابلو"><span>رنگ‌های تابلو</span><div class="swatches">{palette}</div></div><div class="art-actions"><button type="button" class="utility-btn" data-share-key="{key}" data-share-title="{esc(a['fa'])}">{icon("share-2")}اشتراک‌گذاری</button><a class="utility-btn" href="archive.html?v=studio-20261228-1">{icon("arrow-left")}بازگشت به آرشیو</a></div>{style_sources}</article>
 </div></section></main>'''
         target = ROOT/'art'/key/'index.html';target.parent.mkdir(parents=True,exist_ok=True);target.write_text(head+main+suffix)
         urls.append(url)

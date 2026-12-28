@@ -1,41 +1,81 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id),form=$('editor-form');
-let token='',epoch=0,post=null,page=1,busy=false,idle,blobUrls=[],replaceWebhook=false;
+let token='',epoch=0,post=null,page=1,busy=false,idle,blobUrls=[],replaceWebhook=false,createId='',dirty=false;
 const labels={draft:'پیش‌نویس',published:'منتشرشده',archived:'بایگانی'};
-function notice(message){$('notice').textContent=message||'';}
+function notice(message,tone='success'){$('notice').textContent=message||'';$('notice').dataset.tone=tone;}
 function releaseImages(){blobUrls.forEach(URL.revokeObjectURL);blobUrls=[];$('images').replaceChildren();}
 function resetIdle(){clearTimeout(idle);if(token)idle=setTimeout(()=>logout('نشست مدیریت پایان یافت؛ دوباره وارد شو.'),15*60*1000);}
-function logout(message){epoch++;token='';post=null;clearTimeout(idle);releaseImages();form.reset();$('post-list').replaceChildren();$('source-caption').textContent='';$('source-link').removeAttribute('href');$('post-title').textContent='';$('app').hidden=true;$('logout').hidden=true;$('editor-content').hidden=true;$('empty-editor').hidden=false;$('login-view').hidden=false;$('connection').hidden=true;$('token').value='';notice(message);}
-async function api(path,method='GET',body,raw=false){
- const session=epoch,response=await fetch('/api/admin'+path,{method,headers:{authorization:'Bearer '+token,...(body===undefined?{}:{'content-type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(20000)});
+function logout(message){epoch++;token='';post=null;dirty=false;createId='';clearTimeout(idle);releaseImages();form.reset();$('post-list').replaceChildren();$('source-caption').textContent='';$('source-link').removeAttribute('href');$('post-title').textContent='';$('app').hidden=true;$('logout').hidden=true;$('editor-content').hidden=true;$('empty-editor').hidden=false;$('login-view').hidden=false;$('connection').hidden=true;$('token').value='';notice(message);}
+async function api(path,method='GET',body,raw=false,headers={}){
+ const session=epoch,response=await fetch('/api/admin'+path,{method,headers:{authorization:'Bearer '+token,...(body===undefined?{}:{'content-type':body instanceof Blob?body.type:'application/json'}),...headers},body:body===undefined?undefined:body instanceof Blob?body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(20000)});
  if(session!==epoch)throw Error('نشست پایان یافته است.');
  if(!response.ok){let error;try{error=await response.json();}catch{}if(response.status===401)logout('برای ادامه دوباره وارد شو.');throw Error(error?.message||'درخواست انجام نشد.');}
  return raw?response:response.json();
 }
-async function task(fn){if(busy)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);try{notice('');await fn();resetIdle();}catch(error){notice(error.name==='TimeoutError'?'پاسخ دیر رسید؛ وضعیت را تازه‌سازی کن و دوباره بررسی کن.':error.message);}finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);if(token&&post)actions();}}
+async function task(fn){if(busy)return;busy=true;form.inert=true;$('status').disabled=true;$('image-files').disabled=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);try{notice('');await fn();resetIdle();}catch(error){notice(error.name==='TimeoutError'?'پاسخ دیر رسید؛ وضعیت را تازه‌سازی کن و دوباره بررسی کن.':error.message,'error');}finally{busy=false;form.inert=false;$('status').disabled=false;$('image-files').disabled=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);if(token&&post)actions();}}
 function values(){const result={};for(const input of form.elements){if(input.name)result[input.name]=input.value;}result.styles_fa=result.styles_fa.split(/[،,؛;\n]/).map(s=>s.trim()).filter(Boolean);result.palette=result.palette.split(/[،,\s]+/).map(s=>s.trim()).filter(Boolean);return result;}
-function actions(){const archived=post.status==='archived';$('fields').disabled=archived;$('save').hidden=archived;$('publish').hidden=archived;$('archive').hidden=archived;$('unpublish').hidden=post.status!=='published';$('restore').hidden=!archived;$('publish').textContent=post.status==='published'?'تأیید و انتشار نسخهٔ تازه':'تأیید و انتشار';}
+function actions(){const archived=post.status==='archived';$('upload-area').hidden=post.origin!=='manual'||archived;$('telegram-original').hidden=post.origin==='manual';$('post-state').dataset.state=post.status;$('fields').disabled=archived;$('save').hidden=archived;$('publish').hidden=archived;$('archive').hidden=archived;$('unpublish').hidden=post.status!=='published';$('restore').hidden=!archived;$('publish').textContent=post.status==='published'?'تأیید و انتشار نسخهٔ تازه':'تأیید و انتشار';}
 async function renderPost(data){
- post=data;$('editor-content').hidden=false;$('empty-editor').hidden=true;$('post-title').textContent=data.fields.fa||'پست بدون عنوان';$('post-state').textContent=labels[data.status];$('review-warning').hidden=!(data.status==='published'&&data.needs_review);$('source-caption').textContent=data.source_caption||'بدون کپشن';$('source-link').href=data.source_url;
+ post=data;dirty=false;$('editor-content').hidden=false;$('empty-editor').hidden=true;$('post-title').textContent=data.fields.fa||'پست بدون عنوان';$('post-state').textContent=labels[data.status];$('review-warning').hidden=!(data.status==='published'&&data.needs_review);$('source-caption').textContent=data.source_caption||'بدون کپشن';if(data.source_url)$('source-link').href=data.source_url;else $('source-link').removeAttribute('href');$('image-count').textContent=data.images.length.toLocaleString('fa-IR')+' تصویر';
  for(const input of form.elements){if(input.name)input.value=Array.isArray(data.fields[input.name])?data.fields[input.name].join(input.name==='palette'?', ':'، '):data.fields[input.name]||'';}
  releaseImages();const session=epoch;
  for(let n=0;n<data.images.length;n++){
   const response=await api('/media/'+data.images[n].key,'GET',undefined,true),blob=await response.blob();if(session!==epoch)return;
-  const objectUrl=URL.createObjectURL(blob);blobUrls.push(objectUrl);const image=document.createElement('img');image.src=objectUrl;image.alt='تصویر '+(n+1).toLocaleString('fa-IR')+' از پست کانال';$('images').appendChild(image);
+  const objectUrl=URL.createObjectURL(blob);blobUrls.push(objectUrl);const image=document.createElement('img');image.src=objectUrl;image.alt='تصویر '+(n+1).toLocaleString('fa-IR')+' از تابلو';const frame=document.createElement('figure');frame.className='image-card';const caption=document.createElement('figcaption');caption.textContent=n===0?'تصویر جلد':'تصویر '+(n+1).toLocaleString('fa-IR');frame.append(image,caption);if(data.origin==='manual'&&data.status!=='archived'){const remove=document.createElement('button');remove.type='button';remove.setAttribute('aria-label','برداشتن تصویر '+(n+1).toLocaleString('fa-IR')+' از پیش‌نویس');remove.textContent='×';remove.onclick=()=>task(async()=>{if(dirty)await save();await renderPost(await api('/posts/'+post.id+'/images/'+data.images[n].key,'DELETE',undefined,false,{'if-match':String(post.revision)}));await list();notice('تصویر از پیش‌نویس برداشته شد؛ نسخهٔ منتشرشده تغییر نکرد.');});frame.appendChild(remove);}$('images').appendChild(frame);
  }
  actions();
  document.querySelectorAll('#post-list button').forEach(b=>b.classList.toggle('is-active',b.dataset.id===data.id));
 }
 async function list(){
  const data=await api('/posts?status='+$('status').value+'&page='+page);$('post-list').replaceChildren();
- for(const row of data.items){const button=document.createElement('button');button.type='button';button.dataset.id=row.id;button.classList.toggle('is-active',row.id===post?.id);const title=document.createElement('strong');title.textContent=row.title||'پست کانال';const detail=document.createElement('small');detail.textContent=(labels[row.status]||'')+(row.needs_review?' · نیازمند بررسی':'')+' · '+new Date(row.updated_at).toLocaleDateString('fa-IR');button.append(title,detail);button.onclick=()=>task(async()=>renderPost(await api('/posts/'+row.id)));$('post-list').appendChild(button);}
+ for(const row of data.items){const button=document.createElement('button');button.type='button';button.dataset.id=row.id;button.classList.toggle('is-active',row.id===post?.id);const title=document.createElement('strong');title.textContent=row.title||'تابلوی بدون عنوان';const detail=document.createElement('small');detail.textContent=(row.origin==='manual'?'مستقیم':'تلگرام')+' · '+(labels[row.status]||'')+(row.needs_review?' · نیازمند بررسی':'')+' · '+new Date(row.updated_at).toLocaleDateString('fa-IR');button.append(title,detail);button.onclick=()=>task(async()=>{if(dirty&&!confirm('تغییرات ذخیره نشده کنار گذاشته شوند؟'))return;await renderPost(await api('/posts/'+row.id));});$('post-list').appendChild(button);}
  if(!data.items.length){const p=document.createElement('p');p.className='empty-list';p.textContent='در این بخش پستی نیست.';$('post-list').appendChild(p);}
  $('page-number').textContent=page.toLocaleString('fa-IR');$('previous').hidden=page===1;$('next').hidden=!data.has_more;
 }
-async function save(){const data=values();if(!form.reportValidity())throw Error('پیوند منبع یا طول متن‌ها را بررسی کن.');post=await api('/posts/'+post.id,'PATCH',{expected_revision:post.revision,fields:data});$('post-title').textContent=post.fields.fa||'پست بدون عنوان';actions();}
+async function save(){const data=values();if(!form.reportValidity())throw Error('پیوند منبع یا طول متن‌ها را بررسی کن.');post=await api('/posts/'+post.id,'PATCH',{expected_revision:post.revision,fields:data});dirty=false;$('post-title').textContent=post.fields.fa||'پست بدون عنوان';actions();}
+form.addEventListener('input',()=>{dirty=true;});
+window.addEventListener('beforeunload',event=>{if(token&&dirty){event.preventDefault();event.returnValue='';}});
+async function newPost(){
+ if(dirty&&!confirm('تغییرات ذخیره نشده کنار گذاشته شوند؟'))return;
+ if(!createId)createId='tg_manual_'+crypto.randomUUID().replaceAll('-','');
+ const created=await api('/posts','POST',{id:createId,fields:{styles_fa:[],palette:[]}});createId='';
+ $('status').value='draft';page=1;await renderPost(created);await list();notice('پیش‌نویس جدید آماده است. یک تصویر اضافه کن و روایتش را بنویس.');
+ $('editor').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+$('new-post').onclick=$('empty-new-post').onclick=()=>task(newPost);
+async function prepareImage(file){
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('تصویر JPG، PNG یا WebP انتخاب کن.');
+ if(file.size>20000000)throw Error('حجم تصویر ورودی باید کمتر از ۲۰ مگابایت باشد.');
+ const bitmap=await createImageBitmap(file);
+ try{
+  if(bitmap.width*bitmap.height>50000000)throw Error('ابعاد تصویر خیلی بزرگ است؛ نسخهٔ کوچک‌تری انتخاب کن.');
+  let scale=Math.min(1,2200/Math.max(bitmap.width,bitmap.height));
+  for(let n=0;n<6;n++){
+   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.86-n*.05));
+   if(blob&&blob.size<=1000000)return blob;scale*=.75;
+  }
+  throw Error('سبک‌سازی تصویر ممکن نشد؛ نسخهٔ کوچک‌تری انتخاب کن.');
+ }finally{bitmap.close();}
+}
+async function uploadFiles(files){
+ if(!post||post.origin!=='manual'||post.status==='archived')return;
+ const queue=Array.from(files);if(!queue.length)return;if(post.images.length+queue.length>8)throw Error('هر پست می‌تواند حداکثر ۸ تصویر داشته باشد.');
+ if(dirty)await save();let uploaded=0;
+ for(const file of queue){
+  notice('در حال آماده‌سازی تصویر '+(uploaded+1).toLocaleString('fa-IR')+' از '+queue.length.toLocaleString('fa-IR')+'…');
+  const blob=await prepareImage(file);await renderPost(await api('/posts/'+post.id+'/images','POST',blob,false,{'if-match':String(post.revision)}));uploaded++;
+ }
+ await list();notice('تصاویر به پیش‌نویس اضافه شدند.');
+}
+$('image-files').onchange=event=>{const files=Array.from(event.target.files);task(async()=>{try{await uploadFiles(files);}finally{$('image-files').value='';}});};
+const zone=document.querySelector('.upload-zone');
+for(const type of ['dragenter','dragover'])zone.addEventListener(type,event=>{event.preventDefault();if(!busy)zone.classList.add('is-dragging');});
+for(const type of ['dragleave','drop'])zone.addEventListener(type,event=>{event.preventDefault();zone.classList.remove('is-dragging');});
+zone.addEventListener('drop',event=>{const files=Array.from(event.dataTransfer.files);task(()=>uploadFiles(files));});
 $('login-form').onsubmit=e=>{e.preventDefault();task(async()=>{token=$('token').value;epoch++;await api('/session');$('token').value='';$('login-view').hidden=true;$('app').hidden=false;$('logout').hidden=false;await list();});};
-$('logout').onclick=()=>logout('از پنل خارج شدی.');
+$('logout').onclick=()=>{if(!dirty||confirm('تغییرات ذخیره نشده کنار گذاشته شوند؟'))logout('از پنل خارج شدی.');};
 $('refresh').onclick=()=>task(list);$('status').onchange=()=>task(async()=>{page=1;await list();});$('previous').onclick=()=>task(async()=>{page--;await list();});$('next').onclick=()=>task(async()=>{page++;await list();});
 form.onsubmit=e=>{e.preventDefault();task(async()=>{await save();await list();notice('پیش‌نویس ذخیره شد؛ نسخهٔ عمومی تغییر نکرده است.');});};
 $('publish').onclick=()=>task(async()=>{const data=values();if(!data.fa.trim()||!data.artist_name_fa.trim()||!data.desc_fa.trim())throw Error('نام تابلو، نام هنرمند و توضیحات را تکمیل کن.');await save();await renderPost(await api('/posts/'+post.id+'/publish','POST',{expected_revision:post.revision}));await list();notice('نسخهٔ بررسی‌شده در سایت منتشر شد.');});

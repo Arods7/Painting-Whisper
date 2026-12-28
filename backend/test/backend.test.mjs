@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {SqliteD1} from './d1.mjs';
 const {default:worker}=await import(new URL('../src/worker.js',import.meta.url).href+'?tests='+Date.now());
-const schema=await readFile(new URL('../migrations/0001_gallery.sql',import.meta.url),'utf8');
+const schema=(await Promise.all(['0001_gallery.sql','0002_direct_posts.sql'].map(name=>readFile(new URL('../migrations/'+name,import.meta.url),'utf8')))).join('\n');
 const adminToken='TEST_ONLY_ADMIN_0123456789abcdefghijklmnopqrstuvwxyz';
 const hookToken='TEST_ONLY_WEBHOOK_0123456789abcdefghijklmnopqrstuvwxyz';
 const png=Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64'));
@@ -53,6 +53,36 @@ test('Upstream redirects are rejected without importing images or exposing crede
  const api=await t.api('/telegram/resolve');assert.equal(api.status,502);assert.ok(!(await api.text()).includes('TEST_ONLY'));
  t.setRedirect('/file/bot');assert.equal((await t.receive()).status,502);assert.equal(await t.first(),null);
  assert.ok(t.calls.every(c=>!c.url.includes('untrusted.example')));
+});
+test('Direct posts support private uploads, approved snapshots and revision-safe image removal',async t=>{
+ const id='tg_manual_'+ 'a'.repeat(32),body={id,fields:{styles_fa:[],palette:[]}};
+ assert.equal((await t.call('/api/admin/posts','POST',body)).status,401);
+ let r=await t.api('/posts','POST',body),post=await r.json();assert.equal(r.status,200);assert.equal(post.origin,'manual');assert.equal(post.images.length,0);
+ const duplicate=await (await t.api('/posts','POST',body)).json();assert.equal(duplicate.revision,1);
+ const upload=(revision,bytes=png,type='image/png')=>worker.fetch(new Request('https://api.example.test/api/admin/posts/'+id+'/images',{method:'POST',headers:{authorization:'Bearer '+adminToken,'content-type':type,'if-match':String(revision)},body:bytes}),t.env);
+ assert.equal((await upload(1,new Uint8Array(1000001))).status,413);
+ assert.equal((await upload(1,new TextEncoder().encode('<svg/>'),'image/svg+xml')).status,415);
+ assert.equal((await upload(1,new Uint8Array([0,1,2]))).status,422);
+ r=await upload(1);assert.equal(r.status,200);post=await r.json();const key=post.images[0].key;
+ assert.equal((await t.call('/api/media/'+key)).status,404);assert.equal((await upload(1)).status,409);
+ assert.equal((await upload(post.revision)).status,409);assert.equal((await t.api('/posts/'+id)).status,200);
+ post=await t.publish(await t.complete(post));
+ const publicItem=(await (await t.call('/api/artworks')).json()).items[0];assert.equal(publicItem.source_kind,'manual');assert.equal((await t.call('/api/media/'+key)).status,200);
+ r=await t.api('/posts/'+id+'/images/'+key,'DELETE',undefined,{'if-match':String(post.revision)});assert.equal(r.status,200);post=await r.json();assert.equal(post.images.length,0);
+ assert.equal((await t.call('/api/media/'+key)).status,200);assert.equal((await t.api('/posts/'+id+'/publish','POST',{expected_revision:post.revision})).status,422);
+ assert.equal((await t.api('/posts/'+id+'/images/'+key,'DELETE',undefined,{'if-match':String(post.revision-1)})).status,409);
+ post=await (await upload(post.revision)).json();assert.equal(post.images[0].key,key);
+ await t.api('/posts/'+id+'/unpublish','POST',{expected_revision:post.revision});assert.equal((await t.call('/api/media/'+key)).status,404);
+ assert.equal((await t.DB.prepare('SELECT COUNT(*) AS n FROM telegram_messages').first()).n,0);
+});
+test('Direct image writes enforce concurrency and the eight-image limit',async t=>{
+ const id='tg_manual_'+'b'.repeat(32);let post=await(await t.api('/posts','POST',{id,fields:{styles_fa:[],palette:[]}})).json();
+ const upload=(revision,n)=>worker.fetch(new Request('https://api.example.test/api/admin/posts/'+id+'/images',{method:'POST',headers:{authorization:'Bearer '+adminToken,'content-type':'image/png','if-match':String(revision)},body:new Uint8Array([...png,n])}),t.env);
+ const first=await Promise.all([upload(1,1),upload(1,2)]);assert.deepEqual(first.map(r=>r.status).sort(),[200,409]);
+ post=await(await t.api('/posts/'+id)).json();for(let n=3;n<10;n++){const r=await upload(post.revision,n);assert.equal(r.status,200);post=await r.json();}
+ assert.equal(post.images.length,8);assert.equal((await upload(post.revision,10)).status,409);
+ assert.equal((await t.DB.prepare('SELECT COUNT(*) AS n FROM media').first()).n,8);
+ await t.api('/posts/'+id+'/archive','POST',{expected_revision:post.revision});assert.equal((await upload(post.revision+1,11)).status,409);
 });
 test('Only the configured channel and supported image messages are imported',async t=>{
  const wrong=update();wrong.channel_post.chat.id=-1009999999999;

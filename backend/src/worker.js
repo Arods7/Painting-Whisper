@@ -99,13 +99,14 @@ async function adminPost(env,id) {
   const messages=(await stmt(env,'SELECT message_id,caption,media_key,width,height FROM telegram_messages WHERE post_id=? ORDER BY message_id',id).all()).results;
   const caption=messages.find(m=>m.caption.trim())?.caption||'';
   const lines=caption.split('\n').map(s=>s.trim()).filter(Boolean);
-  const initial={fa:lines[0]?.length<=160?lines[0]:'',desc_fa:lines[0]?.length<=160?lines.slice(1).join('\n'):caption,artist_name_fa:'',en:'',artist_en:'',year_fa:'',en_year:'',medium_fa:'',dims_fa:'',location_fa:'',nationality_fa:'',styles_fa:[],palette:[],source_name:'کانال Painting Whisper',source_url:messages.length?messageUrl(env,messages[0].message_id):''};
-  return {id:post.id,status:post.status,revision:post.revision,needs_review:!!post.needs_review,created_at:post.created_at,updated_at:post.updated_at,published_at:post.published_at,fields:post.reviewed_json?JSON.parse(post.reviewed_json):initial,source_caption:caption,source_url:messages.length?messageUrl(env,messages[0].message_id):'',images:messages.map(m=>({key:m.media_key,width:m.width,height:m.height}))};
+  const initial={fa:lines[0]?.length<=160?lines[0]:'',desc_fa:lines[0]?.length<=160?lines.slice(1).join('\n'):caption,artist_name_fa:'',en:'',artist_en:'',year_fa:'',en_year:'',medium_fa:'',dims_fa:'',location_fa:'',nationality_fa:'',styles_fa:[],palette:[],source_name:post.origin==='manual'?'':'کانال Painting Whisper',source_url:messages.length?messageUrl(env,messages[0].message_id):''};
+  const images=post.origin==='manual'?JSON.parse(post.draft_image_keys).map(key=>({key,width:0,height:0})):messages.map(m=>({key:m.media_key,width:m.width,height:m.height}));
+  return {id:post.id,origin:post.origin,status:post.status,revision:post.revision,needs_review:!!post.needs_review,created_at:post.created_at,updated_at:post.updated_at,published_at:post.published_at,fields:post.reviewed_json?JSON.parse(post.reviewed_json):initial,source_caption:caption,source_url:messages.length?messageUrl(env,messages[0].message_id):'',images};
 }
 function publicRecord(post,origin,env) {
   const saved=JSON.parse(post.published_json);
   const images=saved.image_keys.map(key=>origin+'/api/media/'+key);
-  return {...saved.fields,key:post.id,artist_fa:saved.fields.artist_name_fa,source_kind:'telegram',published_at:post.published_at,image_file:images[0],thumb_file:images[0],images,style_sources:[],permalink:env.SITE_ORIGIN+'/channel.html?id='+encodeURIComponent(post.id)};
+  return {...saved.fields,key:post.id,artist_fa:saved.fields.artist_name_fa,source_kind:saved.origin==='manual'?'manual':'telegram',published_at:post.published_at,image_file:images[0],thumb_file:images[0],images,style_sources:[],permalink:env.SITE_ORIGIN+'/channel.html?id='+encodeURIComponent(post.id)};
 }
 function cursorOf(post) {return btoa(JSON.stringify([post.published_at,post.id]));}
 function parseCursor(value) {
@@ -131,7 +132,7 @@ async function publish(env,id,revision) {
   if(post.revision!==revision) fail(409,'stale_revision','پست تغییر کرده است؛ نسخهٔ تازه را دوباره بررسی کنید.');
   const approved=fields(post.fields,true);
   if(!post.images.length) fail(422,'image_required','تصویری برای انتشار وجود ندارد.');
-  const snapshot=JSON.stringify({fields:approved,image_keys:post.images.map(m=>m.key)});
+  const snapshot=JSON.stringify({origin:post.origin,fields:approved,image_keys:post.images.map(m=>m.key)});
   const result=await stmt(env,"UPDATE posts SET status='published',published_json=?,reviewed_json=?,needs_review=0,published_at=COALESCE(published_at,?),updated_at=?,revision=revision+1 WHERE id=? AND revision=? AND status!='archived'",snapshot,JSON.stringify(approved),now(),now(),id,revision).run();
   if(!result.meta.changes) fail(409,'stale_revision','پست تغییر کرده است؛ نسخهٔ تازه را دوباره بررسی کنید.');
   return json(await adminPost(env,id));
@@ -194,13 +195,45 @@ async function route(request,env) {
       return json({ok:true});
     }
     if(path.startsWith('/api/admin/media/') && ['GET','HEAD'].includes(method)) return media(request,url,env,true);
+    if(path==='/api/admin/posts' && method==='POST') {
+      const body=await jsonBody(request);
+      if(!/^tg_manual_[a-f0-9]{32}$/.test(body.id||'')) fail(400,'invalid_id','شناسهٔ پیش‌نویس معتبر نیست.');
+      const approved=fields(body.fields),time=now();
+      await stmt(env,"INSERT INTO posts(id,origin,reviewed_json,created_at,updated_at) VALUES(?,'manual',?,?,?) ON CONFLICT(id) DO NOTHING",body.id,JSON.stringify(approved),time,time).run();
+      return json(await adminPost(env,body.id));
+    }
+    const imageRoute=path.match(/^\/api\/admin\/posts\/(tg_manual_[a-f0-9]{32})\/images(?:\/([a-f0-9]{64}))?$/);
+    if(imageRoute) {
+      const [,id,key]=imageRoute,revision=expectedRevision(Number(request.headers.get('if-match')));
+      const guard="id=? AND revision=? AND origin='manual' AND status!='archived'";
+      if(method==='POST' && !key) {
+        if(!/^image\/(jpeg|png|webp)$/.test(request.headers.get('content-type')||'')) fail(415,'invalid_image','تصویر JPG، PNG یا WebP انتخاب کنید.');
+        const bytes=await boundedBytes(request,MAX_IMAGE),contentType=imageType(bytes);
+        const digest=await crypto.subtle.digest('SHA-256',bytes);
+        const salted=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')));
+        const mediaKey=Array.from(new Uint8Array(salted),n=>n.toString(16).padStart(2,'0')).join(''),time=now();
+        const where=guard+" AND json_array_length(draft_image_keys)<8 AND NOT EXISTS(SELECT 1 FROM json_each(draft_image_keys) WHERE value=?)";
+        const result=await env.DB.batch([
+          stmt(env,"INSERT INTO media(storage_key,post_id,bytes,content_type,created_at) SELECT ?,?,?,?,? FROM posts WHERE "+where+" ON CONFLICT(storage_key) DO NOTHING",mediaKey,id,bytes,contentType,time,id,revision,mediaKey),
+          stmt(env,"UPDATE posts SET draft_image_keys=json_insert(draft_image_keys,'$[#]',?),revision=revision+1,needs_review=1,updated_at=? WHERE "+where,mediaKey,time,id,revision,mediaKey)
+        ]);
+        if(!result[1].meta.changes) fail(409,'image_conflict','نسخه تغییر کرده، تصویر تکراری است یا سقف ۸ تصویر پر شده؛ پست را تازه‌سازی کنید.');
+        return json(await adminPost(env,id));
+      }
+      if(method==='DELETE' && key) {
+        const result=await stmt(env,"UPDATE posts SET draft_image_keys=(SELECT json_group_array(value) FROM json_each(posts.draft_image_keys) WHERE value!=?),revision=revision+1,needs_review=1,updated_at=? WHERE "+guard+" AND EXISTS(SELECT 1 FROM json_each(draft_image_keys) WHERE value=?)",key,now(),id,revision,key).run();
+        if(!result.meta.changes) fail(409,'stale_revision','نسخه یا تصویر تغییر کرده است؛ پست را تازه‌سازی کنید.');
+        return json(await adminPost(env,id));
+      }
+      fail(405,'method_not_allowed','این روش مجاز نیست.');
+    }
     if(path==='/api/admin/posts' && method==='GET') {
       const status=url.searchParams.get('status')||'draft';
       if(!['draft','published','archived','review'].includes(status)) fail(400,'invalid_status','وضعیت معتبر نیست.');
       const page=Number(url.searchParams.get('page')||1);if(!Number.isInteger(page)||page<1||page>10000) fail(400,'invalid_page','شمارهٔ صفحه معتبر نیست.');
       const where=status==='review'?"status!='archived' AND needs_review=1":'status=?';
       const args=status==='review'?[]:[status];
-      const rows=(await stmt(env,"SELECT id,status,revision,needs_review,created_at,updated_at,published_at,COALESCE(json_extract(reviewed_json,'$.fa'),(SELECT substr(caption,1,160) FROM telegram_messages WHERE post_id=posts.id AND caption!='' ORDER BY message_id LIMIT 1),'پست بدون عنوان') AS title FROM posts WHERE "+where+' ORDER BY updated_at DESC,id LIMIT 31 OFFSET ?',...args,(page-1)*30).all()).results;
+      const rows=(await stmt(env,"SELECT id,origin,status,revision,needs_review,created_at,updated_at,published_at,COALESCE(json_extract(reviewed_json,'$.fa'),(SELECT substr(caption,1,160) FROM telegram_messages WHERE post_id=posts.id AND caption!='' ORDER BY message_id LIMIT 1),'پست بدون عنوان') AS title FROM posts WHERE "+where+' ORDER BY updated_at DESC,id LIMIT 31 OFFSET ?',...args,(page-1)*30).all()).results;
       return json({items:rows.slice(0,30),has_more:rows.length>30});
     }
     const match=path.match(/^\/api\/admin\/posts\/(tg_[a-z0-9_]{1,100})(?:\/(publish|unpublish|archive|restore))?$/);

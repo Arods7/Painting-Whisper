@@ -6,7 +6,7 @@ function mediaUrl(value){if(typeof value!=='string')return false;try{var u=new U
 function normalize(a){
  if(!a||typeof a!=='object'||!/^tg_[a-z0-9_]{1,100}$/.test(a.key)||!mediaUrl(a.image_file))return null;
  var required=['fa','artist_name_fa','desc_fa'];if(required.some(k=>typeof a[k]!=='string'||!a[k].trim()))return null;
- var clean={key:a.key,source_kind:'telegram',image_file:a.image_file,thumb_file:a.image_file,style_sources:[]};
+ var clean={key:a.key,source_kind:a.source_kind==='manual'?'manual':'telegram',image_file:a.image_file,thumb_file:a.image_file,style_sources:[]};
  ['fa','en','artist_name_fa','artist_en','year_fa','en_year','medium_fa','dims_fa','location_fa','nationality_fa','desc_fa','source_name','published_at'].forEach(k=>{clean[k]=typeof a[k]==='string'?a[k].slice(0,k==='desc_fa'?6000:300):'';});
  clean.artist_fa=clean.artist_name_fa;clean.styles_fa=Array.isArray(a.styles_fa)?a.styles_fa.filter(v=>typeof v==='string'&&v.length<=80).slice(0,12):[];clean.palette=Array.isArray(a.palette)?a.palette.filter(v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v)).slice(0,8):[];
  clean.images=Array.isArray(a.images)?a.images.filter(mediaUrl).slice(0,30):[clean.image_file];

@@ -44,7 +44,7 @@
   function artworkImage(img, key) {
     var record = ART.find(function (item) { return item.key === key; });
     img.onerror = function () {
-      if (record && record.source_kind === "telegram") { img.onerror = null; img.alt += " — تصویر در دسترس نیست"; return; }
+      if (record && ["telegram","manual"].includes(record.source_kind)) { img.onerror = null; img.alt += " — تصویر در دسترس نیست"; return; }
       img.onerror = function () { img.onerror = null; img.alt += " — تصویر در دسترس نیست"; };
       img.src = "thumbs/" + key + ".webp";
     };
@@ -86,7 +86,7 @@
     if (!a.nationality_fa) return "";
     var label = esc(a.nationality_fa);
     if (!linked) return '<span class="nationality-tag" aria-label="ملیت هنرمند: ' + label + '">' + label + '</span>';
-    return '<a class="nationality-tag" href="archive.html?v=channel-20261228-1&amp;nationality=' + encodeURIComponent(a.nationality_fa) + '" aria-label="فیلتر آرشیو بر اساس ملیت: ' + label + '">' + label + '</a>';
+    return '<a class="nationality-tag" href="archive.html?v=studio-20261228-1&amp;nationality=' + encodeURIComponent(a.nationality_fa) + '" aria-label="فیلتر آرشیو بر اساس ملیت: ' + label + '">' + label + '</a>';
   }
   function factsDl(a) {
     var facts = el("dl", "facts");
@@ -113,7 +113,7 @@
     var match = a.en_year.match(/\d{4}/);
     return match ? Number(match[0]) : Infinity;
   }
-  function artworkLink(a) { return a.source_kind === "telegram" ? "channel.html?id=" + encodeURIComponent(a.key) : "art/" + encodeURIComponent(a.key) + "/"; }
+  function artworkLink(a) { return ["telegram","manual"].includes(a.source_kind) ? "channel.html?id=" + encodeURIComponent(a.key) : "art/" + encodeURIComponent(a.key) + "/"; }
   function artworkActions(a) {
     var actions = el("div", "art-actions");
     var link = el("a", "utility-btn", window.pwIcon(channelPage ? "arrow-left" : "image") + (channelPage ? "بازگشت به آرشیو" : "صفحهٔ تابلو"));
@@ -126,7 +126,7 @@
     return a.styles_fa.map(function (style) {
       var label = esc(style);
       if (!linked) return '<span class="chip">' + label + '</span>';
-      return '<a class="chip" href="archive.html?v=channel-20261228-1&amp;style=' + encodeURIComponent(style) + '" aria-label="فیلتر آرشیو بر اساس سبک: ' + label + '">' + label + '</a>';
+      return '<a class="chip" href="archive.html?v=studio-20261228-1&amp;style=' + encodeURIComponent(style) + '" aria-label="فیلتر آرشیو بر اساس سبک: ' + label + '">' + label + '</a>';
     }).join("");
   }
   function chipsRow(a) {
@@ -212,7 +212,7 @@
     card.appendChild(el(channelPage ? "h1" : "h2", "title-fa", esc(a.fa)));
     card.appendChild(el("p", "title-en", esc([a.en, a.artist_en].filter(Boolean).join(" · "))));
     var context = el("div", "art-context");
-    context.appendChild(el("span", "badge-day", channelPage ? "از کانال" : "نقاشیِ امروز"));
+    context.appendChild(el("span", "badge-day", channelPage ? (a.source_kind === "manual" ? "از گالری" : "از کانال") : "نقاشیِ امروز"));
     if (!channelPage) context.appendChild(el("span", "paint-no", "تابلوِ شمارهٔ " + ((dayNo % DAILY.length) + 1) + " از " + DAILY.length));
     card.appendChild(context);
     card.appendChild(factsDl(a));
@@ -239,7 +239,7 @@
     for (var i = 0; i < Math.min(4, others.length); i++) {
       var x = others[(shift + i) % others.length];
       var link = el("a", "mini");
-      link.href = "archive.html?v=channel-20261228-1#art-" + x.key;
+      link.href = "archive.html?v=studio-20261228-1#art-" + x.key;
       link.innerHTML =
         '<span class="mini-frame"><img src="' + esc(x.thumb_file || 'thumbs/' + x.key + '.webp') + '" alt="' + esc(x.fa) + '" loading="lazy"></span>' +
         '<span class="mini-date">' + esc(x.year_fa) + "</span>" +
@@ -271,7 +271,7 @@
   if (document.getElementById("feature")) {
     if (channelPage) {
       var pageKey = new URLSearchParams(location.search).get("id") || "";
-      var channelArt = ART.find(function(item) { return item.source_kind === "telegram" && item.key === pageKey; });
+      var channelArt = ART.find(function(item) { return ["telegram","manual"].includes(item.source_kind) && item.key === pageKey; });
       if (!channelArt && window.PW_getChannelArtwork) channelArt = await window.PW_getChannelArtwork(pageKey);
       if (channelArt) {
         if (!ART.some(function(item) { return item.key === channelArt.key; })) ART.push(channelArt);
@@ -523,7 +523,7 @@
       if (a) openModal(a);
     });
 
-    /* ورود با لینکِ عمیق: archive.html?v=channel-20261228-1#art-KEY */
+    /* ورود با لینکِ عمیق: archive.html?v=studio-20261228-1#art-KEY */
     if (location.hash.indexOf("#art-") === 0) {
       var key = location.hash.replace("#art-", "");
       var deep = ART.filter(function (x) { return x.key === key; })[0];
