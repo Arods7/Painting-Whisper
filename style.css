@@ -729,3 +729,18 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
 }
 
 .art-actions .utility-btn { display: inline-flex; }
+
+/* Browse researched movements directly from each painting. */
+.styles-row { gap: 6px; }
+.chip { display: inline-flex; align-items: center; max-width: 100%; text-decoration: none; letter-spacing: normal; }
+a.chip:hover { background: var(--paper3); color: var(--ink); border-color: var(--ink); }
+.arch-styles { display: flex; flex-wrap: wrap; align-items: start; gap: 5px; margin-block-start: 8px; }
+.arch-styles .chip { font-size: 11px; line-height: 1.7; padding: 2px 7px; color: var(--ink-soft); border: 1px solid var(--line); background: var(--paper2); }
+.style-sources { margin-block-start: 12px; color: var(--ink-soft); font-size: 12.5px; }
+.style-sources summary { width: fit-content; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.style-sources ul { margin-block: 8px 0; padding-inline-start: 20px; }
+.style-sources a { color: inherit; }
+.foot-fine a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .arch-styles .chip { font-size: 10px; padding-inline: 5px; }
+}

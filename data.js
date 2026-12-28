@@ -11,8 +11,9 @@ window.ARTWORKS = [
     "dims_fa": "۲۰۷٫۵ × ۳۰۸٫۱ سانتی‌متر",
     "credit_fa": "مجموعه‌ی یادبود هلن برچ بارتلت",
     "styles_fa": [
-      "پوانتیلیسم",
-      "پست‌امپرسیونیسم"
+      "پست‌امپرسیونیسم",
+      "نئوامپرسیونیسم",
+      "پوانتیلیسم"
     ],
     "desc_fa": "گروه‌هایی از مردم در ساحل رود سن دیده می‌شوند. نقطه‌ها و ضربه‌های کوچک رنگ، درختان، چهره‌ها و سایه‌ها را می‌سازند.",
     "palette": [
@@ -25,7 +26,17 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://archive.artic.edu/seurat/seurat_overview.html",
     "artist_name_fa": "ژرژ سورا",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      {
+        "title": "متروپولیتن · سورا و نئوامپرسیونیسم",
+        "url": "https://www.metmuseum.org/pt/essays/georges-seurat-1859-1891-and-neo-impressionism"
+      }
+    ]
   },
   {
     "key": "bedroom",
@@ -50,7 +61,13 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://archive.artic.edu/van-gogh-bedrooms/about-paintings",
     "artist_name_fa": "ونسان ون‌گوگ",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      }
+    ]
   },
   {
     "key": "paris_rainy",
@@ -77,7 +94,13 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://archive.artic.edu/500ways/artwork/20684",
     "artist_name_fa": "گوستاو کایبوت",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "childs_bath",
@@ -91,8 +114,7 @@ window.ARTWORKS = [
     "dims_fa": "۱۰۱٫۳ × ۶۷٫۳ سانتی‌متر",
     "credit_fa": "صندوق رابرت اِی. والر",
     "styles_fa": [
-      "امپرسیونیسم",
-      "مدرنیسم"
+      "امپرسیونیسم"
     ],
     "desc_fa": "زنی کودکی را هنگام شستن پاهایش در آغوش دارد. دید از بالا و الگوهای پارچه و فرش، صحنهٔ روزمره را سازمان می‌دهند.",
     "palette": [
@@ -104,7 +126,13 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://archive.artic.edu/homer_exhb/assets/Rsrc_001087.pdf#page=40",
     "artist_name_fa": "مری کاسات",
-    "nationality_fa": "آمریکایی"
+    "nationality_fa": "آمریکایی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "water_lilies",
@@ -128,7 +156,13 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://publications.artic.edu/node/135621",
     "artist_name_fa": "کلود مونه",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "moulin_rouge",
@@ -153,7 +187,13 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://artsandculture.google.com/asset/at-the-moulin-rouge-henri-de-toulouse-lautrec-french-1864-1901/pAGg8GwiHleSkA",
     "artist_name_fa": "هانری دو تولوز-لوترک",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · تولوز لوترک و پست‌امپرسیونیسم",
+        "url": "https://customprints.metmuseum.org/search/subject/theater%2Band%2Bfilm/style/post-impressionism"
+      }
+    ]
   },
   {
     "key": "two_sisters",
@@ -180,7 +220,13 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://publications.artic.edu/node/135639",
     "artist_name_fa": "پیر-اوگوست رنوار",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "pourville",
@@ -206,7 +252,13 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://publications.artic.edu/node/134338",
     "artist_name_fa": "کلود مونه",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "basket_of_apples",
@@ -232,7 +284,13 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://www.cezannecatalogue.com/catalogue/entry.php?id=776",
     "artist_name_fa": "پل سزان",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      }
+    ]
   },
   {
     "key": "song_lark",
@@ -246,7 +304,7 @@ window.ARTWORKS = [
     "dims_fa": "۱۱۰٫۶ × ۸۵٫۸ سانتی‌متر",
     "credit_fa": "مجموعه‌ی یادبود هنری فیلد",
     "styles_fa": [
-      "قرن نوزدهم"
+      "رئالیسم"
     ],
     "desc_fa": "دختری روستایی با داس در دست، در روشنایی آغاز روز ایستاده است؛ چهره‌اش رو به بالا قرار دارد.",
     "palette": [
@@ -257,7 +315,13 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://julesbreton.com/le-chant-de-lalouette-the-song-of-the-lark/",
     "artist_name_fa": "ژول برتون",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "کاتالوگ ژول برتون · سنت رئالیسم",
+        "url": "https://julesbreton.com/introduction/"
+      }
+    ]
   },
   {
     "key": "herring_net",
@@ -271,7 +335,6 @@ window.ARTWORKS = [
     "dims_fa": "۷۶٫۵ × ۱۲۲٫۹ سانتی‌متر",
     "credit_fa": "مجموعه‌ی آقای و خانم مارتین اِی. رایرسن",
     "styles_fa": [
-      "امپرسیونیسم",
       "رئالیسم"
     ],
     "desc_fa": "دو ماهیگیر در قایقی کوچک با توری پر از ماهی کار می‌کنند. موج‌های دریا پیرامون قایق دیده می‌شود.",
@@ -283,7 +346,13 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://archive.artic.edu/homer_exhb/artwork/25865",
     "artist_name_fa": "وینسلو هومر",
-    "nationality_fa": "آمریکایی"
+    "nationality_fa": "آمریکایی",
+    "style_sources": [
+      {
+        "title": "مؤسسهٔ هنر شیکاگو · تور شاه‌ماهی",
+        "url": "https://www.artic.edu/files/null01bfe0c1-8f25-44e0-8776-9e20187c5590/TheHerringNet.pdf#page=2"
+      }
+    ]
   },
   {
     "key": "assumption",
@@ -297,8 +366,8 @@ window.ARTWORKS = [
     "dims_fa": "۴۰۳٫۲ × ۲۱۱٫۸ سانتی‌متر",
     "credit_fa": "اهدای نانسی اتوود اسپراگ به یاد آلبرت آرنولد اسپراگ",
     "styles_fa": [
-      "مانیریسم",
-      "رنسانس"
+      "رنسانس",
+      "مانیریسم"
     ],
     "desc_fa": "پیکر مریم در بالای ترکیب و گروهی از حواریون در بخش پایین قرار گرفته‌اند؛ حرکت دست‌ها و نگاه‌ها دو بخش را به هم پیوند می‌دهد.",
     "palette": [
@@ -310,7 +379,13 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://archive.artic.edu/360degrees/artwork/87479",
     "artist_name_fa": "ال‌گروکو — دومنیکوس تئوتوکوپولوس",
-    "nationality_fa": "یونانی"
+    "nationality_fa": "یونانی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی آمریکا · مسیر هنری ال‌گروکو",
+        "url": "https://www.nga.gov/educational-resources/el-greco-artists-odyssey"
+      }
+    ]
   },
   {
     "key": "jesus_mocked",
@@ -336,7 +411,13 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://publications.artic.edu/node/134726",
     "artist_name_fa": "ادوارد مانه",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "موزهٔ پیکاسو پاریس · مانه و رئالیسم",
+        "url": "https://www.museepicassoparis.fr/sites/default/files/2020-01/Fiche_oeuvre_Dejeuner_herbe_Manet_web.pdf#page=4"
+      }
+    ]
   },
   {
     "key": "millinery",
@@ -362,7 +443,13 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://shop.artic.edu/collections/by-artwork/products/289108",
     "artist_name_fa": "ادگار دگا",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "why_angry",
@@ -376,7 +463,8 @@ window.ARTWORKS = [
     "dims_fa": "۹۵٫۳ × ۱۳۰٫۶ سانتی‌متر",
     "credit_fa": "مجموعه‌ی آقای و خانم مارتین اِی. رایرسن",
     "styles_fa": [
-      "پست‌امپرسیونیسم"
+      "پست‌امپرسیونیسم",
+      "سمبولیسم"
     ],
     "desc_fa": "چند زن در فضایی بیرونی دیده می‌شوند. سطوح رنگی، درختان و پیکرها ترکیبی می‌سازند که عنوان پرسشیِ اثر، معنای قطعی آن را باز می‌گذارد.",
     "palette": [
@@ -388,7 +476,17 @@ window.ARTWORKS = [
     "source_url": "https://publications.artic.edu/gauguin/reader/gauguinart/section/140411/p-26",
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "artist_name_fa": "پل گوگن",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      {
+        "title": "متروپولیتن · سمبولیسم",
+        "url": "https://www.metmuseum.org/ko/essays/symbolism"
+      }
+    ]
   },
   {
     "key": "wheatstacks",
@@ -414,7 +512,13 @@ window.ARTWORKS = [
     "source_url": "https://publications.artic.edu/node/135599",
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "artist_name_fa": "کلود مونه",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "normandy_train",
@@ -441,7 +545,13 @@ window.ARTWORKS = [
     "location_fa": "مؤسسهٔ هنر شیکاگو، شیکاگو",
     "source_url": "https://publications.artic.edu/node/134334",
     "artist_name_fa": "کلود مونه",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "starry_night",
@@ -455,7 +565,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی هنر مدرن، نیویورک",
-    "styles_fa": [],
+    "styles_fa": [
+      "پست‌امپرسیونیسم"
+    ],
     "desc_fa": "ون‌گوگ از پنجره‌ی آسایشگاه سن‌رمی، آسمانی گردابی بر دهکده‌ای خفته را از حافظه و احساس ساخت.",
     "palette": [
       "#526b8d",
@@ -466,7 +578,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.moma.org/collection/works/79802",
     "artist_name_fa": "وینسنت ون‌گوگ",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      }
+    ]
   },
   {
     "key": "sunflowers",
@@ -480,7 +598,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری ملی، لندن",
-    "styles_fa": [],
+    "styles_fa": [
+      "پست‌امپرسیونیسم"
+    ],
     "desc_fa": "گلدانی از آفتاب‌گردان با زرد در زرد؛ برای تزیین اتاق مهمانِ گوگن در آرل کشیده شد.",
     "palette": [
       "#ab9925",
@@ -491,7 +611,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers",
     "artist_name_fa": "وینسنت ون‌گوگ",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      }
+    ]
   },
   {
     "key": "mona_lisa",
@@ -505,7 +631,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی لوور، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "رنسانس",
+      "رنسانس والا"
+    ],
     "desc_fa": "لبخندی مبهم و منظره‌ای مه‌آلود؛ نمونه‌ی اعلای تکنیک اسفوماتو که مرزها را نرم و محو می‌کند.",
     "palette": [
       "#665737",
@@ -516,7 +645,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://collections.louvre.fr/ark:/53355/cl010062370",
     "artist_name_fa": "لئوناردو داوینچی",
-    "nationality_fa": "ایتالیایی"
+    "nationality_fa": "ایتالیایی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · طراحی در رنسانس ایتالیا",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Italian_Renaissance_Drawings_from_the_Musee_du_Louvre_Paris_Roman_Tuscan_and_Emilian_Schools_150.pdf#page=5"
+      }
+    ]
   },
   {
     "key": "girl_pearl",
@@ -530,7 +665,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موریتس‌هویس، لاهه",
-    "styles_fa": [],
+    "styles_fa": [
+      "باروک"
+    ],
     "desc_fa": "سرِ دختری با عمامه‌ی آبی که از روی شانه به بیننده نگاه می‌کند؛ بیشتر یک «تُرونی» است تا پرتره‌ی سفارشی.",
     "palette": [
       "#262115",
@@ -542,7 +679,13 @@ window.ARTWORKS = [
     "source_url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring",
     "image_file": "web_images/girl_pearl.jpg",
     "artist_name_fa": "یوهانس ورمیر",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی لندن · نقاشی باروک",
+        "url": "https://www.nationalgallery.org.uk/media/vb3jj01s/ng_online_map_downloadable_15october26.pdf#page=3"
+      }
+    ]
   },
   {
     "key": "great_wave",
@@ -556,7 +699,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی متروپولیتن، نیویورک",
-    "styles_fa": [],
+    "styles_fa": [
+      "اوکی‌یوئه"
+    ],
     "desc_fa": "موجی غول‌آسا قایق‌های ماهیگیر را تهدید می‌کند و کوه فوجی در دوردست کوچک است.",
     "palette": [
       "#c5c6b7",
@@ -567,7 +712,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.metmuseum.org/art/collection/search/39799",
     "artist_name_fa": "کاتسوشیکا هوکوسای",
-    "nationality_fa": "ژاپنی"
+    "nationality_fa": "ژاپنی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · سبک اوکی‌یوئه",
+        "url": "https://www.metmuseum.org/fr/essays/art-of-the-pleasure-quarters-and-the-ukiyo-e-style"
+      }
+    ]
   },
   {
     "key": "birth_venus",
@@ -581,7 +732,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری اوفیتزی، فلورانس",
-    "styles_fa": [],
+    "styles_fa": [
+      "رنسانس"
+    ],
     "desc_fa": "ونوس بر صدفی به ساحل می‌رسد و بادها او را می‌رانند.",
     "palette": [
       "#8f784e",
@@ -592,7 +745,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.uffizi.it/en/artworks/birth-of-venus",
     "artist_name_fa": "ساندرو بوتیچلی",
-    "nationality_fa": "ایتالیایی"
+    "nationality_fa": "ایتالیایی",
+    "style_sources": [
+      {
+        "title": "موزهٔ لوور · بوتیچلی و رنسانس ایتالیا",
+        "url": "https://boutique.louvre.fr/en/contents/artworks/400848-sandro-botticelli-1445-1510/"
+      }
+    ]
   },
   {
     "key": "last_supper",
@@ -606,7 +765,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "سانتا ماریا دلا گرتسیه، میلان",
-    "styles_fa": [],
+    "styles_fa": [
+      "رنسانس",
+      "رنسانس والا"
+    ],
     "desc_fa": "لحظه‌ی اعلام خیانت؛ هر شاگرد با ژست و چهره‌ای جدا واکنش نشان می‌دهد.",
     "palette": [
       "#574535",
@@ -618,7 +780,13 @@ window.ARTWORKS = [
     "source_url": "https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/",
     "image_file": "web_images/last_supper.jpg",
     "artist_name_fa": "لئوناردو داوینچی",
-    "nationality_fa": "ایتالیایی"
+    "nationality_fa": "ایتالیایی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · طراحی در رنسانس ایتالیا",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Italian_Renaissance_Drawings_from_the_Musee_du_Louvre_Paris_Roman_Tuscan_and_Emilian_Schools_150.pdf#page=5"
+      }
+    ]
   },
   {
     "key": "night_watch",
@@ -632,7 +800,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "ریکس‌موزیوم، آمستردام",
-    "styles_fa": [],
+    "styles_fa": [
+      "باروک"
+    ],
     "desc_fa": "پرتره‌ی گروهیِ یک دسته‌ی شبه‌نظامی در حرکتی نمایشی، به‌جای صف‌آرایی ایستا.",
     "palette": [
       "#31210c",
@@ -643,7 +813,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.rijksmuseum.nl/en/collection/object/The-Night-Watch-Militia-Company-of-District-II-under-the-Command-of-Captain-Frans-Banninck-Cocq--3137deb45cd7765f9a76084a16c99544",
     "artist_name_fa": "رامبراند",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی لندن · نقاشی باروک",
+        "url": "https://www.nationalgallery.org.uk/media/vb3jj01s/ng_online_map_downloadable_15october26.pdf#page=3"
+      }
+    ]
   },
   {
     "key": "kiss_klimt",
@@ -657,7 +833,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری بلودره، وین",
-    "styles_fa": [],
+    "styles_fa": [
+      "آرت نوو",
+      "سمبولیسم"
+    ],
     "desc_fa": "زوجی در آغوش، پوشیده در الگوهای زرین؛ اوج «دوره‌ی طلایی» کلیمت.",
     "palette": [
       "#8c7a48",
@@ -668,7 +847,17 @@ window.ARTWORKS = [
     ],
     "source_url": "https://sammlung.belvedere.at/objects/6678/der-kuss-liebespaar",
     "artist_name_fa": "گوستاو کلیمت",
-    "nationality_fa": "اتریشی"
+    "nationality_fa": "اتریشی",
+    "style_sources": [
+      {
+        "title": "موزهٔ بلودر · کلیمت و آرت نوو",
+        "url": "https://www.belvedere.at/en/veranstaltung/gustav-klimt-and-his-time-0"
+      },
+      {
+        "title": "متروپولیتن · سمبولیسم",
+        "url": "https://www.metmuseum.org/ko/essays/symbolism"
+      }
+    ]
   },
   {
     "key": "scream",
@@ -682,7 +871,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزهٔ ملی نروژ، اسلو",
-    "styles_fa": [],
+    "styles_fa": [
+      "سمبولیسم",
+      "اکسپرسیونیسم"
+    ],
     "desc_fa": "چهره‌ای دردمند زیر آسمانی سرخ؛ مونک می‌گفت «جیغ بی‌پایان طبیعت» را شنیده است.",
     "palette": [
       "#4e4b4c",
@@ -693,7 +885,17 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.mynewsdesk.com/uk/nasjonalmuseet/pressreleases/national-museum-of-norway-infrared-scans-reveal-author-of-hidden-graffiti-on-edvard-munchs-original-painting-of-the-scream-3075318",
     "artist_name_fa": "ادوارد مونک",
-    "nationality_fa": "نروژی"
+    "nationality_fa": "نروژی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · سمبولیسم",
+        "url": "https://www.metmuseum.org/ko/essays/symbolism"
+      },
+      {
+        "title": "موزهٔ هنر مدرن · مونک، سمبولیسم و آغاز اکسپرسیونیسم",
+        "url": "https://assets.moma.org/documents/moma_press-release_386882.pdf#page=1"
+      }
+    ]
   },
   {
     "key": "liberty_leading",
@@ -707,7 +909,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی لوور، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "رمانتیسم"
+    ],
     "desc_fa": "زنی نمادین با پرچم سه‌رنگ، مردمِ انقلاب ژوئیه را پیش می‌برد.",
     "palette": [
       "#463a32",
@@ -718,7 +922,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://collections.louvre.fr/ark:/53355/cl010065872",
     "artist_name_fa": "اوژن دلاکروا",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · رمانتیسم",
+        "url": "https://www.metmuseum.org/pt/essays/romanticism"
+      }
+    ]
   },
   {
     "key": "wanderer_fog",
@@ -732,7 +942,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "کونستهاله، هامبورگ",
-    "styles_fa": [],
+    "styles_fa": [
+      "رمانتیسم"
+    ],
     "desc_fa": "مردی پشت به ما بر صخره ایستاده و مه و کوهستان را می‌نگرد؛ شکوه و تنهایی انسان.",
     "palette": [
       "#2d251b",
@@ -743,7 +955,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.hamburger-kunsthalle.de/en/news/wanderer-above-sea-fog-caspar-david-friedrich",
     "artist_name_fa": "کاسپار داوید فریدریش",
-    "nationality_fa": "آلمانی"
+    "nationality_fa": "آلمانی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · فریدریش و رمانتیسم آلمانی",
+        "url": "https://www.metmuseum.org/de/exhibitions/caspar-david-friedrich-the-soul-of-nature"
+      }
+    ]
   },
   {
     "key": "hay_wain",
@@ -757,7 +975,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری ملی، لندن",
-    "styles_fa": [],
+    "styles_fa": [
+      "رمانتیسم"
+    ],
     "desc_fa": "گاری‌ای که از رودخانه‌ی استور می‌گذرد؛ منظره‌ی روستایی انگلستان.",
     "palette": [
       "#a3a5a4",
@@ -768,7 +988,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.nationalgallery.org.uk/paintings/john-constable-the-hay-wain",
     "artist_name_fa": "جان کانستبل",
-    "nationality_fa": "انگلیسی"
+    "nationality_fa": "انگلیسی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · رمانتیسم",
+        "url": "https://www.metmuseum.org/pt/essays/romanticism"
+      }
+    ]
   },
   {
     "key": "olympia",
@@ -782,7 +1008,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی اورسه، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "رئالیسم"
+    ],
     "desc_fa": "زنی برهنه که بی‌پروا به بیننده می‌نگرد؛ بازنگری گستاخانه در سنت ونوس‌های خفته.",
     "palette": [
       "#d9d7d3",
@@ -793,7 +1021,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.musee-orsay.fr/en/artworks/olympia-712",
     "artist_name_fa": "ادوار مانه",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "موزهٔ پیکاسو پاریس · مانه و رئالیسم",
+        "url": "https://www.museepicassoparis.fr/sites/default/files/2020-01/Fiche_oeuvre_Dejeuner_herbe_Manet_web.pdf#page=4"
+      }
+    ]
   },
   {
     "key": "luncheon_boating",
@@ -807,7 +1041,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "مجموعه‌ی فیلیپس، واشینگتن",
-    "styles_fa": [],
+    "styles_fa": [
+      "امپرسیونیسم"
+    ],
     "desc_fa": "دوستان رنوار بر ایوان رستورانی کنار سن؛ جشنی از نور و گفت‌وگو.",
     "palette": [
       "#394246",
@@ -818,7 +1054,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.phillipscollection.org/collection/luncheon-boating-party",
     "artist_name_fa": "پیر-اوگوست رنوار",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "dance_class",
@@ -832,7 +1074,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی اورسه، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "امپرسیونیسم"
+    ],
     "desc_fa": "رقصنده‌ها در فضای تمرین باله، در حالت‌های تمرین و انتظار دیده می‌شوند؛ ژست‌های مختلف توجه را در سراسر ترکیب پخش می‌کنند.",
     "palette": [
       "#6e6452",
@@ -843,7 +1087,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.musee-orsay.fr/fr/oeuvres/la-classe-de-danse-1151",
     "artist_name_fa": "ادگار دگا",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "impression_sunrise",
@@ -857,7 +1107,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی مارموتان مونه، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "امپرسیونیسم"
+    ],
     "desc_fa": "بندر لوهاور در مه صبح با خورشیدی نارنجی؛ تابلویی که نام یک جنبش شد.",
     "palette": [
       "#6b766b",
@@ -868,7 +1120,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.marmottan.fr/notice/4014/",
     "artist_name_fa": "کلود مونه",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "poppy_field",
@@ -882,7 +1140,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی اورسه، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "امپرسیونیسم"
+    ],
     "desc_fa": "زنی با چتر و کودکی در دشتی از شقایق؛ لکه‌های سرخ ریتم تابلو را می‌سازند.",
     "palette": [
       "#9a9172",
@@ -893,7 +1153,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.musee-orsay.fr/fr/oeuvres/coquelicots-1010",
     "artist_name_fa": "کلود مونه",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "wheatfield_crows",
@@ -907,7 +1173,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی ون‌گوگ، آمستردام",
-    "styles_fa": [],
+    "styles_fa": [
+      "پست‌امپرسیونیسم"
+    ],
     "desc_fa": "آسمانی توفانی بر دشت گندم و راه‌هایی که به جایی نمی‌رسند.",
     "palette": [
       "#a48444",
@@ -918,7 +1186,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.vangoghmuseum.nl/en/collection/s0149v1962",
     "artist_name_fa": "وینسنت ون‌گوگ",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      }
+    ]
   },
   {
     "key": "mont_sainte",
@@ -932,7 +1206,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزهٔ متروپولیتن، نیویورک",
-    "styles_fa": [],
+    "styles_fa": [
+      "پست‌امپرسیونیسم"
+    ],
     "desc_fa": "کوه سنت‌ویکتوار در دوردست و پل راه‌آهن در سمت راست دیده می‌شوند؛ درختان پیش‌زمینه، چشم‌انداز درهٔ آرک را قاب گرفته‌اند.",
     "palette": [
       "#777968",
@@ -943,7 +1219,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.metmuseum.org/art/collection/search/435877",
     "artist_name_fa": "پل سزان",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      }
+    ]
   },
   {
     "key": "las_meninas",
@@ -957,7 +1239,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی پرادو، مادرید",
-    "styles_fa": [],
+    "styles_fa": [
+      "باروک"
+    ],
     "desc_fa": "شاهدخت مارگاریتا و اطرافیانش در استودیوی نقاش؛ آینه‌ی انتهای اتاق، شاه و ملکه را نشان می‌دهد.",
     "palette": [
       "#16110b",
@@ -969,7 +1253,13 @@ window.ARTWORKS = [
     "source_url": "https://boletin.museodelprado.es/index.php/bmp/en/article/download/1542/1542/1542#page=2",
     "image_file": "web_images/las_meninas.jpg",
     "artist_name_fa": "دیه‌گو ولاسکز",
-    "nationality_fa": "اسپانیایی"
+    "nationality_fa": "اسپانیایی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی لندن · نقاشی باروک",
+        "url": "https://www.nationalgallery.org.uk/media/vb3jj01s/ng_online_map_downloadable_15october26.pdf#page=3"
+      }
+    ]
   },
   {
     "key": "creation_adam",
@@ -983,7 +1273,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "کلیسای سیستین، واتیکان",
-    "styles_fa": [],
+    "styles_fa": [
+      "رنسانس",
+      "رنسانس والا"
+    ],
     "desc_fa": "انگشتان خدا و آدم در آستانه‌ی لمس؛ مشهورترین بخش سقف سیستین.",
     "palette": [
       "#584228",
@@ -994,7 +1287,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta/storie-centrali/creazione-di-adamo.html",
     "artist_name_fa": "میکل‌آنژ",
-    "nationality_fa": "ایتالیایی"
+    "nationality_fa": "ایتالیایی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · طراحی در رنسانس ایتالیا",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Italian_Renaissance_Drawings_from_the_Musee_du_Louvre_Paris_Roman_Tuscan_and_Emilian_Schools_150.pdf#page=5"
+      }
+    ]
   },
   {
     "key": "arnolfini",
@@ -1008,7 +1307,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری ملی، لندن",
-    "styles_fa": [],
+    "styles_fa": [
+      "رنسانس",
+      "رنسانس شمالی"
+    ],
     "desc_fa": "دو پیکر در فضای داخلی ایستاده‌اند و آینهٔ محدب پشت سرشان بخشی دیگر از اتاق را بازمی‌تاباند. هویت دقیق افراد و معنای صحنه همچنان موضوع پژوهش است.",
     "palette": [
       "#1c1d13",
@@ -1019,7 +1321,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.nationalgallery.org.uk/painting-items/jan-van-eyck-the-arnolfini-portrait",
     "artist_name_fa": "یان ون‌آیک",
-    "nationality_fa": "فلاندری"
+    "nationality_fa": "فلاندری",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی آمریکا · رنسانس شمالی",
+        "url": "https://www.nga.gov/topics/northern-renaissance"
+      }
+    ]
   },
   {
     "key": "hunters_snow",
@@ -1033,7 +1341,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی هنر وین",
-    "styles_fa": [],
+    "styles_fa": [
+      "رنسانس",
+      "رنسانس شمالی"
+    ],
     "desc_fa": "زمستانی گسترده با شکارچیان خسته و اسکیت‌بازان در دوردست.",
     "palette": [
       "#5c6048",
@@ -1044,7 +1355,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://zeitendernatur.khm.at/en/chapter-ii-the-seasons-a-la-bruegel/",
     "artist_name_fa": "پیتر بروگل بزرگ",
-    "nationality_fa": "فلاندری"
+    "nationality_fa": "فلاندری",
+    "style_sources": [
+      {
+        "title": "مؤسسهٔ تاریخ هنر هلند · بوش، بروگل و رنسانس شمالی",
+        "url": "https://rkddb.rkd.nl/rkddb/digital_book/18750176_121_02-03_s002_text.pdf#page=1"
+      }
+    ]
   },
   {
     "key": "garden_delights",
@@ -1058,7 +1375,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی پرادو، مادرید",
-    "styles_fa": [],
+    "styles_fa": [
+      "رنسانس",
+      "رنسانس شمالی"
+    ],
     "desc_fa": "سه‌گانه‌ای از بهشت، لذت و جهنم پر از موجودات خیالی.",
     "palette": [
       "#5a5330",
@@ -1069,7 +1389,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.youtube.com/watch?v=kyssdNQTyqw",
     "artist_name_fa": "هیرونیموس بوش",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "مؤسسهٔ تاریخ هنر هلند · بوش، بروگل و رنسانس شمالی",
+        "url": "https://rkddb.rkd.nl/rkddb/digital_book/18750176_121_02-03_s002_text.pdf#page=1"
+      }
+    ]
   },
   {
     "key": "american_gothic",
@@ -1083,7 +1409,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "مؤسسه‌ی هنر شیکاگو",
-    "styles_fa": [],
+    "styles_fa": [
+      "منطقه‌گرایی آمریکایی",
+      "رئالیسم"
+    ],
     "desc_fa": "کشاورزی با چنگک و زنی در برابر خانه‌ای با پنجره‌ی گوتیک.",
     "palette": [
       "#1c1917",
@@ -1094,7 +1423,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.si.edu/object/american-gothic:npg_1930.934_AIC",
     "artist_name_fa": "گرنت وود",
-    "nationality_fa": "آمریکایی"
+    "nationality_fa": "آمریکایی",
+    "style_sources": [
+      {
+        "title": "مؤسسهٔ هنر شیکاگو · گوتیک آمریکایی و منطقه‌گرایی",
+        "url": "https://archive.artic.edu/homer_exhb/assets/Rsrc_001087.pdf#page=113"
+      }
+    ]
   },
   {
     "key": "composition_viii",
@@ -1108,7 +1443,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی گوگنهایم، نیویورک",
-    "styles_fa": [],
+    "styles_fa": [
+      "آبسترهٔ هندسی"
+    ],
     "desc_fa": "دایره، مثلث و خطوط که کاندینسکی آن را با موسیقی مقایسه می‌کرد.",
     "palette": [
       "#e0d7b4",
@@ -1119,7 +1456,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.guggenheim.org/artwork/1924",
     "artist_name_fa": "واسیلی کاندینسکی",
-    "nationality_fa": "روسی"
+    "nationality_fa": "روسی",
+    "style_sources": [
+      {
+        "title": "گوگنهایم · ترکیب ۸ و فرم‌های هندسی",
+        "url": "https://www.guggenheim.org/artwork/1924"
+      }
+    ]
   },
   {
     "key": "ophelia",
@@ -1133,7 +1476,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری تیت بریتین، لندن",
-    "styles_fa": [],
+    "styles_fa": [
+      "پیشارافائلی"
+    ],
     "desc_fa": "اوفلیای هملت بر آب شناور است میان گیاهان دقیقِ ساحل.",
     "palette": [
       "#423923",
@@ -1144,7 +1489,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://shop.tate.org.uk/john-everett-millais-ophelia/johmll001.html",
     "artist_name_fa": "جان اورت میله",
-    "nationality_fa": "انگلیسی"
+    "nationality_fa": "انگلیسی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی استرالیا · جنبش پیشارافائلی",
+        "url": "https://nga.gov.au/exhibitions/love-and-desire/"
+      }
+    ]
   },
   {
     "key": "fighting_temeraire",
@@ -1158,7 +1509,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری ملی، لندن",
-    "styles_fa": [],
+    "styles_fa": [
+      "رمانتیسم"
+    ],
     "desc_fa": "کشتی جنگی پیر در غروب برای اسقاط به دست یدک‌کش بخار کشیده می‌شود.",
     "palette": [
       "#94866d",
@@ -1169,7 +1522,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire/",
     "artist_name_fa": "ج. م. و. ترنر",
-    "nationality_fa": "انگلیسی"
+    "nationality_fa": "انگلیسی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · رمانتیسم",
+        "url": "https://www.metmuseum.org/pt/essays/romanticism"
+      }
+    ]
   },
   {
     "key": "gleaners",
@@ -1183,7 +1542,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی اورسه، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "رئالیسم"
+    ],
     "desc_fa": "سه زن روستایی بازمانده‌ی محصول را جمع می‌کنند؛ شأنی یادمانی برای فقرا.",
     "palette": [
       "#2a2224",
@@ -1194,7 +1555,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.musee-orsay.fr/en/artworks/des-glaneuses-342",
     "artist_name_fa": "ژان-فرانسوا میله",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · رئالیسم فرانسه در قرن نوزدهم",
+        "url": "https://www.metmuseum.org/essays/nineteenth-century-french-realism"
+      }
+    ]
   },
   {
     "key": "saturn_son",
@@ -1208,7 +1575,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی پرادو، مادرید",
-    "styles_fa": [],
+    "styles_fa": [
+      "رمانتیسم"
+    ],
     "desc_fa": "ساتورن، شخصیت اساطیر رومی، در صحنه‌ای تیره و خشونت‌آمیز نشان داده شده است. این اثر از مجموعهٔ «نقاشی‌های سیاه» گویاست.",
     "palette": [
       "#26272b",
@@ -1219,7 +1588,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://old.fundaciongoyaenaragon.es/goya/obra/catalogo/?ficha=660",
     "artist_name_fa": "فرانسیسکو گویا",
-    "nationality_fa": "اسپانیایی"
+    "nationality_fa": "اسپانیایی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · رمانتیسم",
+        "url": "https://www.metmuseum.org/pt/essays/romanticism"
+      }
+    ]
   },
   {
     "key": "lady_shalott",
@@ -1233,7 +1608,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری تیت بریتین، لندن",
-    "styles_fa": [],
+    "styles_fa": [
+      "پیشارافائلی"
+    ],
     "desc_fa": "بانویی در قایقی رو به کِملوت با شمع‌های رو به خاموشی، بر پایه‌ی شعر تنیسون.",
     "palette": [
       "#5a4236",
@@ -1244,7 +1621,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://shop.tate.org.uk/john-william-waterhouse-lady-of-shalott/johwat002.html",
     "artist_name_fa": "جان ویلیام واترهاوس",
-    "nationality_fa": "انگلیسی"
+    "nationality_fa": "انگلیسی",
+    "style_sources": [
+      {
+        "title": "تیت · بانوی شالوت و مضامین پیشارافائلی",
+        "url": "https://shop.tate.org.uk/john-william-waterhouse-lady-of-shalott/johwat002.html"
+      }
+    ]
   },
   {
     "key": "cafe_terrace",
@@ -1258,7 +1641,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزهٔ کرولر–مولر، اوترلو، هلند",
-    "styles_fa": [],
+    "styles_fa": [
+      "پست‌امپرسیونیسم"
+    ],
     "desc_fa": "کافه‌ای زیر نور چراغ گازی و آسمانی پرستاره در آرل.",
     "palette": [
       "#1a3652",
@@ -1270,7 +1655,13 @@ window.ARTWORKS = [
     "source_url": "https://www.krollermuller.nl/en/what-s-on/exhibitions/join-vincent-on-his-terrace",
     "image_file": "web_images/cafe_terrace.jpg",
     "artist_name_fa": "وینسنت ون‌گوگ",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      }
+    ]
   },
   {
     "key": "cardplayers",
@@ -1284,7 +1675,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی اورسه، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "پست‌امپرسیونیسم"
+    ],
     "desc_fa": "دو دهقان در سکوتی سنگین بر سر میز؛ فیگورهایی پایدار و هندسی.",
     "palette": [
       "#1c1714",
@@ -1295,7 +1688,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.musee-orsay.fr/fr/oeuvres/les-joueurs-de-cartes-1312",
     "artist_name_fa": "پل سزان",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      }
+    ]
   },
   {
     "key": "tahitian_women",
@@ -1309,7 +1708,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی اورسه، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "پست‌امپرسیونیسم",
+      "سمبولیسم"
+    ],
     "desc_fa": "دو زن تاهیتی با رنگ‌های تخت و پررنگ؛ تصویری آرمانی از جزیره.",
     "palette": [
       "#6b4d46",
@@ -1320,7 +1722,17 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.musee-orsay.fr/en/artworks/femmes-de-tahiti-290",
     "artist_name_fa": "پل گوگن",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      {
+        "title": "متروپولیتن · سمبولیسم",
+        "url": "https://www.metmuseum.org/ko/essays/symbolism"
+      }
+    ]
   },
   {
     "key": "blue_boy",
@@ -1334,7 +1746,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "کتابخانه‌ی هانتینگتون، کالیفرنیا",
-    "styles_fa": [],
+    "styles_fa": [
+      "روکوکو"
+    ],
     "desc_fa": "جوانی با لباس آبی در منظره ایستاده است. پوشش او به پرتره‌های آنتونی ون‌دایک اشاره دارد؛ روایت رایجِ پاسخ‌بودن تابلو به توصیهٔ رینولدز با ترتیب تاریخی رویدادها سازگار نیست.",
     "palette": [
       "#34342b",
@@ -1345,7 +1759,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.huntington.org/digital-classroom-resources/blue-boy-0",
     "artist_name_fa": "توماس گینزبورو",
-    "nationality_fa": "انگلیسی"
+    "nationality_fa": "انگلیسی",
+    "style_sources": [
+      {
+        "title": "هانتینگتون · توماس گینزبورو",
+        "url": "https://emuseum.huntington.org/people/40/thomas-gainsborough/objects"
+      }
+    ]
   },
   {
     "key": "sleeping_gypsy",
@@ -1359,7 +1779,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی هنر مدرن، نیویورک",
-    "styles_fa": [],
+    "styles_fa": [
+      "هنر نائیو"
+    ],
     "desc_fa": "زنی خفته در صحرا زیر مهتاب و شیری که او را می‌بوید.",
     "palette": [
       "#55757e",
@@ -1370,7 +1792,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.moma.org/collection/works/80172",
     "artist_name_fa": "آنری روسو",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "موزهٔ هنر مدرن · هنر نائیو در مجموعهٔ موزه",
+        "url": "https://www.moma.org/documents/moma_press-release_326781.pdf#page=1"
+      }
+    ]
   },
   {
     "key": "school_athens",
@@ -1384,7 +1812,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "کاخ واتیکان، رم",
-    "styles_fa": [],
+    "styles_fa": [
+      "رنسانس",
+      "رنسانس والا"
+    ],
     "desc_fa": "فیلسوفان یونان در تالاری باشکوه با افلاطون و ارسطو در مرکز.",
     "palette": [
       "#847257",
@@ -1395,7 +1826,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanza-della-segnatura/scuola-di-atene.html",
     "artist_name_fa": "رافائل",
-    "nationality_fa": "ایتالیایی"
+    "nationality_fa": "ایتالیایی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · طراحی در رنسانس ایتالیا",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Italian_Renaissance_Drawings_from_the_Musee_du_Louvre_Paris_Roman_Tuscan_and_Emilian_Schools_150.pdf#page=5"
+      }
+    ]
   },
   {
     "key": "third_may",
@@ -1409,7 +1846,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی پرادو، مادرید",
-    "styles_fa": [],
+    "styles_fa": [
+      "رمانتیسم"
+    ],
     "desc_fa": "اعدام شورشیان اسپانیایی به دست سربازان ناپلئون؛ مردِ پیراهن‌سفید با دست‌های گشوده.",
     "palette": [
       "#2a241c",
@@ -1420,7 +1859,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://boletin.museodelprado.es/index.php/bmp/en/article/download/1529/1529/1529#page=3",
     "artist_name_fa": "فرانسیسکو گویا",
-    "nationality_fa": "اسپانیایی"
+    "nationality_fa": "اسپانیایی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · رمانتیسم",
+        "url": "https://www.metmuseum.org/pt/essays/romanticism"
+      }
+    ]
   },
   {
     "key": "pearl_balance",
@@ -1434,7 +1879,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری ملی هنر، واشینگتن",
-    "styles_fa": [],
+    "styles_fa": [
+      "باروک"
+    ],
     "desc_fa": "زنی در سکوت، ترازویی تهی در دست؛ پشت سرش داوری آخرالزمان آویخته است.",
     "palette": [
       "#2f281b",
@@ -1445,7 +1892,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.nga.gov/artworks/1236-woman-holding-balance",
     "artist_name_fa": "یوهانس ورمیر",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی لندن · نقاشی باروک",
+        "url": "https://www.nationalgallery.org.uk/media/vb3jj01s/ng_online_map_downloadable_15october26.pdf#page=3"
+      }
+    ]
   },
   {
     "key": "milkmaid",
@@ -1459,7 +1912,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "ریکس‌موزیوم، آمستردام",
-    "styles_fa": [],
+    "styles_fa": [
+      "باروک"
+    ],
     "desc_fa": "زنی خدمتکار شیر می‌ریزد؛ کار روزمره با وقاری یادمانی.",
     "palette": [
       "#383128",
@@ -1470,7 +1925,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.rijksmuseum.nl/en/collection/object/The-Milkmaid--42dd0e658c2979aec8e144d2357c55c0",
     "artist_name_fa": "یوهانس ورمیر",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی لندن · نقاشی باروک",
+        "url": "https://www.nationalgallery.org.uk/media/vb3jj01s/ng_online_map_downloadable_15october26.pdf#page=3"
+      }
+    ]
   },
   {
     "key": "anatomy_tulp",
@@ -1484,7 +1945,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موریتس‌هویس، لاهه",
-    "styles_fa": [],
+    "styles_fa": [
+      "باروک"
+    ],
     "desc_fa": "دکتر تولپ ماهیچه‌های ساعد جسدی را برای گروهی از پزشکان نشان می‌دهد.",
     "palette": [
       "#2f261b",
@@ -1495,7 +1958,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.mauritshuis.nl/en/our-collection/artworks/146-the-anatomy-lesson-of-dr-nicolaes-tulp",
     "artist_name_fa": "رامبراند",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی لندن · نقاشی باروک",
+        "url": "https://www.nationalgallery.org.uk/media/vb3jj01s/ng_online_map_downloadable_15october26.pdf#page=3"
+      }
+    ]
   },
   {
     "key": "vg_bandaged",
@@ -1509,7 +1978,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "مؤسسه‌ی کورتولد، لندن",
-    "styles_fa": [],
+    "styles_fa": [
+      "پست‌امپرسیونیسم"
+    ],
     "desc_fa": "ون‌گوگ پس از آن حادثه‌ی مشهور، با کلاه پوستی و پالتو خودش را کشید.",
     "palette": [
       "#4a6c6b",
@@ -1520,7 +1991,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://courtauld.ac.uk/highlights/self-portrait-with-bandaged-ear/",
     "artist_name_fa": "وینسنت ون‌گوگ",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      }
+    ]
   },
   {
     "key": "irises",
@@ -1534,7 +2011,9 @@ window.ARTWORKS = [
     "dims_fa": "۷۴٫۳ × ۹۴٫۳ سانتی‌متر",
     "credit_fa": "",
     "location_fa": "موزهٔ جی. پل گتی، لس‌آنجلس",
-    "styles_fa": [],
+    "styles_fa": [
+      "پست‌امپرسیونیسم"
+    ],
     "desc_fa": "زنبق‌های آبی و بنفش در باغ سن‌رمی، با یک گل سفید در سمت چپ دیده می‌شوند؛ این نسخه متعلق به موزهٔ گتی است.",
     "palette": [
       "#677064",
@@ -1545,7 +2024,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.getty.edu/art/collection/object/103JNH",
     "artist_name_fa": "وینسنت ون‌گوگ",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      }
+    ]
   },
   {
     "key": "rouen_cathedral",
@@ -1559,7 +2044,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزهٔ اورسه، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "امپرسیونیسم"
+    ],
     "desc_fa": "نمای کلیسای روآن در نور آفتاب با لکه‌های آبی و طلایی شکل گرفته است؛ یکی از نقاشی‌های مجموعه‌ای که مونه از این کلیسا ساخت.",
     "palette": [
       "#785a53",
@@ -1570,7 +2057,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.musee-orsay.fr/fr/oeuvres/la-cathedrale-de-rouen-le-portail-et-la-tour-saint-romain-plein-soleil-1285",
     "artist_name_fa": "کلود مونه",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "woman_parasol",
@@ -1584,7 +2077,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری ملی هنر، واشینگتن",
-    "styles_fa": [],
+    "styles_fa": [
+      "امپرسیونیسم"
+    ],
     "desc_fa": "همسر و پسر مونه در باد و نور تپه‌ای؛ نگاهی از پایین به فیگور.",
     "palette": [
       "#48513d",
@@ -1595,7 +2090,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.nga.gov/artworks/61379-woman-parasol-madame-monet-and-her-son",
     "artist_name_fa": "کلود مونه",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "dance_bougival",
@@ -1609,7 +2110,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی هنرهای زیبا، بوستون",
-    "styles_fa": [],
+    "styles_fa": [
+      "امپرسیونیسم"
+    ],
     "desc_fa": "زوجی در رقصی پرشور در هوای باز؛ ترکیبی قدبلند و پرجنب‌وجوش.",
     "palette": [
       "#5d6765",
@@ -1620,7 +2123,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.mfa.org/exhibition/renoir-and-love",
     "artist_name_fa": "پیر-اوگوست رنوار",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "moulin_galette",
@@ -1634,7 +2143,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی اورسه، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "امپرسیونیسم"
+    ],
     "desc_fa": "عصر یکشنبه‌ای در رقص‌خانه‌ی مونمارتر با لکه‌های نور میان برگ‌ها.",
     "palette": [
       "#5c6650",
@@ -1645,7 +2156,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.musee-orsay.fr/fr/oeuvres/bal-du-moulin-de-la-galette-497",
     "artist_name_fa": "پیر-اوگوست رنوار",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "absinthe",
@@ -1659,7 +2176,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی اورسه، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "امپرسیونیسم"
+    ],
     "desc_fa": "دو تنها در یک کافه، نشسته کنار هم اما دور از هم؛ ترکیبی مورب و غیرمتعارف.",
     "palette": [
       "#231517",
@@ -1670,7 +2189,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.musee-orsay.fr/en/artworks/dans-un-cafe-1147",
     "artist_name_fa": "ادگار دگا",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · امپرسیونیسم و زندگی مدرن",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      }
+    ]
   },
   {
     "key": "bar_folies",
@@ -1684,7 +2209,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "مؤسسه‌ی کورتولد، لندن",
-    "styles_fa": [],
+    "styles_fa": [
+      "رئالیسم"
+    ],
     "desc_fa": "زنی پشت پیشخوان فولیزبرژر ایستاده است. آینهٔ بزرگ پشت او، فضای سالن و مشتریان را از زاویه‌ای پیچیده بازتاب می‌دهد.",
     "palette": [
       "#11161b",
@@ -1695,7 +2222,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://courtauld.ac.uk/highlights/a-bar-at-the-folies-bergere/",
     "artist_name_fa": "ادوار مانه",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "موزهٔ پیکاسو پاریس · مانه و رئالیسم",
+        "url": "https://www.museepicassoparis.fr/sites/default/files/2020-01/Fiche_oeuvre_Dejeuner_herbe_Manet_web.pdf#page=4"
+      }
+    ]
   },
   {
     "key": "breakfast_grass",
@@ -1709,7 +2242,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی اورسه، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "رئالیسم"
+    ],
     "desc_fa": "زنی برهنه در کنار مردانِ لباس‌پوشیده در جنگل؛ تابلویی که سالن رسمی آن را رد کرد.",
     "palette": [
       "#2d2c1e",
@@ -1721,7 +2256,13 @@ window.ARTWORKS = [
     "source_url": "https://www.musee-orsay.fr/fr/oeuvres/le-dejeuner-sur-lherbe-904",
     "image_file": "web_images/breakfast_grass.jpg",
     "artist_name_fa": "ادوار مانه",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "موزهٔ پیکاسو پاریس · مانه و رئالیسم",
+        "url": "https://www.museepicassoparis.fr/sites/default/files/2020-01/Fiche_oeuvre_Dejeuner_herbe_Manet_web.pdf#page=4"
+      }
+    ]
   },
   {
     "key": "bathers_asnieres",
@@ -1735,7 +2276,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری ملی، لندن",
-    "styles_fa": [],
+    "styles_fa": [
+      "پست‌امپرسیونیسم",
+      "نئوامپرسیونیسم"
+    ],
     "desc_fa": "کارگران در ساحل سن؛ سکونی ایستا که خبر از پوانتیلیسم می‌دهد.",
     "palette": [
       "#8c9495",
@@ -1746,7 +2290,21 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.nationalgallery.org.uk/paintings/georges-seurat-bathers-at-asnieres",
     "artist_name_fa": "ژرژ سورا",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      {
+        "title": "متروپولیتن · سورا و نئوامپرسیونیسم",
+        "url": "https://www.metmuseum.org/pt/essays/georges-seurat-1859-1891-and-neo-impressionism"
+      },
+      {
+        "title": "نگارخانهٔ ملی اسکاتلند · سورا و مطالعات استحمام‌کنندگان",
+        "url": "https://www.nationalgalleries.org/art-and-artists/glossary-terms/neo-impressionism"
+      }
+    ]
   },
   {
     "key": "spirit_dead",
@@ -1760,7 +2318,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزهٔ بوفالو اِی‌کی‌جی، بوفالو",
-    "styles_fa": [],
+    "styles_fa": [
+      "پست‌امپرسیونیسم",
+      "سمبولیسم"
+    ],
     "desc_fa": "دختری تاهیتی با ترس بر تخت و شبحی در پس‌زمینه.",
     "palette": [
       "#59333b",
@@ -1771,7 +2332,17 @@ window.ARTWORKS = [
     ],
     "source_url": "https://buffaloakg.org/timelines/spotlights",
     "artist_name_fa": "پل گوگن",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      {
+        "title": "متروپولیتن · سمبولیسم",
+        "url": "https://www.metmuseum.org/ko/essays/symbolism"
+      }
+    ]
   },
   {
     "key": "large_bathers",
@@ -1785,7 +2356,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی هنر فیلادلفیا",
-    "styles_fa": [],
+    "styles_fa": [
+      "پست‌امپرسیونیسم"
+    ],
     "desc_fa": "پیکرهایی در منظره، با ترکیب سه‌گوش و تکیه بر ساختار.",
     "palette": [
       "#6f6e5e",
@@ -1796,7 +2369,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.philamuseum.org/exhibitions/cezanne-in-philadelphia-collections",
     "artist_name_fa": "پل سزان",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      }
+    ]
   },
   {
     "key": "klimt_judith",
@@ -1810,7 +2389,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری بلودره، وین",
-    "styles_fa": [],
+    "styles_fa": [
+      "آرت نوو",
+      "سمبولیسم"
+    ],
     "desc_fa": "یهودیت با تزئینات زرین و چشم‌های نیمه‌بسته در پیش‌زمینه قرار دارد؛ بخشی از سر هولوفرنس در حاشیهٔ ترکیب دیده می‌شود.",
     "palette": [
       "#796446",
@@ -1821,7 +2403,17 @@ window.ARTWORKS = [
     ],
     "source_url": "https://sammlung.belvedere.at/objects/3492/judith",
     "artist_name_fa": "گوستاو کلیمت",
-    "nationality_fa": "اتریشی"
+    "nationality_fa": "اتریشی",
+    "style_sources": [
+      {
+        "title": "موزهٔ بلودر · کلیمت و آرت نوو",
+        "url": "https://www.belvedere.at/en/veranstaltung/gustav-klimt-and-his-time-0"
+      },
+      {
+        "title": "متروپولیتن · سمبولیسم",
+        "url": "https://www.metmuseum.org/ko/essays/symbolism"
+      }
+    ]
   },
   {
     "key": "munch_madonna",
@@ -1835,7 +2427,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی مونک، اسلو",
-    "styles_fa": [],
+    "styles_fa": [
+      "سمبولیسم",
+      "اکسپرسیونیسم"
+    ],
     "desc_fa": "زنی با هاله‌ای سرخ، میان عشق و مرگ.",
     "palette": [
       "#5a5b52",
@@ -1846,7 +2441,17 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.munch.no/en/our-collection/madonna",
     "artist_name_fa": "ادوارد مونک",
-    "nationality_fa": "نروژی"
+    "nationality_fa": "نروژی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · سمبولیسم",
+        "url": "https://www.metmuseum.org/ko/essays/symbolism"
+      },
+      {
+        "title": "موزهٔ هنر مدرن · مونک، سمبولیسم و آغاز اکسپرسیونیسم",
+        "url": "https://assets.moma.org/documents/moma_press-release_386882.pdf#page=1"
+      }
+    ]
   },
   {
     "key": "mondrian_broadway",
@@ -1860,7 +2465,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی هنر مدرن، نیویورک",
-    "styles_fa": [],
+    "styles_fa": [
+      "نئوپلاستیسیسم",
+      "آبسترهٔ هندسی"
+    ],
     "desc_fa": "شبکه‌ی شهری نیویورک و ریتم جاز در مربع‌های رنگی.",
     "palette": [
       "#f1f2ee",
@@ -1872,7 +2480,13 @@ window.ARTWORKS = [
     "source_url": "https://www.moma.org/collection/works/78682",
     "image_file": "web_images/mondrian_broadway.jpg",
     "artist_name_fa": "پیت موندریان",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "موزهٔ هنر مدرن · برادوی بوگی‌ووگی",
+        "url": "https://www.moma.org/collection/works/78682"
+      }
+    ]
   },
   {
     "key": "hokusai_fuji",
@@ -1886,7 +2500,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی متروپولیتن، نیویورک",
-    "styles_fa": [],
+    "styles_fa": [
+      "اوکی‌یوئه"
+    ],
     "desc_fa": "کوه فوجی در سپیده‌دمی روشن که قله‌اش سرخ شده است.",
     "palette": [
       "#3c6279",
@@ -1897,7 +2513,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.metmuseum.org/art/collection/search/57007",
     "artist_name_fa": "کاتسوشیکا هوکوسای",
-    "nationality_fa": "ژاپنی"
+    "nationality_fa": "ژاپنی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · سبک اوکی‌یوئه",
+        "url": "https://www.metmuseum.org/fr/essays/art-of-the-pleasure-quarters-and-the-ukiyo-e-style"
+      }
+    ]
   },
   {
     "key": "vermeer_astronomer",
@@ -1911,7 +2533,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی لوور، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "باروک"
+    ],
     "desc_fa": "مردی بر فراز کره‌ی آسمانی، در نوری آرام از پنجره.",
     "palette": [
       "#282411",
@@ -1922,7 +2546,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://collections.louvre.fr/ark:/53355/cl010064324",
     "artist_name_fa": "یوهانس ورمیر",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی لندن · نقاشی باروک",
+        "url": "https://www.nationalgallery.org.uk/media/vb3jj01s/ng_online_map_downloadable_15october26.pdf#page=3"
+      }
+    ]
   },
   {
     "key": "titian_venus",
@@ -1936,7 +2566,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری اوفیتزی، فلورانس",
-    "styles_fa": [],
+    "styles_fa": [
+      "رنسانس",
+      "رنسانس ونیزی"
+    ],
     "desc_fa": "پیکر ونوس در پیش‌زمینهٔ یک فضای داخلی قرار دارد؛ در پس‌زمینه دو خدمتکار کنار صندوق لباس دیده می‌شوند.",
     "palette": [
       "#ead1b3",
@@ -1947,7 +2580,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.uffizi.it/en/artworks/venus-urbino-titian",
     "artist_name_fa": "تیتسیان",
-    "nationality_fa": "ایتالیایی"
+    "nationality_fa": "ایتالیایی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · تیتسیان",
+        "url": "https://www.metmuseum.org/essays/titian-ca-148590-1576"
+      }
+    ]
   },
   {
     "key": "caravaggio_calling",
@@ -1961,7 +2600,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "کلیسای سن‌لوئیجی، رم",
-    "styles_fa": [],
+    "styles_fa": [
+      "باروک"
+    ],
     "desc_fa": "نوری مایل از بالا در اتاقی تاریک، لحظه‌ی فراخوانی متی.",
     "palette": [
       "#26221e",
@@ -1972,7 +2613,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://turismoroma.it/sites/default/files/Monografia%20Caravaggio_WEB_0.pdf#page=1",
     "artist_name_fa": "کاراواجو",
-    "nationality_fa": "ایتالیایی"
+    "nationality_fa": "ایتالیایی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی لندن · نقاشی باروک",
+        "url": "https://www.nationalgallery.org.uk/media/vb3jj01s/ng_online_map_downloadable_15october26.pdf#page=3"
+      }
+    ]
   },
   {
     "key": "judith_beheading",
@@ -1986,7 +2633,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری اوفیتزی، فلورانس",
-    "styles_fa": [],
+    "styles_fa": [
+      "باروک"
+    ],
     "desc_fa": "یهودیت و خدمتکارش در صحنهٔ کشته‌شدن هولوفرنس حضور دارند؛ جهت دست‌ها و خطوط مورب، کنش پرتنش صحنه را برجسته می‌کند.",
     "palette": [
       "#3f2e1d",
@@ -1998,7 +2647,13 @@ window.ARTWORKS = [
     "source_url": "https://www.uffizi.it/en/artworks/judith-beheading-holofernes",
     "image_file": "web_images/judith_beheading.jpg",
     "artist_name_fa": "آرتمیزیا جنتیلسکی",
-    "nationality_fa": "ایتالیایی"
+    "nationality_fa": "ایتالیایی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی لندن · نقاشی باروک",
+        "url": "https://www.nationalgallery.org.uk/media/vb3jj01s/ng_online_map_downloadable_15october26.pdf#page=3"
+      }
+    ]
   },
   {
     "key": "bruegel_babel",
@@ -2012,7 +2667,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی هنر وین",
-    "styles_fa": [],
+    "styles_fa": [
+      "رنسانس",
+      "رنسانس شمالی"
+    ],
     "desc_fa": "برجی عظیم و ناتمام که کارگران ریز مانند مورچگان به آن چسبیده‌اند.",
     "palette": [
       "#827244",
@@ -2023,7 +2681,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://press.khm.at/fileadmin/content/KHM/Presse/2018/Bruegel/PT_Bruegel_E.pdf#page=8",
     "artist_name_fa": "پیتر بروگل بزرگ",
-    "nationality_fa": "فلاندری"
+    "nationality_fa": "فلاندری",
+    "style_sources": [
+      {
+        "title": "مؤسسهٔ تاریخ هنر هلند · بوش، بروگل و رنسانس شمالی",
+        "url": "https://rkddb.rkd.nl/rkddb/digital_book/18750176_121_02-03_s002_text.pdf#page=1"
+      }
+    ]
   },
   {
     "key": "durer_hare",
@@ -2037,7 +2701,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "آلبرتینا، وین",
-    "styles_fa": [],
+    "styles_fa": [
+      "رنسانس",
+      "رنسانس شمالی"
+    ],
     "desc_fa": "خرگوشی که تک‌تک موهایش دیده می‌شود؛ شاهکار مشاهده‌ی طبیعت.",
     "palette": [
       "#7c6955",
@@ -2048,7 +2715,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.albertina.at/site/assets/files/23306/pm_collecting_for_the_future_final_en.pdf#page=17",
     "artist_name_fa": "آلبرشت دورر",
-    "nationality_fa": "آلمانی"
+    "nationality_fa": "آلمانی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی آمریکا · رنسانس شمالی",
+        "url": "https://www.nga.gov/topics/northern-renaissance"
+      }
+    ]
   },
   {
     "key": "whistler_mother",
@@ -2062,7 +2735,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی اورسه، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "زیبایی‌گرایی"
+    ],
     "desc_fa": "ترکیبی از خاکستری و سیاه؛ عنوان اصلی «آرایش در خاکستری و سیاه» بود.",
     "palette": [
       "#353429",
@@ -2073,7 +2748,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.musee-orsay.fr/fr/oeuvres/arrangement-en-gris-et-noir-ndeg1-974",
     "artist_name_fa": "جیمز ویسلر",
-    "nationality_fa": "آمریکایی"
+    "nationality_fa": "آمریکایی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · ویسلر و جنبش زیبایی‌گرایی",
+        "url": "https://www.metmuseum.org/essays/james-mcneill-whistler-1834-1903"
+      }
+    ]
   },
   {
     "key": "sargent_madame_x",
@@ -2087,7 +2768,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی متروپولیتن، نیویورک",
-    "styles_fa": [],
+    "styles_fa": [
+      "رئالیسم"
+    ],
     "desc_fa": "پرتره‌ی بانویی با لباس سیاه و پوستی رنگ‌پریده که در سالن جنجال به پا کرد.",
     "palette": [
       "#101519",
@@ -2098,7 +2781,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.metmuseum.org/art/collection/search/12127",
     "artist_name_fa": "جان سینگر سارجنت",
-    "nationality_fa": "آمریکایی"
+    "nationality_fa": "آمریکایی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · مادام ایکس و رئالیسم",
+        "url": "https://customprints.metmuseum.org/detail/488825/sargent-madame-x-virginie-am%C3%A9lie-avegno-gautreau"
+      }
+    ]
   },
   {
     "key": "malevich_square",
@@ -2112,7 +2801,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری ترتیاکوف، مسکو",
-    "styles_fa": [],
+    "styles_fa": [
+      "سوپرماتیسم",
+      "آبسترهٔ هندسی"
+    ],
     "desc_fa": "مربعی سیاه بر زمینه‌ی سفید، آغاز سوپرماتیسم و هنر بی‌موضوع.",
     "palette": [
       "#d2d4ce",
@@ -2123,7 +2815,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.hermitagemuseum.org/what-s-on/2949b3ed7dcc8d4533f768c9e3f7da6e?lng=en",
     "artist_name_fa": "کازیمیر مالویچ",
-    "nationality_fa": "روسی"
+    "nationality_fa": "روسی",
+    "style_sources": [
+      {
+        "title": "موزهٔ هنر مدرن · مالویچ و سوپرماتیسم",
+        "url": "https://post.moma.org/the-subject-of-nonobjective-art/"
+      }
+    ]
   },
   {
     "key": "ingres_odalisque",
@@ -2137,7 +2835,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی لوور، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "نئوکلاسیسیسم"
+    ],
     "desc_fa": "زنی خمیده با پشتی بلندتر از واقع؛ زیبایی را بر درستی کالبدشناسی ترجیح داده است.",
     "palette": [
       "#292b34",
@@ -2148,7 +2848,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://collections.louvre.fr/ark:/53355/cl010065566",
     "artist_name_fa": "ژان-اوگوست آنگر",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · میراث ژاک‌لوئی داوید",
+        "url": "https://www.metmuseum.org/essays/the-legacy-of-jacques-louis-david-1748-1825"
+      }
+    ]
   },
   {
     "key": "view_delft",
@@ -2162,7 +2868,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موریتس‌هویس، لاهه",
-    "styles_fa": [],
+    "styles_fa": [
+      "باروک"
+    ],
     "desc_fa": "شهر زادگاه ورمیر در نوری که از میان ابرها می‌تابد.",
     "palette": [
       "#52463e",
@@ -2173,7 +2881,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.mauritshuis.nl/en/our-collection/artworks/92-view-of-delft",
     "artist_name_fa": "یوهانس ورمیر",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی لندن · نقاشی باروک",
+        "url": "https://www.nationalgallery.org.uk/media/vb3jj01s/ng_online_map_downloadable_15october26.pdf#page=3"
+      }
+    ]
   },
   {
     "key": "prodigal_son",
@@ -2187,7 +2901,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی هرمیتاژ، سن‌پترزبورگ",
-    "styles_fa": [],
+    "styles_fa": [
+      "باروک"
+    ],
     "desc_fa": "پدری که پسر بازگشته را در آغوش می‌گیرد؛ دست‌هایی با بخشش و مهربانی.",
     "palette": [
       "#1b120a",
@@ -2198,7 +2914,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.hermitagemuseum.org/digital-collection/43413?lng=en",
     "artist_name_fa": "رامبراند",
-    "nationality_fa": "هلندی"
+    "nationality_fa": "هلندی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی لندن · نقاشی باروک",
+        "url": "https://www.nationalgallery.org.uk/media/vb3jj01s/ng_online_map_downloadable_15october26.pdf#page=3"
+      }
+    ]
   },
   {
     "key": "sistine_madonna",
@@ -2212,7 +2934,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری استادان قدیم، درسدن",
-    "styles_fa": [],
+    "styles_fa": [
+      "رنسانس",
+      "رنسانس والا"
+    ],
     "desc_fa": "مریم با کودک میان پرده‌هایی که کنار رفته‌اند؛ دو فرشته‌ی کوچک پایین تابلو معروف‌اند.",
     "palette": [
       "#cdba91",
@@ -2223,7 +2948,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.skd.museum/fileadmin/userfiles/SKD_allgemein/Publikationen/Jahresberichte/SKD_Annual_Report_2021.pdf#page=29",
     "artist_name_fa": "رافائل",
-    "nationality_fa": "ایتالیایی"
+    "nationality_fa": "ایتالیایی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · طراحی در رنسانس ایتالیا",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Italian_Renaissance_Drawings_from_the_Musee_du_Louvre_Paris_Roman_Tuscan_and_Emilian_Schools_150.pdf#page=5"
+      }
+    ]
   },
   {
     "key": "ambassadors",
@@ -2237,7 +2968,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری ملی، لندن",
-    "styles_fa": [],
+    "styles_fa": [
+      "رنسانس",
+      "رنسانس شمالی"
+    ],
     "desc_fa": "دو مرد ثروتمند با ابزارهای علم و هنر، و جمجمه‌ای که فقط از زاویه‌ای خاص دیده می‌شود.",
     "palette": [
       "#353416",
@@ -2248,7 +2982,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.nationalgallery.org.uk/paintings/hans-holbein-the-younger-the-ambassadors",
     "artist_name_fa": "هانس هولباین",
-    "nationality_fa": "آلمانی"
+    "nationality_fa": "آلمانی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی آمریکا · رنسانس شمالی",
+        "url": "https://www.nga.gov/topics/northern-renaissance"
+      }
+    ]
   },
   {
     "key": "raft_medusa",
@@ -2262,7 +3002,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی لوور، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "رمانتیسم"
+    ],
     "desc_fa": "بازماندگانِ کشتی‌شکستگی روی کلکی موقت در دریا گرد آمده‌اند. ژریکو این اثر را در ۱۸۱۸–۱۸۱۹، با الهام از فاجعهٔ کشتی مدوسا، نقاشی کرد.",
     "palette": [
       "#37271d",
@@ -2273,7 +3015,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://collections.louvre.fr/en/ark:/53355/cl010059199",
     "artist_name_fa": "تئودور ژریکو",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · رمانتیسم",
+        "url": "https://www.metmuseum.org/pt/essays/romanticism"
+      }
+    ]
   },
   {
     "key": "death_marat",
@@ -2287,7 +3035,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی سلطنتی هنرهای زیبا، بروکسل",
-    "styles_fa": [],
+    "styles_fa": [
+      "نئوکلاسیسیسم"
+    ],
     "desc_fa": "مارا در وان حمام، پس از ترور؛ تابلویی ساده و اندوهبار.",
     "palette": [
       "#5f4e30",
@@ -2298,7 +3048,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://fine-arts-museum.be/fr/la-collection/jacques-louis-david-marat-assassine",
     "artist_name_fa": "ژاک-لوئی داوید",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · میراث ژاک‌لوئی داوید",
+        "url": "https://www.metmuseum.org/essays/the-legacy-of-jacques-louis-david-1748-1825"
+      }
+    ]
   },
   {
     "key": "oath_horatii",
@@ -2312,7 +3068,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی لوور، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "نئوکلاسیسیسم"
+    ],
     "desc_fa": "سه برادر در برابر پدر سوگند وفاداری می‌خورند؛ سرمشق نئوکلاسیسیسم.",
     "palette": [
       "#52463a",
@@ -2323,7 +3081,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://collections.louvre.fr/ark:/53355/cl010062239",
     "artist_name_fa": "ژاک-لوئی داوید",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · میراث ژاک‌لوئی داوید",
+        "url": "https://www.metmuseum.org/essays/the-legacy-of-jacques-louis-david-1748-1825"
+      }
+    ]
   },
   {
     "key": "fragonard_swing",
@@ -2337,7 +3101,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "مجموعه‌ی والاس، لندن",
-    "styles_fa": [],
+    "styles_fa": [
+      "روکوکو"
+    ],
     "desc_fa": "بانویی در باغی پرشکوه بر تاب؛ نماد سبک رکوکو.",
     "palette": [
       "#485047",
@@ -2348,7 +3114,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.wallacecollection.org/explore/collection/search-the-collection/les-hazards-heureux-de-lescarpolette-swing/",
     "artist_name_fa": "ژان-اونوره فراگونار",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "مجموعهٔ والاس · سبک نقاشی تاب",
+        "url": "https://www.wallacecollection.org/explore/explore-in-depth/fragonards-the-swing/origins-of-the-swing/the-painting/"
+      }
+    ]
   },
   {
     "key": "watteau_cythera",
@@ -2362,7 +3134,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی لوور، پاریس",
-    "styles_fa": [],
+    "styles_fa": [
+      "روکوکو"
+    ],
     "desc_fa": "زوج‌هایی که جزیره‌ی عشق را ترک می‌کنند، در نوری مه‌آلود.",
     "palette": [
       "#c3cbc9",
@@ -2373,7 +3147,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://collections.louvre.fr/ark:/53355/cl010061995",
     "artist_name_fa": "آنتوان واتو",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · واتو و روکوکو",
+        "url": "https://www.metmuseum.org/pt/essays/antoine-watteau-1684-1721"
+      }
+    ]
   },
   {
     "key": "yellow_christ",
@@ -2387,7 +3167,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزهٔ بوفالو اِی‌کی‌جی، بوفالو",
-    "styles_fa": [],
+    "styles_fa": [
+      "پست‌امپرسیونیسم",
+      "سمبولیسم"
+    ],
     "desc_fa": "مسیح مصلوب در منظره‌ای بروتانی و زنان روستایی که زیر آن نیایش می‌کنند.",
     "palette": [
       "#7b592b",
@@ -2398,7 +3181,17 @@ window.ARTWORKS = [
     ],
     "source_url": "https://buffaloakg.org/events/directors-lecture-series/directors-lecture-series-2016%E2%80%932017",
     "artist_name_fa": "پل گوگن",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · پست‌امپرسیونیسم",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      {
+        "title": "متروپولیتن · سمبولیسم",
+        "url": "https://www.metmuseum.org/ko/essays/symbolism"
+      }
+    ]
   },
   {
     "key": "rousseau_dream",
@@ -2412,7 +3205,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی هنر مدرن، نیویورک",
-    "styles_fa": [],
+    "styles_fa": [
+      "هنر نائیو"
+    ],
     "desc_fa": "زنی بر نیمکتی در جنگلی خیالی که روسو هرگز ندید.",
     "palette": [
       "#242b27",
@@ -2423,7 +3218,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.moma.org/collection/works/79277",
     "artist_name_fa": "آنری روسو",
-    "nationality_fa": "فرانسوی"
+    "nationality_fa": "فرانسوی",
+    "style_sources": [
+      {
+        "title": "موزهٔ هنر مدرن · هنر نائیو در مجموعهٔ موزه",
+        "url": "https://www.moma.org/documents/moma_press-release_326781.pdf#page=1"
+      }
+    ]
   },
   {
     "key": "ninth_wave",
@@ -2437,7 +3238,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی دولتی روسیه، سن‌پترزبورگ",
-    "styles_fa": [],
+    "styles_fa": [
+      "رمانتیسم"
+    ],
     "desc_fa": "بازماندگان کشتی‌شکستگی در طلوعِ پس از توفان به قطعه‌ای چوب چسبیده‌اند.",
     "palette": [
       "#7c5d52",
@@ -2448,7 +3251,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/zh_2202/?lang=en",
     "artist_name_fa": "ایوان آیوازوفسکی",
-    "nationality_fa": "روسی-ارمنی"
+    "nationality_fa": "روسی-ارمنی",
+    "style_sources": [
+      {
+        "title": "گوگنهایم · موج نهم و رمانتیسم",
+        "url": "https://www.guggenheim.org/teaching-materials/russia/the-coming-of-age-of-russian-art-first-half-of-the-19th-century"
+      }
+    ]
   },
   {
     "key": "lady_ermine",
@@ -2462,7 +3271,10 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "موزه‌ی چارتوریسکی، کراکوف",
-    "styles_fa": [],
+    "styles_fa": [
+      "رنسانس",
+      "رنسانس والا"
+    ],
     "desc_fa": "سیسیلیا گالرانی با قاقمی در بغل؛ چرخشی نرم در حرکت بدن و نگاه.",
     "palette": [
       "#1e170a",
@@ -2473,7 +3285,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://mnk.pl/en/collections/lady-with-an-ermine/",
     "artist_name_fa": "لئوناردو داوینچی",
-    "nationality_fa": "ایتالیایی"
+    "nationality_fa": "ایتالیایی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · طراحی در رنسانس ایتالیا",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Italian_Renaissance_Drawings_from_the_Musee_du_Louvre_Paris_Roman_Tuscan_and_Emilian_Schools_150.pdf#page=5"
+      }
+    ]
   },
   {
     "key": "rokeby_venus",
@@ -2487,7 +3305,9 @@ window.ARTWORKS = [
     "dims_fa": "",
     "credit_fa": "",
     "location_fa": "گالری ملی، لندن",
-    "styles_fa": [],
+    "styles_fa": [
+      "باروک"
+    ],
     "desc_fa": "ونوس با پشت به بیننده، در آینه‌ای که چهره‌اش را مبهم می‌نمایاند.",
     "palette": [
       "#292620",
@@ -2498,7 +3318,13 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.nationalgallery.org.uk/paintings/diego-velazquez-the-toilet-of-venus-the-rokeby-venus/",
     "artist_name_fa": "دیه‌گو ولاسکز",
-    "nationality_fa": "اسپانیایی"
+    "nationality_fa": "اسپانیایی",
+    "style_sources": [
+      {
+        "title": "نگارخانهٔ ملی لندن · نقاشی باروک",
+        "url": "https://www.nationalgallery.org.uk/media/vb3jj01s/ng_online_map_downloadable_15october26.pdf#page=3"
+      }
+    ]
   },
   {
     "key": "reza_lovers",
@@ -2512,7 +3338,10 @@ window.ARTWORKS = [
     "dims_fa": "تصویر: ۱۷٫۵ × ۱۱٫۱ سانتی‌متر",
     "credit_fa": "",
     "location_fa": "موزه‌ی متروپولیتن، نیویورک",
-    "styles_fa": [],
+    "styles_fa": [
+      "نگارگری ایرانی",
+      "نگارگری صفوی"
+    ],
     "desc_fa": "دو پیکر در آغوش هم، در محدودهٔ خطی پیوسته ترسیم شده‌اند. اثر امضای رضا عباسی و تاریخ ۱۰۳۹ هجری قمری، برابر با ۱۶۳۰ میلادی، دارد.",
     "palette": [
       "#9c7b5c",
@@ -2523,6 +3352,12 @@ window.ARTWORKS = [
     ],
     "source_url": "https://www.metmuseum.org/art/collection/search/451023",
     "artist_name_fa": "رضا عباسی",
-    "nationality_fa": "ایرانی"
+    "nationality_fa": "ایرانی",
+    "style_sources": [
+      {
+        "title": "متروپولیتن · هنر ایران در سده‌های هفدهم و هجدهم",
+        "url": "https://www.metmuseum.org/ko/essays/the-arts-of-iran-1600-1800"
+      }
+    ]
   }
 ];

@@ -20,8 +20,8 @@
       try { await navigator.share({ title: art.fa + ' — Painting Whisper', url }); return; }
       catch (error) { if (error.name === 'AbortError') return; }
     }
-    try { await navigator.clipboard.writeText(url); status('لینک مستقیم اثر کپی شد.'); }
-    catch { status('لینک مستقیم اثر:', url); }
+    try { await navigator.clipboard.writeText(url); status('لینک تابلو کپی شد.'); }
+    catch { status('لینک تابلو:', url); }
   };
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-share-key]');
