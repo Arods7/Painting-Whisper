@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Arods7/new
-          ref: 0b15b5142d516e3a6de849e8fdae546b0f203ba4
+          ref: 54347ca049384de573ad855cd977c8468aed9d01
           path: site
           persist-credentials: false
       - name: Restore pinned artwork images
@@ -53,7 +53,7 @@ jobs:
           subprocess.run(['git', '-C', str(host), 'config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com'], check=True)
           subprocess.run(['git', '-C', str(host), 'add', '--all'], check=True)
           if subprocess.run(['git', '-C', str(host), 'diff', '--cached', '--quiet']).returncode:
-              subprocess.run(['git', '-C', str(host), 'commit', '-m', 'Publish validated Arods7/new gallery (0b15b51)'], check=True)
+              subprocess.run(['git', '-C', str(host), 'commit', '-m', 'Publish validated Arods7/new gallery (54347ca)'], check=True)
               subprocess.run(['git', '-C', str(host), 'push', 'origin', 'HEAD:main'], check=True)
       - uses: actions/upload-pages-artifact@v3
         with:
