@@ -744,3 +744,72 @@ a.chip:hover { background: var(--paper3); color: var(--ink); border-color: var(-
 @media (max-width: 600px) {
   .arch-styles .chip { font-size: 10px; padding-inline: 5px; }
 }
+
+/* Keep related tags on one baseline; long rows scroll without changing card height. */
+.styles-row, .arch-styles {
+  display: flex; flex-flow: row nowrap; align-items: center; justify-content: flex-start;
+  min-inline-size: 0; max-inline-size: 100%; gap: 6px;
+  overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin;
+  padding-block: 2px 6px;
+}
+.styles-row .chip, .arch-styles .chip { flex: 0 0 auto; white-space: nowrap; }
+.styles-row .chip { min-block-size: 28px; line-height: 1.8; }
+.arch-styles .chip { min-block-size: 24px; line-height: 1.7; }
+.archive-page .filter-row {
+  flex-wrap: nowrap; align-items: center; max-inline-size: 100%; overflow-x: auto;
+  padding-block: 3px 7px; overscroll-behavior-inline: contain; scrollbar-width: thin;
+}
+.archive-page .filter-btn { flex: 0 0 auto; white-space: nowrap; }
+
+/* Shared rows align image frames, names, artist metadata and tags across each shelf. */
+@supports (grid-template-rows: subgrid) {
+  .archive-grid { grid-auto-flow: row; }
+  .archive-grid .arch-card { display: grid; grid-template-rows: subgrid; grid-row: span 7; row-gap: 0; }
+  .archive-grid .arch-body, .archive-grid .arch-meta { display: contents; }
+  .archive-grid .arch-fa { margin-block: 14px 0; line-height: 1.6; }
+  .archive-grid .arch-en { margin-block: 3px 10px; line-height: 1.7; }
+  .archive-grid .arch-meta > b { padding-block-start: 8px; border-block-start: 1px dashed var(--line); font-size: 13px; }
+  .archive-grid .arch-details { padding-block: 6px; }
+  .archive-grid .arch-medium { margin-block: 0; padding-block: 2px; line-height: 1.7; }
+  .archive-grid .arch-styles { margin-block: 8px 0; }
+}
+
+/* Artwork follows the longer description column, then stops at the section boundary. */
+@media (min-width: 941px) {
+  .feature-grid > .art-frame-wrap, .feature-grid > .art-frame {
+    position: sticky; inset-block-start: calc(var(--site-header-height, 72px) + 16px);
+    align-self: start; --painting-caption-space: 0px;
+  }
+  .feature-grid > .art-frame-wrap { --painting-caption-space: 56px; }
+  .feature-grid .art-frame img {
+    max-block-size: max(180px, calc(100svh - var(--site-header-height, 72px) - 87px - var(--painting-caption-space)));
+    object-fit: contain;
+  }
+}
+@media (min-width: 761px) {
+  .modal .m-figwrap { position: sticky; inset-block-start: 8px; align-self: start; }
+  .modal .art-frame img { max-block-size: max(180px, calc(92svh - 90px)); object-fit: contain; }
+}
+
+.palette-row, .swatches { flex-wrap: wrap; }
+.swatch { flex: 0 0 auto; }
+@supports (grid-template-rows: subgrid) {
+  .shelf-grid { grid-auto-flow: row; }
+  .shelf-grid .mini { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; }
+  .shelf-grid .mini-date { margin-block: 9px 0; }
+  .shelf-grid .mini-title { margin-block: 4px 0; }
+  .shelf-grid .mini-artist { margin-block: 4px 0; }
+}
+.mini-tags .nationality-tag { margin: 0; min-block-size: 24px; font-size: 11px; }
+
+.styles-row .nationality-tag, .styles-row .chip {
+  flex: 0 0 auto; align-self: center; block-size: 30px; min-block-size: 30px;
+  font-size: 12.5px; line-height: 1.75;
+}
+.arch-styles .nationality-tag {
+  flex: 0 0 auto; align-self: center; min-block-size: 24px; margin: 0;
+  padding: 2px 7px; font-size: 11px; line-height: 1.7;
+}
+@media (max-width: 600px) {
+  .arch-styles .nationality-tag { font-size: 10px; padding-inline: 5px; }
+}

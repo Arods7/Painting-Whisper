@@ -15,6 +15,9 @@
     button.innerHTML = window.pwIcon(open ? 'x' : 'menu');
     if (returnFocus) button.focus();
   }
+  const measureHeader = () => document.documentElement.style.setProperty('--site-header-height', head.getBoundingClientRect().height + 'px');
+  measureHeader();
+  if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(head);
   head.classList.add('nav-ready');
   setOpen(false);
   button.addEventListener('click', () => {

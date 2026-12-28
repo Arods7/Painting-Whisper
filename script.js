@@ -82,7 +82,7 @@
     if (!a.nationality_fa) return "";
     var label = esc(a.nationality_fa);
     if (!linked) return '<span class="nationality-tag" aria-label="ملیت هنرمند: ' + label + '">' + label + '</span>';
-    return '<a class="nationality-tag" href="archive.html?v=styles-20261227-1&amp;nationality=' + encodeURIComponent(a.nationality_fa) + '" aria-label="فیلتر آرشیو بر اساس ملیت: ' + label + '">' + label + '</a>';
+    return '<a class="nationality-tag" href="archive.html?v=align-20261227-1&amp;nationality=' + encodeURIComponent(a.nationality_fa) + '" aria-label="فیلتر آرشیو بر اساس ملیت: ' + label + '">' + label + '</a>';
   }
   function factsDl(a) {
     var facts = el("dl", "facts");
@@ -95,7 +95,7 @@
     ].filter(function (f) { return typeof f[1] === "string" && f[1].trim(); }).forEach(function (f) {
       var row = el("div", "fact");
       row.appendChild(el("dt", null, f[0]));
-      row.appendChild(el("dd", f[0] === "هنرمند" ? "artist-identity" : null, esc(f[1]) + (f[0] === "هنرمند" ? nationalityTag(a, true) : "")));
+      row.appendChild(el("dd", f[0] === "هنرمند" ? "artist-identity" : null, esc(f[1])));
       facts.appendChild(row);
     });
     return facts;
@@ -121,12 +121,12 @@
     return a.styles_fa.map(function (style) {
       var label = esc(style);
       if (!linked) return '<span class="chip">' + label + '</span>';
-      return '<a class="chip" href="archive.html?v=styles-20261227-1&amp;style=' + encodeURIComponent(style) + '" aria-label="فیلتر آرشیو بر اساس سبک: ' + label + '">' + label + '</a>';
+      return '<a class="chip" href="archive.html?v=align-20261227-1&amp;style=' + encodeURIComponent(style) + '" aria-label="فیلتر آرشیو بر اساس سبک: ' + label + '">' + label + '</a>';
     }).join("");
   }
   function chipsRow(a) {
-    var styles = el("div", "styles-row", styleTags(a, true));
-    styles.setAttribute("aria-label", "سبک نقاشی");
+    var styles = el("div", "styles-row", nationalityTag(a, true) + styleTags(a, true));
+    styles.setAttribute("aria-label", "ملیت و سبک نقاشی");
     return styles;
   }
   function styleReferences(a) {
@@ -232,12 +232,12 @@
     for (var i = 0; i < Math.min(4, others.length); i++) {
       var x = others[(shift + i) % others.length];
       var link = el("a", "mini");
-      link.href = "archive.html?v=styles-20261227-1#art-" + x.key;
+      link.href = "archive.html?v=align-20261227-1#art-" + x.key;
       link.innerHTML =
         '<span class="mini-frame"><img src="thumbs/' + x.key + '.webp" alt="' + esc(x.fa) + '" loading="lazy"></span>' +
         '<span class="mini-date">' + esc(x.year_fa) + "</span>" +
         '<span class="mini-title">' + esc(x.fa) + "</span>" +
-        '<span class="mini-artist">' + esc(artistName(x)) + "</span>" + nationalityTag(x, false) + '<span class="arch-styles" aria-label="سبک نقاشی">' + styleTags(x, false) + "</span>";
+        '<span class="mini-artist">' + esc(artistName(x)) + "</span>" + '<span class="arch-styles mini-tags">' + nationalityTag(x, false) + styleTags(x, false) + "</span>";
       grid.appendChild(link);
     }
   }
@@ -321,9 +321,9 @@
         body.innerHTML =
           '<span class="arch-fa">' + esc(a.fa) + "</span>" +
           '<span class="arch-en">' + esc(a.en) + "</span>" +
-          '<span class="arch-meta"><b>' + esc(artistName(a)) + '</b><span class="arch-details"><span class="arch-year">' + esc(a.year_fa) + '</span><span class="arch-nationality">' + nationalityTag(a, false) + '</span></span></span>' +
+          '<span class="arch-meta"><b>' + esc(artistName(a)) + '</b><span class="arch-details"><span class="arch-year">' + esc(a.year_fa) + '</span></span></span>' +
           '<span class="arch-medium">' + esc(a.medium_fa) + "</span>" +
-          '<span class="arch-styles" aria-label="سبک نقاشی">' + styleTags(a, false) + '</span>';
+          '<span class="arch-styles">' + nationalityTag(a, false) + styleTags(a, false) + '</span>';
         var top = el("div", "arch-top");
         var img = document.createElement("img");
         img.src = "thumbs/" + a.key + ".webp";
@@ -491,7 +491,7 @@
       if (a) openModal(a);
     });
 
-    /* ورود با لینکِ عمیق: archive.html?v=styles-20261227-1#art-KEY */
+    /* ورود با لینکِ عمیق: archive.html?v=align-20261227-1#art-KEY */
     if (location.hash.indexOf("#art-") === 0) {
       var key = location.hash.replace("#art-", "");
       var deep = ART.filter(function (x) { return x.key === key; })[0];
