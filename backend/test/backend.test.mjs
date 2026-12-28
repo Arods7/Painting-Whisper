@@ -226,6 +226,13 @@ test('Webhook setup preserves queued messages and refuses replacing an existing 
  t.setMember('administrator');response=await t.api('/telegram/setup','POST',{replace_existing:true});assert.equal(response.status,200);
  const body=t.calls.find(c=>c.url.endsWith('/setWebhook')).body;assert.equal(body.drop_pending_updates,false);assert.deepEqual(body.allowed_updates,['channel_post','edited_channel_post']);
 });
+test('A custom API domain keeps the existing Telegram webhook canonical',async t=>{
+ t.env.TELEGRAM_WEBHOOK_ORIGIN='https://telegram-origin.example.test';
+ t.setWebhook('https://telegram-origin.example.test/api/telegram/webhook');
+ const status=await(await t.api('/telegram')).json();assert.equal(status.webhook_installed,true);assert.equal(status.has_other_webhook,false);
+ assert.equal((await t.api('/telegram/setup','POST',{})).status,200);
+ const setup=t.calls.find(c=>c.url.endsWith('/setWebhook'));assert.equal(setup.body.url,'https://telegram-origin.example.test/api/telegram/webhook');
+});
 test('Public pagination is deterministic and invalid cursors are rejected',async t=>{
  for(let n=1;n<=3;n++){await t.receive(update(n,n));const row=await t.DB.prepare('SELECT post_id AS id FROM telegram_messages WHERE message_id=?').bind(n).first();await t.publish(await t.complete(await (await t.api('/posts/'+row.id)).json()));}
  const one=await (await t.call('/api/artworks?limit=2')).json();assert.equal(one.items.length,2);assert.ok(one.next_cursor);

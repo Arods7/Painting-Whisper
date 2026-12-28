@@ -14,10 +14,10 @@ function normalize(a){
  return clean;
 }
 async function get(path,signal){var response=await fetch(origin+path,{signal,credentials:'omit',cache:'no-store'});if(!response.ok)throw Error('catalog_unavailable');return response.json();}
-window.PW_getChannelArtwork=async function(id){if(!origin||!/^tg_[a-z0-9_]{1,100}$/.test(id))return null;try{return normalize(await get('/api/artworks/'+encodeURIComponent(id),AbortSignal.timeout(4000)));}catch(e){return null;}};
+window.PW_getChannelArtwork=async function(id){if(!origin||!/^tg_[a-z0-9_]{1,100}$/.test(id))return null;try{return normalize(await get('/api/artworks/'+encodeURIComponent(id),AbortSignal.timeout(10000)));}catch(e){return null;}};
 window.PW_CATALOG_READY=(async function(){
- if(!origin)return [];
- var result=[],seen=new Set(),cursor='',cursors=new Set(),signal=AbortSignal.timeout(4000);
+ if(!origin||document.body.classList.contains('channel-page'))return [];
+ var result=[],seen=new Set(),cursor='',cursors=new Set(),signal=AbortSignal.timeout(10000);
  try{
   for(var page=0;page<50;page++){
    var data=await get('/api/artworks?limit=100'+(cursor?'&cursor='+encodeURIComponent(cursor):''),signal);

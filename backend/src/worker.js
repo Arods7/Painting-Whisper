@@ -168,10 +168,10 @@ async function route(request,env) {
     }
     if(path==='/api/admin/telegram' && method==='GET') {
       const hook=await webhookStatus(env);
-      return json({channel_id:channelId(env),channel_username:env.TELEGRAM_CHANNEL_USERNAME,webhook_installed:hook.url===url.origin+'/api/telegram/webhook',has_other_webhook:!!hook.url&&hook.url!==url.origin+'/api/telegram/webhook',pending:hook.pending,has_error:hook.has_error});
+      return json({channel_id:channelId(env),channel_username:env.TELEGRAM_CHANNEL_USERNAME,webhook_installed:hook.url===(env.TELEGRAM_WEBHOOK_ORIGIN||url.origin)+'/api/telegram/webhook',has_other_webhook:!!hook.url&&hook.url!==(env.TELEGRAM_WEBHOOK_ORIGIN||url.origin)+'/api/telegram/webhook',pending:hook.pending,has_error:hook.has_error});
     }
     if(path==='/api/admin/telegram/setup' && method==='POST') {
-      const body=await jsonBody(request),hook=await webhookStatus(env),target=url.origin+'/api/telegram/webhook';
+      const body=await jsonBody(request),hook=await webhookStatus(env),target=(env.TELEGRAM_WEBHOOK_ORIGIN||url.origin)+'/api/telegram/webhook';
       channelId(env);
       if(hook.url && hook.url!==target && body.replace_existing!==true) fail(409,'existing_webhook','این ربات به سرویس دیگری وصل است؛ برای جایگزینی باید صریحاً تأیید کنید.');
       if(!/^[A-Za-z0-9_-]{32,256}$/.test(env.TELEGRAM_WEBHOOK_SECRET||'')) fail(503,'not_configured','رمز وبهوک تنظیم نشده است.');

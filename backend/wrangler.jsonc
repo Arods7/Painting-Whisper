@@ -21,7 +21,8 @@
   ],
   "vars": {
     "SITE_ORIGIN": "https://paintingwhisper.art",
-    "TELEGRAM_CHANNEL_USERNAME": "painting_whisper"
+    "TELEGRAM_CHANNEL_USERNAME": "painting_whisper",
+    "TELEGRAM_WEBHOOK_ORIGIN": "https://painting-whisper-api.arodska.workers.dev"
   },
   "observability": {
     "enabled": false
