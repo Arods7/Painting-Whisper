@@ -82,7 +82,7 @@
     if (!a.nationality_fa) return "";
     var label = esc(a.nationality_fa);
     if (!linked) return '<span class="nationality-tag" aria-label="ملیت هنرمند: ' + label + '">' + label + '</span>';
-    return '<a class="nationality-tag" href="archive.html?v=island-20261227-1&amp;nationality=' + encodeURIComponent(a.nationality_fa) + '" aria-label="فیلتر آرشیو بر اساس ملیت: ' + label + '">' + label + '</a>';
+    return '<a class="nationality-tag" href="archive.html?v=stories-20261227-1&amp;nationality=' + encodeURIComponent(a.nationality_fa) + '" aria-label="فیلتر آرشیو بر اساس ملیت: ' + label + '">' + label + '</a>';
   }
   function factsDl(a) {
     var facts = el("dl", "facts");
@@ -102,7 +102,7 @@
   }
   function artworkCredit(a) {
     var note = "یادداشت تحریریه";
-    if (a.source_url) note += ' · <a target="_blank" rel="noopener noreferrer" href="' + esc(a.source_url) + '">منبع معرفی</a>';
+    if (a.source_url) note += ' · <a target="_blank" rel="noopener noreferrer" href="' + esc(a.source_url) + '">منبع: ' + esc(a.source_name || 'معرفی تابلو') + '</a>';
     return note;
   }
   function yearValue(a) {
@@ -121,7 +121,7 @@
     return a.styles_fa.map(function (style) {
       var label = esc(style);
       if (!linked) return '<span class="chip">' + label + '</span>';
-      return '<a class="chip" href="archive.html?v=island-20261227-1&amp;style=' + encodeURIComponent(style) + '" aria-label="فیلتر آرشیو بر اساس سبک: ' + label + '">' + label + '</a>';
+      return '<a class="chip" href="archive.html?v=stories-20261227-1&amp;style=' + encodeURIComponent(style) + '" aria-label="فیلتر آرشیو بر اساس سبک: ' + label + '">' + label + '</a>';
     }).join("");
   }
   function chipsRow(a) {
@@ -211,11 +211,11 @@
     card.appendChild(factsDl(a));
     card.appendChild(chipsRow(a));
     card.appendChild(el("p", "desc", esc(a.desc_fa)));
+    card.appendChild(el("p", "credit-note", artworkCredit(a)));
     card.appendChild(whisperBox(a));
     card.appendChild(paletteRow(a));
     card.appendChild(artworkActions(a));
-    card.appendChild(el("p", "credit-note",
-      artworkCredit(a)));
+
 
     card.appendChild(styleReferences(a));
     grid.appendChild(card);
@@ -232,7 +232,7 @@
     for (var i = 0; i < Math.min(4, others.length); i++) {
       var x = others[(shift + i) % others.length];
       var link = el("a", "mini");
-      link.href = "archive.html?v=island-20261227-1#art-" + x.key;
+      link.href = "archive.html?v=stories-20261227-1#art-" + x.key;
       link.innerHTML =
         '<span class="mini-frame"><img src="thumbs/' + x.key + '.webp" alt="' + esc(x.fa) + '" loading="lazy"></span>' +
         '<span class="mini-date">' + esc(x.year_fa) + "</span>" +
@@ -452,11 +452,11 @@
       body.appendChild(factsDl(a));
       body.appendChild(chipsRow(a));
       body.appendChild(el("p", "desc", esc(a.desc_fa)));
+    body.appendChild(el("p", "credit-note", artworkCredit(a)));
       body.appendChild(whisperBox(a));
       body.appendChild(paletteRow(a));
       body.appendChild(artworkActions(a));
-      body.appendChild(el("p", "credit-note",
-        artworkCredit(a)));
+
 
       body.appendChild(styleReferences(a));
       m.appendChild(close);
@@ -491,7 +491,7 @@
       if (a) openModal(a);
     });
 
-    /* ورود با لینکِ عمیق: archive.html?v=island-20261227-1#art-KEY */
+    /* ورود با لینکِ عمیق: archive.html?v=stories-20261227-1#art-KEY */
     if (location.hash.indexOf("#art-") === 0) {
       var key = location.hash.replace("#art-", "");
       var deep = ART.filter(function (x) { return x.key === key; })[0];
