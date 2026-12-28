@@ -15,7 +15,7 @@
     box.hidden = false; clearTimeout(hideTimer); hideTimer = setTimeout(() => { box.hidden = true; }, 7000);
   }
   window.shareArtwork = async (art) => {
-    const url = new URL('art/' + encodeURIComponent(art.key) + '/', document.baseURI).href;
+    const url = new URL(art.key.indexOf('tg_') === 0 ? 'channel.html?id=' + encodeURIComponent(art.key) : 'art/' + encodeURIComponent(art.key) + '/', document.baseURI).href;
     if (navigator.share) {
       try { await navigator.share({ title: art.fa + ' — Painting Whisper', url }); return; }
       catch (error) { if (error.name === 'AbortError') return; }

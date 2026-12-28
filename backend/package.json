@@ -1,0 +1,18 @@
+{
+  "name": "painting-whisper-backend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "wrangler dev --env local",
+    "migrate:local": "wrangler d1 migrations apply DB --local --env local",
+    "migrate:remote": "wrangler d1 migrations apply painting-whisper --remote",
+    "deploy": "wrangler deploy",
+    "test": "node test/run.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.45.0"
+  }
+}

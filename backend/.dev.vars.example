@@ -1,0 +1,6 @@
+# Generate independent random secrets locally; never commit populated values.
+ADMIN_TOKEN=""
+TELEGRAM_WEBHOOK_SECRET=""
+TELEGRAM_BOT_TOKEN=""
+# Numeric channel ID, for example -100 followed by the channel's digits.
+TELEGRAM_CHANNEL_ID=""
