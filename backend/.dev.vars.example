@@ -4,3 +4,6 @@ TELEGRAM_WEBHOOK_SECRET=""
 TELEGRAM_BOT_TOKEN=""
 # Numeric channel ID, for example -100 followed by the channel's digits.
 TELEGRAM_CHANNEL_ID=""
+
+# Random server-side password pepper; keep private and back it up.
+AUTH_PEPPER=

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {SqliteD1} from './d1.mjs';
 const {default:worker}=await import(new URL('../src/worker.js',import.meta.url).href+'?tests='+Date.now());
-const schema=(await Promise.all(['0001_gallery.sql','0002_direct_posts.sql'].map(name=>readFile(new URL('../migrations/'+name,import.meta.url),'utf8')))).join('\n');
+const schema=(await Promise.all(['0001_gallery.sql','0002_direct_posts.sql','0003_admin_login.sql'].map(name=>readFile(new URL('../migrations/'+name,import.meta.url),'utf8')))).join('\n');
 const adminToken='TEST_ONLY_ADMIN_0123456789abcdefghijklmnopqrstuvwxyz';
 const hookToken='TEST_ONLY_WEBHOOK_0123456789abcdefghijklmnopqrstuvwxyz';
 const png=Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64'));
@@ -13,7 +13,7 @@ function request(path,method='GET',body,headers={}) {return new Request('https:/
 async function fixture(fn){
   const DB=new SqliteD1();DB.exec(schema);
   const calls=[];let upstreamFail=false,otherWebhook='',member='administrator',image=png,redirectAt='';
-  const env={DB,ADMIN_TOKEN:adminToken,TELEGRAM_WEBHOOK_SECRET:hookToken,TELEGRAM_BOT_TOKEN:'12345:TEST_ONLY_NOT_A_REAL_BOT',TELEGRAM_CHANNEL_ID:'-1001234567890',TELEGRAM_CHANNEL_USERNAME:'painting_whisper',SITE_ORIGIN:'https://paintingwhisper.art',ASSETS:{fetch:async()=>new Response('<!doctype html><title>پنل</title>',{headers:{'content-type':'text/html'}})}};
+  const env={DB,ADMIN_TOKEN:adminToken,AUTH_PEPPER:'TEST_ONLY_PEPPER_0123456789abcdefghijklmnopqrstuvwxyz',TELEGRAM_WEBHOOK_SECRET:hookToken,TELEGRAM_BOT_TOKEN:'12345:TEST_ONLY_NOT_A_REAL_BOT',TELEGRAM_CHANNEL_ID:'-1001234567890',TELEGRAM_CHANNEL_USERNAME:'painting_whisper',SITE_ORIGIN:'https://paintingwhisper.art',ASSETS:{fetch:async()=>new Response('<!doctype html><title>پنل</title>',{headers:{'content-type':'text/html'}})}};
   const original=globalThis.fetch;
   globalThis.fetch=async(url,options)=>{
     calls.push({url:String(url),body:options?.body?JSON.parse(options.body):null});
@@ -47,6 +47,45 @@ test('Authentication, CSRF and webhook signatures are enforced',async t=>{
  assert.equal((await t.api('/posts','GET',undefined,{origin:'https://attacker.test'})).status,403);
  assert.equal((await t.call('/api/telegram/webhook','POST',update(),{'x-telegram-bot-api-secret-token':'invalid'})).status,403);
  assert.equal(await t.first(),null);
+});
+test('Password login uses private HttpOnly sessions and rejects foreign-origin writes',async t=>{
+ const origin={origin:'https://api.example.test'},account={username:'Gallery_Admin',password:'TEST ONLY long passphrase 012345'};
+ assert.equal((await t.call('/api/auth/setup','POST',account,origin)).status,401);
+ assert.equal((await t.call('/api/auth/setup','POST',account,{...origin,authorization:'Bearer '+adminToken})).status,200);
+ const stored=await t.DB.prepare('SELECT * FROM admin_account').first();assert.equal(stored.username,'gallery_admin');assert.equal(stored.password_hash.length,64);assert.ok(!JSON.stringify(stored).includes(account.password));
+ assert.equal((await t.call('/api/auth/login','POST',account,{origin:'https://attacker.test'})).status,403);
+ assert.equal((await t.call('/api/auth/login','POST',{...account,password:'incorrect'},origin)).status,401);
+ const response=await t.call('/api/auth/login','POST',account,origin);assert.equal(response.status,200);const cookie=response.headers.get('set-cookie');
+ for(const flag of ['__Host-pw_admin=','HttpOnly','Secure','SameSite=Strict','Path=/'])assert.ok(cookie.includes(flag));
+ const headers={cookie:cookie.split(';')[0]};assert.equal((await t.call('/api/admin/session','GET',undefined,headers)).status,200);
+ const id='tg_manual_'+'c'.repeat(32),body={id,fields:{styles_fa:[],palette:[]}};
+ assert.equal((await t.call('/api/admin/posts','POST',body,headers)).status,403);
+ assert.equal((await t.call('/api/admin/posts','POST',body,{...headers,...origin})).status,200);
+ assert.equal((await t.call('/api/auth/logout','POST',{},origin)).status,200);
+ assert.equal((await t.call('/api/auth/logout','POST',{}, {...headers,...origin})).status,200);
+ assert.equal((await t.call('/api/admin/session','GET',undefined,headers)).status,401);
+});
+test('Account recovery requires the recovery key and invalidates earlier sessions',async t=>{
+ const origin={origin:'https://api.example.test'},account={username:'gallery_admin',password:'TEST ONLY first long password'};
+ const setup=await t.call('/api/auth/setup','POST',account,{...origin,authorization:'Bearer '+adminToken}),cookie=setup.headers.get('set-cookie').split(';')[0];
+ assert.equal((await t.call('/api/auth/setup','POST',account,{...origin,authorization:'Bearer '+adminToken})).status,409);
+ assert.equal((await t.call('/api/auth/setup','POST',{...account,replace_existing:true},origin)).status,401);
+ assert.equal((await t.call('/api/auth/setup','POST',{...account,password:'TEST ONLY second long password',replace_existing:true},{...origin,authorization:'Bearer '+adminToken})).status,200);
+ assert.equal((await t.call('/api/admin/session','GET',undefined,{cookie})).status,401);
+ assert.equal((await t.call('/api/auth/login','POST',account,origin)).status,401);
+ const login=await t.call('/api/auth/login','POST',{...account,password:'TEST ONLY second long password'},origin);assert.equal(login.status,200);
+ await t.DB.prepare('UPDATE admin_sessions SET last_seen=?').bind(Date.now()-16*60*1000).run();
+ assert.equal((await t.call('/api/admin/session','GET',undefined,{cookie:login.headers.get('set-cookie').split(';')[0]})).status,401);
+});
+test('Password attempts are limited before expensive verification and cannot reveal the account',async t=>{
+ const origin={origin:'https://api.example.test'},account={username:'gallery_admin',password:'TEST ONLY long passphrase for limits'};
+ await t.call('/api/auth/setup','POST',account,{...origin,authorization:'Bearer '+adminToken});
+ for(let n=0;n<10;n++)assert.equal((await t.call('/api/auth/login','POST',{...account,password:'wrong'},origin)).status,401);
+ assert.equal((await t.call('/api/auth/login','POST',account,origin)).status,429);
+ await t.DB.prepare('UPDATE login_limits SET window_start=?').bind(Date.now()-16*60*1000).run();
+ const response=await t.call('/api/auth/login','POST',account,origin);assert.equal(response.status,200);
+ await t.DB.prepare('UPDATE admin_sessions SET expires_at=?').bind(Date.now()-1).run();
+ assert.equal((await t.call('/api/admin/session','GET',undefined,{cookie:response.headers.get('set-cookie').split(';')[0]})).status,401);
 });
 test('Upstream redirects are rejected without importing images or exposing credentials',async t=>{
  t.setRedirect('/getMe');

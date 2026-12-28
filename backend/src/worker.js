@@ -1,3 +1,4 @@
+import {sameSecret,requireAdmin,authRoute} from './auth.js';
 import {HttpError,fail,fields,expectedRevision,imageType,boundedBytes,jsonBody} from './validation.js';
 
 const MAX_IMAGE = 1000000;
@@ -6,21 +7,6 @@ const MEDIA_ID = /^[a-f0-9]{64}$/;
 const json = (value,status=200) => new Response(JSON.stringify(value),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 const now = () => new Date().toISOString();
 const stmt = (env,sql,...args) => env.DB.prepare(sql).bind(...args);
-async function sameSecret(supplied,expected) {
-  if (typeof expected!=='string' || expected.length<32 || expected.length>256 || typeof supplied!=='string' || supplied.length>256) return false;
-  const enc=new TextEncoder();
-  const [a,b]=await Promise.all([supplied,expected].map(v=>crypto.subtle.digest('SHA-256',enc.encode(v))));
-  const left=new Uint8Array(a),right=new Uint8Array(b);let difference=0;
-  for(let n=0;n<left.length;n++) difference |= left[n]^right[n];
-  return difference===0;
-}
-async function admin(request,env) {
-  if (!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length<32) fail(503,'not_configured','ورود مدیر هنوز تنظیم نشده است.');
-  const origin=request.headers.get('origin');
-  if (origin && origin!==new URL(request.url).origin) fail(403,'origin_denied','این درخواست مجاز نیست.');
-  const supplied=(request.headers.get('authorization')||'').replace(/^Bearer /,'');
-  if (!await sameSecret(supplied,env.ADMIN_TOKEN)) fail(401,'unauthorized','کلید مدیریت معتبر نیست.');
-}
 function channelId(env) {
   const id=String(env.TELEGRAM_CHANNEL_ID||'');
   if (!/^-100\d{5,16}$/.test(id)) fail(503,'channel_not_configured','شناسهٔ عددی کانال تنظیم نشده است.');
@@ -151,6 +137,7 @@ async function webhookStatus(env) {
 }
 async function route(request,env) {
   const url=new URL(request.url),path=url.pathname,method=request.method;
+  if(path.startsWith('/api/auth/')) return authRoute(request,env);
   if(path==='/') return Response.redirect(url.origin+'/admin/',302);
   if(path==='/admin') return Response.redirect(url.origin+'/admin/',302);
   if(path.startsWith('/admin/')) {
@@ -166,7 +153,7 @@ async function route(request,env) {
     return json(await importUpdate(await jsonBody(request),env));
   }
   if(path.startsWith('/api/admin/')) {
-    await admin(request,env);
+    await requireAdmin(request,env);
     if(path==='/api/admin/session' && method==='GET') return json({ok:true});
     if(path==='/api/admin/telegram/resolve' && method==='GET') {
       const username=String(env.TELEGRAM_CHANNEL_USERNAME||'');
