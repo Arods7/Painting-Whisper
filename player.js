@@ -1,23 +1,30 @@
 (function(){
 var L=[{"t": "سونات مهتاب — بتهوون", "f": "audio/t1.mp3"}, {"t": "شبانه شماره ۲۱ — شوپن", "f": "audio/t3.mp3"}, {"t": "آریا روی سیم سل — باخ", "f": "audio/t4.mp3"}, {"t": "ژیمنوپدی شماره ۲ — ساتی", "f": "audio/t5.mp3"}, {"t": "سرنادِ کوچکِ شبانه — موتسارت", "f": "audio/t6.mp3"}, {"t": "مهتاب (کلر دو لون) — دبوسی", "f": "audio/t7.mp3"}, {"t": "شبانه اپوس ۹ شماره ۲ — شوپن", "f": "audio/t8.mp3"}, {"t": "بهار، چهار فصل — ویوالدی", "f": "audio/t9.mp3"}, {"t": "سپیده‌دم (صبحگاه) — گریگ", "f": "audio/t10.mp3"}, {"t": "ژیمنوپدی شماره ۱ — ساتی", "f": "audio/t11.mp3"}];
-function read(store,key,fallback){try{return window[store].getItem(key)||fallback}catch(e){return fallback}}
-function save(store,key,value){try{window[store].setItem(key,value)}catch(e){}}
-var a=new Audio();a.preload="none";a.volume=.55;
-var savedIndex=Number(read("sessionStorage","pwI",0));
-var i=Number.isInteger(savedIndex)&&savedIndex>=0?savedIndex%L.length:0,on=false;
-function load(){a.src=L[i].f;var savedTime=Number(read("sessionStorage","pwT",0));a.onloadedmetadata=function(){if(Number.isFinite(savedTime)&&savedTime>=0&&savedTime<a.duration)a.currentTime=savedTime};lab.textContent=L[i].t}
-var box=document.createElement("div");box.className="mplayer";
-box.innerHTML='<button class="mp-btn" aria-label="پخش یا توقف موسیقی"></button><span class="mp-title"></span><button class="mp-next" aria-label="قطعه‌ی بعد">'+window.pwIcon("skip-forward")+'</button>';
+function read(key,fallback){try{return sessionStorage.getItem(key)||fallback}catch(e){return fallback}}
+function save(key,value){try{sessionStorage.setItem(key,value)}catch(e){}}
+var a=new Audio();a.preload="metadata";a.volume=.55;
+var stored=Number(read("pwI",0)),i=Number.isInteger(stored)&&stored>=0?stored%L.length:0;
+var box=document.createElement("section");box.className="mplayer island";box.setAttribute("aria-label","پخش موسیقی کلاسیک");
+box.innerHTML='<div class="island-compact"><button class="island-toggle" type="button" aria-label="باز کردن پلیر" aria-expanded="false" aria-controls="island-panel"><span class="island-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="mp-title"></span><span class="island-more" aria-hidden="true">···</span></button><button class="mp-btn" type="button" aria-label="پخش موسیقی"></button></div><div id="island-panel" class="island-panel" hidden><div class="island-heading"><div><span class="island-eyebrow">موسیقی برای تماشا</span><p class="island-track"></p></div><button class="island-close" type="button" aria-label="جمع کردن پلیر">'+pwIcon('x')+'</button></div><div class="island-timeline"><input class="island-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="موقعیت پخش" disabled><div class="island-times" dir="ltr"><span class="island-elapsed">0:00</span><span class="island-duration">0:00</span></div></div><div class="island-controls"><button class="island-prev" type="button" aria-label="قطعهٔ قبل">'+pwIcon('skip-forward')+'</button><button class="island-play" type="button" aria-label="پخش موسیقی"></button><button class="island-next" type="button" aria-label="قطعهٔ بعد">'+pwIcon('skip-forward')+'</button></div><label class="island-list-label" for="island-list">انتخاب قطعه · '+L.length.toLocaleString('fa-IR')+' قطعه</label><select id="island-list" class="island-list" aria-label="انتخاب قطعه"></select><p class="island-status" role="status" aria-live="polite"></p></div>';
 document.body.appendChild(box);
-var btn=box.children[0],lab=box.children[1];
-function ui(){btn.innerHTML=window.pwIcon((on&&!a.paused)?"pause":"play");box.classList.toggle("is-on",on&&!a.paused)}
-function play(){a.play().then(ui).catch(function(){ui()})}
-load();
-btn.onclick=function(){if(a.paused){on=true;save("localStorage","pwMusic","on");play()}else{on=false;save("localStorage","pwMusic","off");a.pause();ui()}};
-box.children[2].onclick=function(){i=(i+1)%L.length;save("sessionStorage","pwT",0);load();on=true;save("localStorage","pwMusic","on");play()};
-a.onended=function(){i=(i+1)%L.length;save("sessionStorage","pwT",0);load();play()};
-a.ontimeupdate=function(){save("sessionStorage","pwT",a.currentTime);save("sessionStorage","pwI",i)};
-a.onpause=ui;a.onplay=ui;a.onerror=function(){on=false;lab.textContent="خطا در پخش؛ قطعهٔ بعد را امتحان کنید";ui()};
-if(on){play();["click","keydown","touchstart","scroll","pointerdown"].forEach(function(e){addEventListener(e,function f(){if(on&&a.paused)play();removeEventListener(e,f)},{passive:true})})}
-ui();
+var toggle=box.querySelector('.island-toggle'),panel=box.querySelector('.island-panel'),lab=box.querySelector('.mp-title'),title=box.querySelector('.island-track'),seek=box.querySelector('.island-seek'),list=box.querySelector('.island-list'),status=box.querySelector('.island-status'),dragging=false,request=0;
+L.forEach(function(track,n){var option=document.createElement('option');option.value=n;option.textContent=track.t;list.appendChild(option)});
+function expanded(value,focus){box.classList.toggle('is-expanded',value);panel.hidden=!value;toggle.setAttribute('aria-expanded',String(value));toggle.setAttribute('aria-label',value?'جمع کردن پلیر':'باز کردن پلیر');if(focus)toggle.focus()}
+toggle.onclick=function(){expanded(panel.hidden)};
+box.querySelector('.island-close').onclick=function(){expanded(false,true)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){expanded(false,true)}});
+document.addEventListener('click',function(e){if(!panel.hidden&&!box.contains(e.target)){var inside=box.contains(document.activeElement);expanded(false,inside)}});
+function clock(time){if(!Number.isFinite(time)||time<0)return '0:00';return Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')}
+function timeline(){var valid=Number.isFinite(a.duration)&&a.duration>0;seek.disabled=!valid;seek.max=valid?a.duration:100;if(!dragging)seek.value=valid?a.currentTime:0;box.querySelector('.island-elapsed').textContent=clock(dragging?Number(seek.value):a.currentTime);box.querySelector('.island-duration').textContent=clock(a.duration);seek.setAttribute('aria-valuetext',clock(Number(seek.value))+' از '+clock(a.duration))}
+function ui(){var playing=!a.paused&&!a.ended;box.classList.toggle('is-on',playing);box.querySelectorAll('.mp-btn,.island-play').forEach(function(btn){btn.innerHTML=pwIcon(playing?'pause':'play');btn.setAttribute('aria-label',playing?'توقف موسیقی':'پخش موسیقی')})}
+function load(resume){request++;a.src=L[i].f;lab.textContent=title.textContent=L[i].t;list.value=String(i);status.textContent='';save('pwI',i);var time=resume?Number(read('pwT',0)):0;if(!resume)save('pwT',0);a.onloadedmetadata=function(){if(Number.isFinite(time)&&time>=0&&time<a.duration)a.currentTime=time;timeline()};timeline();ui()}
+function play(){var current=request;status.textContent='';a.play().then(ui).catch(function(error){if(current!==request)return;ui();if(error.name!=='AbortError')status.textContent='پخش ممکن نشد؛ دوباره امتحان کنید یا قطعهٔ دیگری انتخاب کنید.'})}
+function change(n,autoplay){a.pause();i=(n+L.length)%L.length;load(false);if(autoplay)play()}
+function playback(){if(a.paused)play();else a.pause()}
+box.querySelector('.mp-btn').onclick=playback;box.querySelector('.island-play').onclick=playback;
+box.querySelector('.island-prev').onclick=function(){change(i-1,true)};box.querySelector('.island-next').onclick=function(){change(i+1,true)};
+list.onchange=function(){change(Number(list.value),!a.paused)};
+seek.oninput=function(){dragging=true;timeline()};seek.onchange=function(){if(Number.isFinite(a.duration))a.currentTime=Math.min(a.duration,Number(seek.value));dragging=false;save('pwT',a.currentTime);timeline()};seek.onblur=function(){dragging=false;timeline()};
+a.onended=function(){change(i+1,true)};a.onplay=ui;a.onpause=ui;a.ondurationchange=timeline;a.ontimeupdate=function(){save('pwT',a.currentTime);timeline()};a.onerror=function(){status.textContent='خطا در دریافت موسیقی؛ قطعهٔ دیگری را امتحان کنید.';ui()};
+load(true);
 })();

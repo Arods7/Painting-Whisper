@@ -813,3 +813,36 @@ a.chip:hover { background: var(--paper3); color: var(--ink); border-color: var(-
 @media (max-width: 600px) {
   .arch-styles .nationality-tag { font-size: 10px; padding-inline: 5px; }
 }
+
+/* The floating music island is the site's rounded control. */
+.mplayer.island,html[data-theme="dark"] .mplayer.island{box-sizing:border-box;display:block;width:310px;max-width:calc(100vw - 28px);padding:7px;background:#101315;color:#f5f7f7;border:1px solid #343c3f;border-radius:34px;box-shadow:0 12px 40px #0005,inset 0 1px 0 #ffffff0d;transition:width .28s ease,border-radius .28s ease;overflow:hidden;font-family:inherit;direction:rtl}
+.mplayer.island.is-expanded{width:374px;border-radius:30px;padding:8px 16px 16px}
+.island-compact{display:flex;align-items:center;gap:6px;min-width:0}
+.mplayer.island button{background:transparent;color:#e5ecee!important;border-radius:50%;width:40px;height:40px;flex:0 0 40px;cursor:pointer;animation:none;box-shadow:none}
+.mplayer.island button:hover{background:#ffffff16}
+.mplayer.island button:focus-visible,.island input:focus-visible,.island select:focus-visible{outline:2px solid #b8d1d6;outline-offset:2px}
+.mplayer.island .island-toggle{display:flex;flex:1 1 auto;gap:10px;width:auto;min-width:0;padding:0 8px;border-radius:24px}
+.island .mp-title{display:block;max-width:none;flex:1;min-width:0;text-align:right;font-size:12px;font-weight:500;line-height:1.6}
+.island-more{font-size:20px;letter-spacing:1px;color:#8da2a8}
+.island-wave{display:flex;align-items:center;justify-content:center;gap:3px;height:24px;flex:0 0 23px;color:#b1c9cf}
+.island-wave i{display:block;width:3px;height:5px;border-radius:3px;background:currentColor;transform-origin:center;animation:island-wave 1s ease-in-out infinite alternate;animation-play-state:paused}
+.island-wave i:nth-child(2){height:17px;animation-delay:-.4s}.island-wave i:nth-child(3){height:11px;animation-delay:-.8s}.island-wave i:nth-child(4){height:20px;animation-delay:-.2s}
+.island.is-on .island-wave i{animation-play-state:running}
+@keyframes island-wave{to{transform:scaleY(.35)}}
+.island-panel[hidden]{display:none}
+.island-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px solid #ffffff12;margin-top:8px}
+.island-heading>div{min-width:0}.island-eyebrow{font-size:10px;color:#8da2a8;letter-spacing:.03em}
+.island-track{font-size:15px;line-height:1.8;margin:5px 0 12px;color:#f5f7f7;font-weight:600}
+.island-timeline{padding:0 2px}.island-seek{display:block;width:100%;height:20px;margin:0;accent-color:#c3d6da;direction:ltr;cursor:pointer}
+.island-times{display:flex;justify-content:space-between;font-size:10px;font-variant-numeric:tabular-nums;color:#9cabb0;margin-top:3px}
+.island-controls{display:flex;direction:ltr;justify-content:center;align-items:center;gap:24px;margin:6px 0 16px}
+.mplayer.island .island-play{width:52px;height:52px;flex-basis:52px;background:#e2ecee;color:#101315!important}
+.mplayer.island .island-play .icon{width:23px;height:23px}.island-prev .icon{transform:rotate(180deg)}
+.island-list-label{display:block;font-size:10px;color:#9cabb0;margin-bottom:7px}
+.island-list{box-sizing:border-box;display:block;width:100%;min-height:42px;border:1px solid #3b4549;border-radius:12px;background:#1c2326;color:#e5ecee;font:inherit;font-size:12px;padding:8px;color-scheme:dark;cursor:pointer}
+.island-status{font-size:11px;line-height:1.8;color:#e8c1a8;margin:10px 0 0}.island-status:empty{display:none}
+@media(max-width:380px){.mplayer.island{width:286px}.island-track{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.mplayer.island{transition:none}.island-wave i{animation:none}}
+html[data-theme="dark"] .mplayer.island button{color:#e5ecee!important}
+html[data-theme="dark"] .mplayer.island .island-play{color:#101315!important}
+@media(max-height:500px){.island-panel{max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}}

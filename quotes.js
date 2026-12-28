@@ -83,5 +83,61 @@ window.ARTIST_QUOTES = [
     "artist_en": "Vincent van Gogh",
     "source": "موزهٔ هنر مدرن · آسمان شب در نامه‌های ون‌گوگ",
     "url": "https://www.moma.org/audio/4775"
+  },
+  {
+    "q": "طبیعت را با استوانه، کره و مخروط بیان کنید.",
+    "by": "پل سزان",
+    "artist_en": "Paul Cézanne",
+    "source": "متروپولیتن · نامه به امیل برنار، ۱۹۰۴",
+    "url": "https://www.metmuseum.org/ja/essays/dada-cezanne"
+  },
+  {
+    "q": "تنها قاعده این است: هیچ قاعده‌ای وجود ندارد.",
+    "by": "هلن فرانکن‌تالر",
+    "artist_en": "Helen Frankenthaler",
+    "source": "موزهٔ هنر مدرن · کاتالوگ فرانکن‌تالر، ۱۹۸۹",
+    "url": "https://www.moma.org/documents/moma_catalogue_2126_300062912.pdf#page=89"
+  },
+  {
+    "q": "تنها به بیان احساسات بنیادین انسان علاقه‌مندم: تراژدی، شور و سرنوشت شوم.",
+    "by": "مارک روتکو",
+    "artist_en": "Mark Rothko",
+    "source": "نگارخانهٔ ملی آمریکا · دربارهٔ روتکو",
+    "url": "https://www.nga.gov/stories/articles/who-mark-rothko-9-things-know"
+  },
+  {
+    "q": "در ادراک بصری، رنگ تقریباً هیچ‌گاه آن‌گونه که واقعاً هست دیده نمی‌شود.",
+    "by": "یوزف آلبرس",
+    "artist_en": "Josef Albers",
+    "source": "بنیاد آلبرس · تعامل رنگ",
+    "url": "https://www.albersfoundation.org/alberses/teaching/interaction-of-color"
+  },
+  {
+    "q": "نقاشی، واژه‌ای دیگر برای احساس است.",
+    "by": "جان کانستبل",
+    "artist_en": "John Constable",
+    "source": "گالری ملی پرتره · جان کانستبل",
+    "url": "https://www.npg.org.uk/collections/search/person/mp01007/john-constable"
+  },
+  {
+    "q": "باید مکان‌های خودم را بهتر از هر جای دیگر نقاشی کنم.",
+    "by": "جان کانستبل",
+    "artist_en": "John Constable",
+    "source": "گالری ملی پرتره · نوشتهٔ ۱۸۲۱",
+    "url": "https://www.npg.org.uk/collections/search/person/mp01007/john-constable"
+  },
+  {
+    "q": "پس نور، رنگ است.",
+    "by": "ویلیام ترنر",
+    "artist_en": "J. M. W. Turner",
+    "source": "موزهٔ هنر مدرن · ترنر: تخیل و واقعیت",
+    "url": "https://assets.moma.org/documents/moma_catalogue_2572_300062313.pdf#page=29"
+  },
+  {
+    "q": "رویای من هنری سرشار از تعادل، پاکی و آرامش است.",
+    "by": "آنری ماتیس",
+    "artist_en": "Henri Matisse",
+    "source": "موزهٔ هنر مدرن · مطالعه برای تجمل، آرامش و لذت",
+    "url": "https://www.moma.org/collection/works/80016"
   }
 ];
