@@ -1,11 +1,14 @@
 import {DatabaseSync} from 'node:sqlite';
 export class SqliteD1 {
-  constructor(path=':memory:') {this.database=new DatabaseSync(path);this.database.exec('PRAGMA foreign_keys=ON');}
+  constructor(path=':memory:') {this.database=new DatabaseSync(path);this.database.exec('PRAGMA foreign_keys=ON');this.queue=Promise.resolve();}
   prepare(sql) {return new Statement(this,sql);}
   async batch(statements) {
-    this.database.exec('BEGIN');
-    try {const results=[];for(const statement of statements) results.push(await statement.run());this.database.exec('COMMIT');return results;}
-    catch(error) {this.database.exec('ROLLBACK');throw error;}
+    const execute=async()=>{
+      this.database.exec('BEGIN');
+      try {const results=[];for(const statement of statements)results.push(await statement.run());this.database.exec('COMMIT');return results;}
+      catch(error){this.database.exec('ROLLBACK');throw error;}
+    };
+    const result=this.queue.then(execute);this.queue=result.catch(()=>{});return result;
   }
   exec(sql) {this.database.exec(sql);}
   close() {this.database.close();}

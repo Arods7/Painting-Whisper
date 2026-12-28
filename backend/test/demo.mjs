@@ -19,7 +19,7 @@ function server(handler,port){return new Promise((resolveServer,reject)=>{
  service.once('error',reject);service.listen(port,'127.0.0.1',()=>resolveServer(service));
 });}
 export async function startDemo({apiPort=8787,sitePort=8002,catalogDelay=0}={}){
- const DB=new SqliteD1();for(const name of ['0001_gallery.sql','0002_direct_posts.sql','0003_admin_login.sql'])DB.exec(await readFile(new URL('../migrations/'+name,import.meta.url),'utf8'));
+ const DB=new SqliteD1();for(const name of ['0001_gallery.sql','0002_direct_posts.sql','0003_admin_login.sql','0004_site_analytics.sql'])DB.exec(await readFile(new URL('../migrations/'+name,import.meta.url),'utf8'));
  const bytes=await readFile(resolve(root,'thumbs/grande_jatte.webp'));
  const key='a'.repeat(64),id='tg_1001234567890_m_1',date=new Date().toISOString();
  await DB.prepare('INSERT INTO posts(id,created_at,updated_at) VALUES(?,?,?)').bind(id,date,date).run();

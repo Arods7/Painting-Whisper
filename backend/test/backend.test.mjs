@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {SqliteD1} from './d1.mjs';
 const {default:worker}=await import(new URL('../src/worker.js',import.meta.url).href+'?tests='+Date.now());
-const schema=(await Promise.all(['0001_gallery.sql','0002_direct_posts.sql','0003_admin_login.sql'].map(name=>readFile(new URL('../migrations/'+name,import.meta.url),'utf8')))).join('\n');
+const schema=(await Promise.all(['0001_gallery.sql','0002_direct_posts.sql','0003_admin_login.sql','0004_site_analytics.sql'].map(name=>readFile(new URL('../migrations/'+name,import.meta.url),'utf8')))).join('\n');
 const adminToken='TEST_ONLY_ADMIN_0123456789abcdefghijklmnopqrstuvwxyz';
 const hookToken='TEST_ONLY_WEBHOOK_0123456789abcdefghijklmnopqrstuvwxyz';
 const png=Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64'));
@@ -232,6 +232,36 @@ test('A custom API domain keeps the existing Telegram webhook canonical',async t
  const status=await(await t.api('/telegram')).json();assert.equal(status.webhook_installed,true);assert.equal(status.has_other_webhook,false);
  assert.equal((await t.api('/telegram/setup','POST',{})).status,200);
  const setup=t.calls.find(c=>c.url.endsWith('/setWebhook'));assert.equal(setup.body.url,'https://telegram-origin.example.test/api/telegram/webhook');
+});
+test('Page views are aggregate, idempotent and only accepted for public gallery pages',async t=>{
+ const headers={origin:'https://paintingwhisper.art','content-type':'text/plain'};
+ const view=(event_id,path,extra={})=>t.call('/api/analytics/view','POST',{event_id,path},{...headers,...extra});
+ assert.equal((await t.call('/api/admin/analytics')).status,401);
+ assert.equal((await view('a'.repeat(32),'/',{origin:'https://attacker.test'})).status,403);
+ assert.equal((await view('a'.repeat(32),'/admin/')).status,400);
+ assert.equal((await view('a'.repeat(32),'/archive.html?q=private')).status,400);
+ assert.equal((await view('invalid','/')).status,400);
+ assert.equal((await view('a'.repeat(32),'/art/not_a_real_artwork/')).status,400);
+ assert.equal((await view('a'.repeat(32),'/',{'user-agent':'Googlebot'})).status,204);
+ assert.equal((await view('a'.repeat(32),'/')).status,204);
+ assert.equal((await view('a'.repeat(32),'/index.html')).status,204);
+ const concurrent=await Promise.all([view('b'.repeat(32),'/archive.html'),view('b'.repeat(32),'/archive.html')]);assert.ok(concurrent.every(r=>r.status===204));
+ const stats=await(await t.api('/analytics?days=7')).json();assert.equal(stats.metrics.total,2);assert.equal(stats.metrics.today,2);assert.equal(stats.daily.length,7);assert.equal(stats.range_total,2);assert.equal(stats.top_pages.length,2);
+ assert.equal((await t.DB.prepare('SELECT COUNT(*) AS n FROM analytics_events').first()).n,2);
+ assert.ok(stats.enabled_at);assert.equal(stats.timezone,'Asia/Tehran');
+ assert.equal((await t.api('/analytics?days=365')).status,400);
+});
+test('Analytics fills empty days, handles Tehran midnight and never counts private drafts',async t=>{
+ const {tehranDay}=await import('../src/analytics.js');assert.equal(tehranDay(new Date('2026-12-27T20:29:59Z')),'2026-12-27');assert.equal(tehranDay(new Date('2026-12-27T20:30:00Z')),'2026-12-28');
+ const day=tehranDay(),yesterday=new Date(day+'T00:00:00Z');yesterday.setUTCDate(yesterday.getUTCDate()-1);
+ await t.DB.prepare('INSERT INTO analytics_daily(day,views) VALUES(?,?)').bind(yesterday.toISOString().slice(0,10),9).run();
+ await t.receive();let post=await t.open();const path='/channel.html?id='+post.id,headers={origin:'https://paintingwhisper.art','content-type':'text/plain'};
+ assert.equal((await t.call('/api/analytics/view','POST',{event_id:'c'.repeat(32),path},headers)).status,400);
+ post=await t.publish(await t.complete(post));
+ assert.equal((await t.call('/api/analytics/view','POST',{event_id:'c'.repeat(32),path},headers)).status,204);
+ const stats=await(await t.api('/analytics?days=30')).json();assert.equal(stats.daily.length,30);assert.equal(stats.metrics.today,1);assert.equal(stats.metrics.yesterday,9);assert.equal(stats.metrics.total,10);assert.equal(stats.range_total,10);assert.ok(stats.daily.slice(0,-2).every(d=>d.views===0));
+ assert.equal(stats.top_pages[0].title,'تابلوی بررسی‌شده');
+ assert.equal((await t.call('/api/analytics/view','POST',{event_id:'d'.repeat(32),path:'x'.repeat(1500)},headers)).status,413);
 });
 test('Public pagination is deterministic and invalid cursors are rejected',async t=>{
  for(let n=1;n<=3;n++){await t.receive(update(n,n));const row=await t.DB.prepare('SELECT post_id AS id FROM telegram_messages WHERE message_id=?').bind(n).first();await t.publish(await t.complete(await (await t.api('/posts/'+row.id)).json()));}

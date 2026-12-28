@@ -1,3 +1,4 @@
+import {recordView,analyticsSummary,analyticsOrigin} from './analytics.js';
 import {sameSecret,requireAdmin,authRoute} from './auth.js';
 import {HttpError,fail,fields,expectedRevision,imageType,boundedBytes,jsonBody} from './validation.js';
 
@@ -137,6 +138,7 @@ async function webhookStatus(env) {
 }
 async function route(request,env) {
   const url=new URL(request.url),path=url.pathname,method=request.method;
+  if(path==='/api/analytics/view'&&method==='POST')return recordView(request,env);
   if(path.startsWith('/api/auth/')) return authRoute(request,env);
   if(path==='/') return Response.redirect(url.origin+'/admin/',302);
   if(path==='/admin') return Response.redirect(url.origin+'/admin/',302);
@@ -154,6 +156,7 @@ async function route(request,env) {
   }
   if(path.startsWith('/api/admin/')) {
     await requireAdmin(request,env);
+    if(path==='/api/admin/analytics'&&method==='GET')return analyticsSummary(request,env);
     if(path==='/api/admin/session' && method==='GET') return json({ok:true});
     if(path==='/api/admin/telegram/resolve' && method==='GET') {
       const username=String(env.TELEGRAM_CHANNEL_USERNAME||'');
@@ -271,6 +274,7 @@ export default {
       headers.set('content-security-policy',"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
     }
     const origin=request.headers.get('origin');
+    if(path==='/api/analytics/view'&&analyticsOrigin(request,env)){headers.set('access-control-allow-origin',origin);headers.set('vary','Origin');}
     if(origin===env.SITE_ORIGIN && (path==='/api/artworks'||path.startsWith('/api/artworks/'))) {
       headers.set('access-control-allow-origin',origin);headers.set('access-control-allow-methods','GET, OPTIONS');headers.set('vary','Origin');
     }

@@ -1,3 +1,4 @@
 import {runTests} from './backend.test.mjs';
-const result=await runTests();
-console.log(JSON.stringify(result,null,2));
+import {runCollectorTests} from './collector.test.mjs';
+const result=await runTests(),collector=runCollectorTests();
+console.log(JSON.stringify({passed:result.passed+collector.length,tests:[...result.tests,...collector]},null,2));
