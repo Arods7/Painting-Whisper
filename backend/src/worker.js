@@ -31,10 +31,12 @@ function messageUrl(env,messageId) {
   if (/^[A-Za-z0-9_]{5,32}$/.test(name)) return 'https://t.me/'+name+'/'+messageId;
   return 'https://t.me/c/'+channelId(env).slice(4)+'/'+messageId;
 }
+// Manual redirects are supported by the pinned Workers runtime; non-2xx
+// responses are rejected below, so credentials never follow a redirect.
 async function telegram(env,method,body) {
   if (!/^\d+:[A-Za-z0-9_-]+$/.test(env.TELEGRAM_BOT_TOKEN||'')) fail(503,'bot_not_configured','ربات تلگرام تنظیم نشده است.');
   let response;
-  try {response=await fetch('https://api.telegram.org/bot'+env.TELEGRAM_BOT_TOKEN+'/'+method,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(12000)});} catch {fail(502,'telegram_unavailable','ارتباط با تلگرام برقرار نشد.');}
+  try {response=await fetch('https://api.telegram.org/bot'+env.TELEGRAM_BOT_TOKEN+'/'+method,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),redirect:'manual',signal:AbortSignal.timeout(12000)});} catch {fail(502,'telegram_unavailable','ارتباط با تلگرام برقرار نشد.');}
   if (!response.ok) fail(502,'telegram_unavailable','تلگرام پاسخ مناسبی نداد.');
   let data;try {data=await response.json();} catch {fail(502,'telegram_unavailable','پاسخ تلگرام معتبر نبود.');}
   if (!data.ok) fail(502,'telegram_rejected','تلگرام درخواست را نپذیرفت؛ تنظیمات ربات و کانال را بررسی کنید.');
@@ -46,7 +48,7 @@ async function downloadPhoto(env,photo) {
   if (typeof file.file_path!=='string' || !/^[a-zA-Z0-9_./-]+$/.test(file.file_path) || file.file_path.includes('..') || file.file_path.startsWith('/')) fail(502,'invalid_file','مسیر تصویر معتبر نیست.');
   if (file.file_size>MAX_IMAGE) fail(413,'too_large','نسخهٔ کوچک‌تری از تصویر لازم است.');
   let response;
-  try {response=await fetch('https://api.telegram.org/file/bot'+env.TELEGRAM_BOT_TOKEN+'/'+file.file_path,{redirect:'error',signal:AbortSignal.timeout(12000)});} catch {fail(502,'telegram_unavailable','دریافت تصویر از تلگرام ممکن نشد.');}
+  try {response=await fetch('https://api.telegram.org/file/bot'+env.TELEGRAM_BOT_TOKEN+'/'+file.file_path,{redirect:'manual',signal:AbortSignal.timeout(12000)});} catch {fail(502,'telegram_unavailable','دریافت تصویر از تلگرام ممکن نشد.');}
   if(!response.ok) fail(502,'telegram_unavailable','تصویر تلگرام دریافت نشد.');
   const bytes=await boundedBytes(response,MAX_IMAGE);
   return {bytes,contentType:imageType(bytes)};

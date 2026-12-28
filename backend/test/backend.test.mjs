@@ -12,11 +12,13 @@ function update(id=1,message=10,extra={}) {return {update_id:id,channel_post:{me
 function request(path,method='GET',body,headers={}) {return new Request('https://api.example.test'+path,{method,headers:{...(body===undefined?{}:{'content-type':'application/json'}),...headers},body:body===undefined?undefined:JSON.stringify(body)});}
 async function fixture(fn){
   const DB=new SqliteD1();DB.exec(schema);
-  const calls=[];let upstreamFail=false,otherWebhook='',member='administrator',image=png;
+  const calls=[];let upstreamFail=false,otherWebhook='',member='administrator',image=png,redirectAt='';
   const env={DB,ADMIN_TOKEN:adminToken,TELEGRAM_WEBHOOK_SECRET:hookToken,TELEGRAM_BOT_TOKEN:'12345:TEST_ONLY_NOT_A_REAL_BOT',TELEGRAM_CHANNEL_ID:'-1001234567890',TELEGRAM_CHANNEL_USERNAME:'painting_whisper',SITE_ORIGIN:'https://paintingwhisper.art',ASSETS:{fetch:async()=>new Response('<!doctype html><title>پنل</title>',{headers:{'content-type':'text/html'}})}};
   const original=globalThis.fetch;
   globalThis.fetch=async(url,options)=>{
     calls.push({url:String(url),body:options?.body?JSON.parse(options.body):null});
+    assert.equal(options?.redirect,'manual','Pinned Workers runtime requires manual redirect handling');
+    if(redirectAt && String(url).includes(redirectAt))return new Response(null,{status:302,headers:{location:'https://untrusted.example/'}});
     if(upstreamFail)throw new Error('Failure including private upstream URL '+url);
     if(String(url).includes('/file/bot'))return new Response(image,{headers:{'content-type':'image/png'}});
     let result={};
@@ -37,7 +39,7 @@ async function fixture(fn){
     assert.equal(response.status,200);return response.json();
   };
   const publish=async(post)=>{const response=await api('/posts/'+post.id+'/publish','POST',{expected_revision:post.revision});assert.equal(response.status,200);return response.json();};
-  try {await fn({DB,env,call,api,receive,first,open,complete,publish,calls,setFailure:v=>upstreamFail=v,setWebhook:v=>otherWebhook=v,setMember:v=>member=v,setImage:v=>image=v});}
+  try {await fn({DB,env,call,api,receive,first,open,complete,publish,calls,setFailure:v=>upstreamFail=v,setWebhook:v=>otherWebhook=v,setMember:v=>member=v,setImage:v=>image=v,setRedirect:v=>redirectAt=v});}
   finally {globalThis.fetch=original;DB.close();}
 }
 test('Authentication, CSRF and webhook signatures are enforced',async t=>{
@@ -45,6 +47,12 @@ test('Authentication, CSRF and webhook signatures are enforced',async t=>{
  assert.equal((await t.api('/posts','GET',undefined,{origin:'https://attacker.test'})).status,403);
  assert.equal((await t.call('/api/telegram/webhook','POST',update(),{'x-telegram-bot-api-secret-token':'invalid'})).status,403);
  assert.equal(await t.first(),null);
+});
+test('Upstream redirects are rejected without importing images or exposing credentials',async t=>{
+ t.setRedirect('/getMe');
+ const api=await t.api('/telegram/resolve');assert.equal(api.status,502);assert.ok(!(await api.text()).includes('TEST_ONLY'));
+ t.setRedirect('/file/bot');assert.equal((await t.receive()).status,502);assert.equal(await t.first(),null);
+ assert.ok(t.calls.every(c=>!c.url.includes('untrusted.example')));
 });
 test('Only the configured channel and supported image messages are imported',async t=>{
  const wrong=update();wrong.channel_post.chat.id=-1009999999999;
