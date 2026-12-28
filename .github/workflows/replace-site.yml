@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Arods7/new
-          ref: 1d6b6996239a093ad6c01597c77ea76caf42865c
+          ref: bd8b59f48cd916c3e090faed66156266df4512e2
           path: site
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -60,7 +60,7 @@ jobs:
           subprocess.run(['git', '-C', str(host), 'config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com'], check=True)
           subprocess.run(['git', '-C', str(host), 'add', '--all'], check=True)
           if subprocess.run(['git', '-C', str(host), 'diff', '--cached', '--quiet']).returncode:
-              subprocess.run(['git', '-C', str(host), 'commit', '-m', 'Publish validated Arods7/new gallery (1d6b699)'], check=True)
+              subprocess.run(['git', '-C', str(host), 'commit', '-m', 'Publish validated Arods7/new gallery (bd8b59f)'], check=True)
               subprocess.run(['git', '-C', str(host), 'push', 'origin', 'HEAD:main'], check=True)
       - uses: actions/upload-pages-artifact@v3
         with:
