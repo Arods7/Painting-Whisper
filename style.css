@@ -855,8 +855,14 @@ html[data-theme="dark"] .mplayer.island .island-play{color:#101315!important}
 /* A quiet, typewritten caption for the paintings. */
 @font-face{font-family:"Vazir Code";src:url("fonts/Vazir-Code.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Courier Prime";src:url("fonts/CourierPrime-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-:root{--painting-title:"Vazir Code","Courier Prime",monospace}
-.title-fa,.art-detail-title,.arch-fa,.mini-title{font-family:var(--painting-title);font-weight:400!important;letter-spacing:0;line-height:1.9}.title-fa,.art-detail-title{font-size:clamp(21px,2.4vw,29px)!important}.arch-fa{font-size:15px}.mini-title{font-size:14px}.title-en{font-family:"Courier Prime",monospace;font-weight:400}
+:root{--painting-title:"Vazirmatn",sans-serif}
+.title-fa,.art-detail-title,.arch-fa,.mini-title{font-family:var(--painting-title);font-weight:400!important;letter-spacing:0;line-height:1.9}.title-fa,.art-detail-title{font-size:clamp(21px,2.4vw,29px)!important}.arch-fa{font-size:15px}.mini-title{font-size:14px}.title-en, .arch-en, .brand-text strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: .015em;
+}
+.title-en, .arch-en { font-style: italic; line-height: 1.55; }
+.brand-text strong { letter-spacing: -.025em; }
 body.cinema-page{background:#090b0b;color:#fff;line-height:1.8;overflow-x:hidden}.cinema-page .grain{display:none}.cinema-page main{margin:0}.cinema{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;background:#0c1010;isolation:isolate}.cinema-images,.cinema-slide,.cinema-shade{position:absolute;inset:0}.cinema-images{touch-action:pan-y}.cinema-slide{margin:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none}.cinema-slide.is-active{opacity:1}.cinema-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:none;border:0;box-shadow:none}.cinema-shade{pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.54),rgba(0,0,0,.08) 27%,rgba(0,0,0,.02) 52%,rgba(0,0,0,.24) 72%,rgba(0,0,0,.85));z-index:1}
 html body.cinema-page .site-head{position:absolute;inset:0 0 auto;z-index:10;background:transparent;border:0;box-shadow:none}.cinema-page .head-grid{max-width:none;padding:26px 36px;gap:32px}.cinema-page .brand{gap:12px;color:#fff}.cinema-page .brand-mark{width:33px;height:33px;border:1px solid #ffffff7a;color:white;background:none;box-shadow:none}.cinema-page .brand-mark svg{width:27px;height:27px}.cinema-page .brand-text strong{font-family:"Courier Prime",monospace;font-weight:400;font-size:18px;letter-spacing:-.4px;color:#fff}.cinema-page .brand-text small{display:none}.cinema-page .head-nav{gap:24px;margin-inline-start:auto}.cinema-page .head-nav .nav-link{color:#f3f1e9!important;background:none!important;border:0!important;box-shadow:none;padding:5px 0;font-size:11px;font-weight:400;opacity:.8}.cinema-page .head-nav .nav-link:hover{opacity:1}.cinema-page .nav-link .icon{display:none}.cinema-page .header-controls{margin-inline-start:0}.cinema-page .menu-toggle{background:none;color:white!important;border:1px solid #ffffff42;box-shadow:none;width:35px;height:35px;padding:7px}.cinema-page .menu-toggle .icon{width:18px;height:18px}.cinema-page :is(a,button):focus-visible{outline:1px solid white;outline-offset:6px}
 .cinema-bottom{position:absolute;z-index:3;inset:auto 36px 32px;display:grid;grid-template-columns:1fr minmax(0,2.4fr) 1fr;align-items:end;gap:25px;direction:ltr;pointer-events:none}.cinema-bottom>*{pointer-events:auto}.cinema-caption{position:relative;text-align:center;direction:rtl;justify-self:center;max-width:100%}.cinema-caption h1{font-family:var(--painting-title);font-size:14px;line-height:2;font-weight:400;margin:0 0 7px;color:#f5f2e9;letter-spacing:0;max-width:600px;text-wrap:balance}.cinema-info-link{display:inline-block;font-size:10px;font-weight:400;color:#ffffffa8;text-decoration:none;border-bottom:1px solid #ffffff4d;padding-bottom:2px;transition:color .2s,border-color .2s}.cinema-info-link:hover,.cinema-info-link:focus{color:#fff;border-color:#fff}.cinema-navigation{justify-self:end;display:flex;align-items:center;gap:8px;white-space:nowrap}.cinema-navigation button,.cinema-music{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:#f5f2e9;background:transparent;border:0;border-radius:0;box-shadow:none;cursor:pointer;padding:7px}.cinema-navigation button{width:30px;height:32px;opacity:.7}.cinema-navigation button:hover,.cinema-music:hover{opacity:1;background:#ffffff0b}.cinema-navigation .icon{width:17px;height:17px}.cinema-navigation #cinema-pause .icon{width:12px;height:12px}.cinema-navigation #cinema-next .icon{transform:rotate(180deg)}.cinema-count{font-family:"Courier Prime",monospace;font-size:10px;letter-spacing:.5px;color:#ffffff9a;margin-right:10px}.cinema-music{justify-self:start;direction:rtl;font:inherit;font-size:10px;line-height:1.8;padding:6px 0;opacity:.75}.cinema-music .icon{width:15px;height:15px}.cinema-music:disabled{opacity:.35;cursor:progress}.cinema-info[hidden]{display:none}.cinema-info{position:absolute;bottom:calc(100% + 24px);left:50%;transform:translateX(-50%);width:430px;max-width:calc(100vw - 44px);background:#0b0e0ef0;border:1px solid #ffffff26;box-shadow:0 18px 70px #0008;padding:26px 27px 22px;text-align:right;backdrop-filter:blur(16px);color:#e9e9df}.cinema-info:after{content:'';position:absolute;top:100%;left:0;right:0;height:26px}.cinema-info-label{display:block;font-size:9px;color:#a6aaa5;margin-bottom:8px}.cinema-info h2{font-family:var(--painting-title);font-size:14px;font-weight:400;line-height:1.9;margin:0 0 13px;padding-inline-end:15px;color:#f6f2e8}.cinema-info>p{font-size:12px;line-height:2.1;margin:0;max-height:30vh;overflow-y:auto;scrollbar-width:thin;padding-inline-end:5px;overscroll-behavior:contain;color:#c6c9c2}.cinema-info-foot{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid #ffffff19;padding-top:13px;margin-top:18px;font-size:10px;color:#989f9c}.cinema-info-foot a{color:#e0e5dc;text-decoration:none;border-bottom:1px solid #e0e5dc66}.cinema-info #cinema-info-close{position:absolute;top:10px;left:10px;width:25px;height:25px;display:grid;place-items:center;background:none;border:0;color:#a8b0aa;cursor:pointer;padding:5px}.cinema-info-close .icon,#cinema-info-close .icon{width:14px;height:14px}.cinema-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cinema-skip{position:fixed;top:-100px;right:20px;z-index:100;background:#111;color:white;font-size:12px;padding:7px 12px}.cinema-skip:focus{top:12px}.cinema-noscript{position:absolute;inset:45% 20px auto;text-align:center;font-size:14px;z-index:5}.cinema-noscript a{color:white}
@@ -870,3 +876,28 @@ body.cinema-page .mplayer.island{bottom:95px;left:32px;right:auto;transform:none
 body.cinema-page{padding-block-end:0}
 
 .cinema:not(.has-image) .cinema-caption{visibility:hidden}
+
+/* A compact capsule with a single set of controls in each state. */
+body .mplayer.island,
+html[data-theme="dark"] body .mplayer.island {
+  width: 232px;
+  padding: 3px 6px;
+  border-radius: 32px;
+  background: #101213;
+  border: 1px solid #ffffff25;
+  box-shadow: 0 7px 22px #0004, inset 0 1px 0 #ffffff12;
+  transition: width .32s cubic-bezier(.2,.8,.2,1), border-radius .28s ease;
+}
+body .mplayer.island.is-expanded,
+html[data-theme="dark"] body .mplayer.island.is-expanded {
+  width: 338px;
+  padding: 8px 18px 16px;
+  border-radius: 26px;
+}
+.island.is-expanded .island-compact, .island-more { display: none; }
+.island-panel .island-heading { margin-top: 0; border-top: 0; padding-top: 2px; }
+.island-wave { color: #b6d7cd; }
+.island-wave i { border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  body .mplayer.island, html[data-theme="dark"] body .mplayer.island { transition: none; }
+}

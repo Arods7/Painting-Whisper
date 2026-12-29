@@ -10,7 +10,7 @@ box.innerHTML='<div class="island-compact"><button class="island-toggle" type="b
 document.body.appendChild(box);
 var toggle=box.querySelector('.island-toggle'),panel=box.querySelector('.island-panel'),lab=box.querySelector('.mp-title'),title=box.querySelector('.island-track'),seek=box.querySelector('.island-seek'),list=box.querySelector('.island-list'),status=box.querySelector('.island-status'),dragging=false,request=0;
 L.forEach(function(track,n){var option=document.createElement('option');option.value=n;option.textContent=track.t;list.appendChild(option)});
-function expanded(value,focus){box.classList.toggle('is-expanded',value);panel.hidden=!value;toggle.setAttribute('aria-expanded',String(value));toggle.setAttribute('aria-label',value?'جمع کردن پلیر':'باز کردن پلیر');window.dispatchEvent(new CustomEvent('pw:player-state',{detail:{open:value}}));if(focus)(document.getElementById('cinema-music')||toggle).focus()}
+function expanded(value,focus){box.classList.toggle('is-expanded',value);panel.hidden=!value;toggle.setAttribute('aria-expanded',String(value));toggle.setAttribute('aria-label',value?'جمع کردن پلیر':'باز کردن پلیر');window.dispatchEvent(new CustomEvent('pw:player-state',{detail:{open:value}}));if(value)box.querySelector(".island-close").focus({preventScroll:true});if(focus)(document.getElementById('cinema-music')||toggle).focus()}
 toggle.onclick=function(){expanded(panel.hidden)};
 box.querySelector('.island-close').onclick=function(){expanded(false,true)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){expanded(false,true)}});
