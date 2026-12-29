@@ -855,7 +855,7 @@ html[data-theme="dark"] .mplayer.island .island-play{color:#101315!important}
 @font-face{font-family:"Vazir Code";src:url("fonts/Vazir-Code.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Courier Prime";src:url("fonts/CourierPrime-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{--painting-title:"Vazirmatn",sans-serif}
-.title-fa,.art-detail-title,.arch-fa,.mini-title{font-family:var(--painting-title);font-weight:400!important;letter-spacing:0;line-height:1.9}.title-fa,.art-detail-title{font-size:clamp(21px,2.4vw,29px)!important}.arch-fa{font-size:15px}.mini-title{font-size:14px}.title-en, .arch-en, .brand-text strong {
+.title-fa,.art-detail-title,.arch-fa{font-family:var(--painting-title);font-weight:400!important;letter-spacing:0;line-height:1.9}.title-fa,.art-detail-title{font-size:clamp(21px,2.4vw,29px)!important}.arch-fa{font-size:15px}.mini-title{font-size:14px}.title-en, .arch-en, .brand-text strong {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
   letter-spacing: .015em;
@@ -914,9 +914,9 @@ html[data-theme="dark"] body .mplayer.island.is-expanded {
   box-sizing: border-box;
   width: calc(100% - 32px);
   padding: clamp(22px, 4vw, 44px);
-  background: linear-gradient(113deg, #102d35 12%, #14454b 60%, #236962);
-  border: 1px solid #38817b;
-  box-shadow: inset 0 1px #b1f5d933, 0 9px 24px #0e37331a;
+  background: linear-gradient(113deg, var(--mist-950) 12%, var(--mist-900) 60%, var(--mist-700));
+  border: 1px solid var(--mist-600);
+  box-shadow: inset 0 1px #ffffff21, 0 9px 24px #1015181a;
 }
 .tg-band .tg-inner::before {
   content: "";
@@ -924,35 +924,77 @@ html[data-theme="dark"] body .mplayer.island.is-expanded {
   z-index: -1;
   pointer-events: none;
   inset: 0;
-  background: repeating-radial-gradient(ellipse at 93% 150%, transparent 0 23px, #b5f6df1c 24px, transparent 25px 46px);
+  background: repeating-radial-gradient(ellipse at 93% 150%, transparent 0 23px, #ffffff16 24px, transparent 25px 46px);
   mask-image: linear-gradient(to right, transparent 25%, black);
 }
 .tg-band .tg-text h2 {
   margin-bottom: 5px;
-  color: #f0fff8;
+  color: var(--mist-50);
   font: 700 clamp(19px, 2.2vw, 26px)/1.6 "Vazirmatn", sans-serif;
 }
-.tg-band .tg-text p { color: #c3ded9; opacity: 1; line-height: 1.8; }
+.tg-band .tg-text p { color: var(--mist-200); opacity: 1; line-height: 1.8; }
 .tg-band .tg-btn, html[data-theme="dark"] .tg-band .tg-btn {
   gap: 12px;
   padding: 8px 17px 8px 8px;
   min-height: 46px;
-  background: #c2f4dc;
-  color: #113d39;
-  box-shadow: 0 3px 12px #07262540;
+  background: var(--mist-100);
+  color: var(--mist-950);
+  box-shadow: 0 3px 12px #10151840;
 }
 .tg-band .tg-btn .icon {
   box-sizing: content-box;
   padding: 7px;
   width: 20px;
   height: 20px;
-  background: #17554f;
-  color: #e4fff1;
+  background: var(--mist-700);
+  color: var(--mist-50);
 }
 .tg-band .tg-btn:is(:hover, :focus-visible),
-html[data-theme="dark"] .tg-band .tg-btn:is(:hover, :focus-visible) { background: #e2ffed; color: #103c36; }
+html[data-theme="dark"] .tg-band .tg-btn:is(:hover, :focus-visible) { background: var(--mist-50); color: var(--mist-950); }
 .tg-band .tg-btn:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 @media (max-width: 600px) {
   .tg-band .tg-inner { gap: 18px; }
   .tg-band .tg-btn { align-self: stretch; }
+}
+
+/* Right-align each caption on a shared baseline within its shelf row. */
+.shelf .shelf-head h2, .shelf-grid .mini {
+  font-family: "Vazirmatn", sans-serif;
+  text-align: start;
+}
+.shelf-grid .mini {
+  direction: rtl;
+  align-items: start;
+  align-content: start;
+  justify-items: stretch;
+  min-inline-size: 0;
+}
+.shelf-grid .mini > * { min-inline-size: 0; align-self: stretch; }
+.shelf-grid .mini-date {
+  color: var(--ink-soft);
+  margin-block: 12px 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: normal;
+}
+.shelf-grid .mini-title {
+  margin-block: 3px 0;
+  font-size: clamp(15px, 1.35vw, 18px);
+  font-weight: 700;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.shelf-grid .mini-artist { margin-block: 3px 0; font-size: 13px; line-height: 1.7; }
+.shelf-grid .mini-tags {
+  align-content: start;
+  justify-content: flex-start;
+  align-items: flex-start;
+  margin-block: 10px 0;
+  gap: 5px;
+}
+.shelf-grid .mini-tags > * { max-inline-size: 100%; white-space: normal; }
+@media (max-width: 600px) {
+  .shelf > .wrap { padding: 14px; }
+  .shelf-grid { column-gap: 10px; }
 }
