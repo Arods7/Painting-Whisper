@@ -780,7 +780,6 @@ a.chip:hover { background: var(--paper3); color: var(--ink); border-color: var(-
     position: sticky; inset-block-start: calc(var(--site-header-height, 72px) + 16px);
     align-self: start; --painting-caption-space: 0px;
   }
-  .feature-grid > .art-frame-wrap { --painting-caption-space: 56px; }
   .feature-grid .art-frame img {
     max-block-size: max(180px, calc(100svh - var(--site-header-height, 72px) - 87px - var(--painting-caption-space)));
     object-fit: contain;
@@ -900,4 +899,33 @@ html[data-theme="dark"] body .mplayer.island.is-expanded {
 .island-wave i { border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) {
   body .mplayer.island, html[data-theme="dark"] body .mplayer.island { transition: none; }
+}
+
+/* Framed channel invitation shared by the gallery and artwork pages. */
+.tg-band {
+  background: transparent;
+  border: 0;
+  margin-block: clamp(20px, 4vw, 48px);
+}
+.tg-band .tg-inner {
+  box-sizing: border-box;
+  background: linear-gradient(115deg, var(--mist-900), var(--mist-800));
+  border: 1px solid var(--mist-600);
+  border-inline-end: 4px solid var(--mist-400);
+  padding: clamp(18px, 3vw, 34px);
+  box-shadow: 0 6px 20px #111a1c12;
+}
+.tg-band .tg-text h2 { font-family: "Vazirmatn", sans-serif; font-size: clamp(18px, 2vw, 24px); }
+.tg-band .tg-text p { color: var(--mist-200); line-height: 1.8; }
+.tg-band .tg-btn {
+  background: var(--mist-100);
+  color: var(--mist-950);
+  box-shadow: none;
+  padding: 10px 18px;
+  min-height: 44px;
+}
+.tg-band .tg-btn:hover, .tg-band .tg-btn:focus-visible { background: white; color: var(--mist-950); }
+@media (max-width: 600px) {
+  .tg-band .tg-inner { gap: 14px; }
+  .tg-band .tg-btn { align-self: stretch; }
 }

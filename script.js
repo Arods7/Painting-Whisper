@@ -209,10 +209,7 @@
     img.fetchPriority = "high";
     mat.appendChild(img);
     frame.appendChild(mat);
-    var cap = el("figcaption", "fig-cap",
-      "<b>" + esc(a.fa) + "</b> · " + esc([a.artist_fa, a.year_fa].filter(Boolean).join(" · ")));
     fig.appendChild(frame);
-    fig.appendChild(cap);
     grid.appendChild(fig);
 
     // کارت اطلاعات
