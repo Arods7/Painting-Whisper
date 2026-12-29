@@ -1,0 +1,22 @@
+[
+  {
+    "file": "fonts/Vazir-Code.woff2",
+    "url": "https://raw.githubusercontent.com/rastikerdar/vazir-code-font/v1.1.2/dist/Vazir-Code.woff2",
+    "sha256": "71736835993feb5e93a810439057799e0f60bc79ba90fe3527142a56afa054df"
+  },
+  {
+    "file": "fonts/Vazir-Code-LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/rastikerdar/vazir-code-font/v1.1.2/LICENSE",
+    "sha256": "ffc6462e609ff44ad9edcaf172b073039ae47c9fdad79ef3ac7d9808b58950a9"
+  },
+  {
+    "file": "fonts/CourierPrime-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/cc9ce5318f8f50a32695e38ef0be8b0e453c7304/ofl/courierprime/CourierPrime-Regular.ttf",
+    "sha256": "72f793376f8e2841656bf21d77a5de010f2929bd6956a22ee848ad0c7eb978af"
+  },
+  {
+    "file": "fonts/CourierPrime-OFL.txt",
+    "url": "https://raw.githubusercontent.com/google/fonts/cc9ce5318f8f50a32695e38ef0be8b0e453c7304/ofl/courierprime/OFL.txt",
+    "sha256": "9a755af092b494944c99f471be6fddd19b006a448fefdc4717e4ee0aa09a97b0"
+  }
+]

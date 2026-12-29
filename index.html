@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painting Whisper — زمزمه‌ی نقاشی‌ها</title>
 <meta name="description" content="هر روز، یک نقاشی. گالری روزانه با معرفی کوتاه از بزرگ‌ترین موزه‌های جهان.">
-<script src="theme.js?v=fast-20261228-1"></script>
-<link rel="stylesheet" href="style.css?v=fast-20261228-1">
-<link rel="preload" href="fonts/Lalezar-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script src="theme.js?v=cinema-20261228-1"></script>
+<link rel="stylesheet" href="style.css?v=cinema-20261228-1">
+<link rel="preload" href="fonts/Vazir-Code.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body>
+<body class="cinema-page">
 
-<div class="grain" aria-hidden="true"></div>
+<a class="cinema-skip" href="#cinema-controls">رفتن به کنترل‌های گالری</a>
 
 <!-- ============ HEADER ============ -->
 <header class="site-head">
   <div class="wrap head-grid">
-    <a class="brand" href="index.html?v=fast-20261228-1">
+    <a class="brand" href="index.html?v=cinema-20261228-1">
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true"><path d="M14 48V16h13c8 0 13 3.5 13 10s-5 10-13 10H14" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="round"/><path d="m27 30 7 18 7-20 7 20 7-32" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="round"/></svg></span>
       <span class="brand-text">
         <strong>Painting Whisper</strong>
@@ -25,98 +25,23 @@
       </span>
     </a>
     <nav id="primary-navigation" class="head-nav" aria-label="فهرست">
-      <a href="index.html?v=fast-20261228-1" class="nav-link is-active"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=fast-20261228-1#image"></use></svg><span>امروز</span></a>
-      <a href="archive.html?v=fast-20261228-1" class="nav-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=fast-20261228-1#images"></use></svg><span>آرشیو</span></a>
-      <a href="https://t.me/painting_whisper" class="nav-link nav-tg" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=fast-20261228-1#send"></use></svg><span>کانال</span></a>
-      <a href="about.html?v=fast-20261228-1" class="nav-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=fast-20261228-1#info"></use></svg><span>درباره</span></a>
+      <a href="archive.html?v=cinema-20261228-1" class="nav-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=cinema-20261228-1#images"></use></svg><span>آرشیو</span></a>
+      <a href="https://t.me/painting_whisper" class="nav-link nav-tg" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=cinema-20261228-1#send"></use></svg><span>کانال</span></a>
+      <a href="about.html?v=cinema-20261228-1" class="nav-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=cinema-20261228-1#info"></use></svg><span>درباره</span></a>
     </nav>
-    <div class="header-controls"><button id="theme-toggle" class="utility-btn theme-toggle" type="button" aria-label="حالت تیره" aria-pressed="false"><svg class="icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=fast-20261228-1#moon"></use></svg><svg class="icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=fast-20261228-1#sun"></use></svg><span data-theme-label>حالت تیره</span></button><button id="menu-toggle" class="utility-btn menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="primary-navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=fast-20261228-1#menu"></use></svg></button></div>
+    <div class="header-controls"><button id="menu-toggle" class="utility-btn menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="primary-navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=cinema-20261228-1#menu"></use></svg></button></div>
   </div>
 </header>
 
 <!-- ============ HERO / TODAY ============ -->
-<main id="main">
-  <section class="hero">
-    <div class="wrap">
-      <div class="kicker-row">
-        <span class="rule" aria-hidden="true"></span>
-        <span class="kicker">گـالریِ روزانـهٔ نقاشـیِ کلاسـیک</span>
-        <span class="rule" aria-hidden="true"></span>
-      </div>
-      <h1 class="hero-title">هر روز، یک نقاشی<br><em>و زمزمه‌ای که کمتر کسی شنیده</em></h1>
+<main id="main"><section id="cinema" class="cinema" role="region" aria-roledescription="اسلایدر" aria-label="گالری تمام‌صفحهٔ نقاشی‌ها"><div id="cinema-images" class="cinema-images"></div><div class="cinema-shade" aria-hidden="true"></div><div id="cinema-controls" class="cinema-bottom"><button id="cinema-music" class="cinema-music" type="button" data-player-trigger aria-label="باز کردن پلیر موسیقی روز" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=cinema-20261228-1#play"></use></svg><span>موسیقی روز</span></button><div class="cinema-caption" id="cinema-caption"><h1 id="cinema-title">گالری نقاشی</h1><a id="cinema-info-link" class="cinema-info-link" href="archive.html" role="button" aria-expanded="false" aria-controls="cinema-info">اطلاعات اثر</a><article id="cinema-info" class="cinema-info" hidden><button id="cinema-info-close" type="button" aria-label="بستن اطلاعات اثر"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=cinema-20261228-1#x"></use></svg></button><span class="cinema-info-label">نقاش و روایت تابلو</span><h2 id="cinema-artist"></h2><p id="cinema-concept"></p><div class="cinema-info-foot"><span id="cinema-year"></span><a id="cinema-art-link" href="archive.html">صفحهٔ کامل تابلو <span aria-hidden="true">↗</span></a></div></article></div><div class="cinema-navigation" dir="ltr"><span id="cinema-count" class="cinema-count" aria-hidden="true">01 — 06</span><button id="cinema-prev" type="button" aria-label="نقاشی قبلی"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=cinema-20261228-1#arrow-left"></use></svg></button><button id="cinema-pause" type="button" aria-label="توقف نمایش خودکار" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=cinema-20261228-1#pause"></use></svg></button><button id="cinema-next" type="button" aria-label="نقاشی بعدی"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=cinema-20261228-1#arrow-left"></use></svg></button></div></div><p id="cinema-status" class="cinema-sr" role="status" aria-live="polite"></p></section><noscript><p class="cinema-noscript">برای نمایش اسلایدر، جاوااسکریپت را فعال کن یا <a href="archive.html">آرشیو تابلوها</a> را ببین.</p></noscript></main>
 
-      <div class="date-strip" id="date-strip">
-        <span class="ds-label">امروز</span>
-        <span id="fa-date">—</span>
-        <span class="ds-sep" aria-hidden="true">·</span>
-        <span id="greg-date">—</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- daily painting filled by script.js -->
-  <section class="feature" id="feature" aria-label="نقاشی امروز"></section>
-
-  <!-- ============ WISDOM STRIP ============ -->
-  <section class="wisdom" aria-label="گفتاورد">
-    <div class="wrap wisdom-inner">
-      <p class="quote" id="daily-quote">—</p>
-      <p class="quote-by" id="daily-quote-by">—</p>
-    </div>
-  </section>
-
-  <!-- ============ ARCHIVE PREVIEW ============ -->
-  <section class="shelf" aria-label="از آرشیو">
-    <div class="wrap">
-      <div class="shelf-head">
-        <h2>از آرشیوِ زمزمه‌ها</h2>
-        <a class="shelf-more" href="archive.html?v=fast-20261228-1">همهٔ تابلوها <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=fast-20261228-1#arrow-left"></use></svg></a>
-      </div>
-      <div class="gallery-layout" role="group" aria-label="چیدمان آرشیو در موبایل"><span>نمایش آثار</span><button type="button" class="utility-btn" data-gallery-layout="single"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=fast-20261228-1#rows-2"></use></svg><span>یک ستون</span></button><button type="button" class="utility-btn" data-gallery-layout="double"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=fast-20261228-1#columns-2"></use></svg><span>دو ستون</span></button></div>
-      <div class="shelf-grid" id="shelf-grid"></div>
-    </div>
-  </section>
-</main>
-
-<!-- ============ FOOTER ============ -->
-<section class="tg-band" aria-label="کانال تلگرام">
-  <div class="wrap tg-inner">
-    <div class="tg-text">
-      <h2>هر روز زمزمه‌ی تازه در تلگرام</h2>
-      <p>به کانال Painting Whisper بپیوندید تا نقاشیِ هر روز را با روایتش دریافت کنید.</p>
-    </div>
-    <a class="tg-btn" aria-label="کانال Painting Whisper در تلگرام" href="https://t.me/painting_whisper" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=fast-20261228-1#telegram"></use></svg><bdi>painting_whisper</bdi></a>
-  </div>
-</section>
-
-<footer class="site-foot">
-  <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true"><path d="M14 48V16h13c8 0 13 3.5 13 10s-5 10-13 10H14" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="round"/><path d="m27 30 7 18 7-20 7 20 7-32" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="round"/></svg></span>
-      <div>
-        <strong>Painting Whisper</strong>
-        <p>هر روز یک نقاشی، با معرفی کوتاه.</p>
-      </div>
-    </div>
-    <nav class="foot-nav" aria-label="پیوندها">
-      <a href="index.html?v=fast-20261228-1">امروز</a>
-      <a href="archive.html?v=fast-20261228-1">آرشیو</a>
-      <a href="about.html?v=fast-20261228-1">درباره و منابع</a>
-      <a href="https://t.me/painting_whisper" target="_blank" rel="noopener">کانال تلگرام</a>
-    </nav>
-    <p class="foot-fine">نقاشی روز، هر نیمه‌شب به وقت تهران تازه می‌شود. در <a href="archive.html?v=fast-20261228-1">آرشیو</a>، تابلوها را با نام هنرمند، ملیت و سبک پیدا کنید.</p>
-  </div>
-</footer>
-
-<script defer src="icons.js?v=fast-20261228-1"></script>
-<script defer src="navigation.js?v=fast-20261228-1"></script>
-<script defer src="data.js?v=fast-20261228-1"></script>
-<script defer src="quotes.js?v=fast-20261228-1"></script>
-<script defer src="share.js?v=fast-20261228-1"></script>
-<script defer src="config.js?v=fast-20261228-1"></script>
-<script defer src="catalog.js?v=fast-20261228-1"></script>
-<script defer src="script.js?v=fast-20261228-1"></script>
+<script defer src="icons.js?v=cinema-20261228-1"></script>
+<script defer src="navigation.js?v=cinema-20261228-1"></script>
+<script defer src="data.js?v=cinema-20261228-1"></script>
+<script defer src="config.js?v=cinema-20261228-1"></script>
+<script defer src="catalog.js?v=cinema-20261228-1"></script>
+<script defer src="cinema.js?v=cinema-20261228-1"></script>
 <script defer src="analytics.js?v=visits-20261228-1"></script>
-<script defer src="player.js?v=fast-20261228-1"></script>
 </body>
 </html>

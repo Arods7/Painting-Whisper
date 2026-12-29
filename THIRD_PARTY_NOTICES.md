@@ -50,3 +50,10 @@ SOFTWARE.
 Telegram brand glyph: Simple Icons, CC0-1.0.
 Source: https://github.com/simple-icons/simple-icons/blob/develop/icons/telegram.svg
 License: https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+
+
+## Typewriter fonts
+
+Vazir Code 1.1.2 by Saber Rastikerdar: https://github.com/rastikerdar/vazir-code-font/tree/v1.1.2. The upstream license is bundled at fonts/Vazir-Code-LICENSE.txt.
+
+Courier Prime by Alan Dague-Greene / The Courier Prime Project Authors: https://github.com/google/fonts/tree/main/ofl/courierprime. SIL Open Font License 1.1, bundled at fonts/CourierPrime-OFL.txt.
